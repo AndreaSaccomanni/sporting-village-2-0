@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a13"/>
+      <stop offset="1" stop-color="#080d0a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#00d15a" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#00d15a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".58"/>
+    </radialGradient>
+    <pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse">
+      <path d="M45 0H0V45" fill="none" stroke="#ffffff" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <rect width="900" height="900" fill="url(#grid)"/>
+  <circle cx="680" cy="200" r="310" fill="url(#glow)"/>
+  <g fill="none" stroke="#edf4ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    
+    <path d="M170 690 730 245" stroke-width="16"/>
+    <circle cx="290" cy="575" r="105"/><circle cx="290" cy="575" r="72"/><circle cx="290" cy="575" r="40"/>
+    <circle cx="455" cy="455" r="128"/><circle cx="455" cy="455" r="90"/><circle cx="455" cy="455" r="52"/>
+    <circle cx="632" cy="335" r="90"/><circle cx="632" cy="335" r="60"/><circle cx="632" cy="335" r="30"/>
+    <path d="M190 760h520" opacity=".32" stroke-width="2"/>
+    <path d="M230 790v-18M300 790v-18M370 790v-18M440 790v-18M510 790v-18M580 790v-18M650 790v-18" stroke-width="2" opacity=".45"/>
+    <circle cx="455" cy="455" r="9"/>
+    
+  </g>
+  <g fill="none" stroke="#00d15a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M455 327A128 128 0 0 1 583 455" stroke-width="9"/><circle cx="632" cy="335" r="14" fill="#00d15a" stroke="none"/>
+  </g>
+  <rect width="900" height="900" fill="url(#vignette)"/>
+  <rect x="24" y="24" width="852" height="852" rx="30" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+  <g stroke="#ffffff" stroke-opacity=".32" stroke-width="2">
+    <path d="M24 70V24h46M830 24h46v46M876 830v46h-46M70 876H24v-46"/>
+  </g>
+  <g fill="#00d15a">
+    <circle cx="70" cy="70" r="5"/>
+    <circle cx="830" cy="830" r="5"/>
+  </g>
+</svg>

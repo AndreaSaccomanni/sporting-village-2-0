@@ -1,0 +1,74 @@
+{
+  "source": "https://energym.io/",
+  "tokens": {
+    "spacing": {
+      "scale": [8, 16, 24, 32, 40, 80, 120],
+      "base_unit": 8
+    },
+    "typography": {
+      "families": ["Eng Gothic", "Abel", "Roboto"],
+      "scale": [
+        { "role": "wordmark", "size": "150px", "weight": "500", "family": "Eng Gothic", "line_height": "120px", "tracking": "-8px" },
+        { "role": "page-hero", "size": "60px", "weight": "500", "family": "Eng Gothic", "tracking": "0.6px" },
+        { "role": "subhead", "size": "30px", "weight": "500", "family": "Abel", "line_height": "30px", "tracking": "0.6px" },
+        { "role": "article-heading", "size": "26px", "weight": "500", "family": "Roboto", "line_height": "33.8px" },
+        { "role": "body", "size": "16px", "weight": "400", "family": "Roboto", "line_height": "28.8px" }
+      ]
+    },
+    "colors": [
+      { "role": "background", "value": "#000000", "surface_area": "84.3%" },
+      { "role": "raised-surface", "value": "#FFFFFF", "surface_area": "6%" },
+      { "role": "deep-surface", "value": "#121212" },
+      { "role": "text-primary", "value": "#FFFFFF" },
+      { "role": "text-primary-on-white", "value": "#121212" },
+      { "role": "text-secondary-on-white", "value": "rgba(18,18,18,0.75)" },
+      { "role": "muted", "value": "#454545" },
+      { "role": "accent", "value": "#00AA13", "surface_area": "0.4%" },
+      { "role": "overlay", "value": "rgba(255,255,255,0.4)" }
+    ],
+    "radius": ["16px", "24px", "100px", "100%"],
+    "shadows": ["0 0 50px -3px #000000"],
+    "image_ratios": [
+      { "usage": "hero", "ratio": "16:9" },
+      { "usage": "product", "ratio": "1:1" },
+      { "usage": "article-thumbnail", "ratio": "1.75:1" },
+      { "usage": "portrait", "ratio": "0.87:1" }
+    ],
+    "grid": {
+      "max_width": "1440px full-bleed",
+      "columns": 3,
+      "template": "576px 288px 576px",
+      "gutter": "no explicit gutter"
+    }
+  },
+  "taste": [
+    {
+      "name": "One acid signal on an absolute black field",
+      "trigger": "Choosing how much brand color to spend across a full-bleed, image-led page",
+      "decision": "Chose a near-monochrome black/white field with green confined to a thin utility ribbon and small details, over using green as a section background or CTA fill on every screen",
+      "reason": "The photography and the type carry the energy; green reads as a live signal because it appears only where the system wants attention",
+      "evidence": ["84.3% black background area", "6% white", "0.4% green", "green utility bar is the only large accent field"]
+    },
+    {
+      "name": "Display type as the image",
+      "trigger": "Building a hero and mid-page statement without illustration or a card grid",
+      "decision": "Chose a 150px / 120px italic display face with -8px tracking as the main graphic, over a smaller headline supported by decorative graphics",
+      "reason": "At first glance the words themselves become the visual object; the product photo supports the statement instead of competing with it",
+      "evidence": ["h2 150px / 120px / -8px tracking", "h1 60px", "Eng Gothic at weight 500", "centered wordmark in the mid-page black field"]
+    },
+    {
+      "name": "Soft controls against a hard frame",
+      "trigger": "Choosing which surfaces get rounded corners in an industrial, edge-to-edge composition",
+      "decision": "Chose 100px pill buttons and 24px cards against a 0px page inset and hard photographic edges, over rounding every section and container",
+      "reason": "The pill isolates the action as the one soft, pressable object; the hard frame keeps the page feeling like a physical room rather than a dashboard",
+      "evidence": ["100px radius on 8 controls", "24px radius on 53 cards", "body padding 0px", "full-bleed hero"]
+    },
+    {
+      "name": "Restraint: scenes instead of cards",
+      "trigger": "Structuring a long marketing page with product, story and editorial content",
+      "decision": "Chose full-bleed image and black statement sections with whitespace, over wrapping each content block in a repeated card",
+      "reason": "The page reads as a sequence of scenes; cards are reserved for commerce and editorial wrappers, so the eye follows the story rather than a grid of equal boxes",
+      "evidence": ["0 cards detected in the main flow", "one white newsletter card", "24px product tiles", "section changes carried by background and scale, not borders"]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a13"/>
+      <stop offset="1" stop-color="#080d0a"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#00d15a" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#00d15a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="45%" r="70%">
+      <stop offset=".55" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".58"/>
+    </radialGradient>
+    <pattern id="grid" width="45" height="45" patternUnits="userSpaceOnUse">
+      <path d="M45 0H0V45" fill="none" stroke="#ffffff" stroke-opacity=".055"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <rect width="900" height="900" fill="url(#grid)"/>
+  <circle cx="680" cy="200" r="310" fill="url(#glow)"/>
+  <g fill="none" stroke="#edf4ea" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    
+    <circle cx="450" cy="405" r="235" stroke-width="5"/>
+    <circle cx="450" cy="405" r="205" opacity=".28" stroke-width="2"/>
+    <path d="M450.0 200.0L450.0 177.0" stroke-width="2"/><path d="M552.5 227.5L564.0 207.5" stroke-width="2"/><path d="M627.5 302.5L647.5 291.0" stroke-width="2"/><path d="M655.0 405.0L678.0 405.0" stroke-width="2"/><path d="M627.5 507.5L647.5 519.0" stroke-width="2"/><path d="M552.5 582.5L564.0 602.5" stroke-width="2"/><path d="M450.0 610.0L450.0 633.0" stroke-width="2"/><path d="M347.5 582.5L336.0 602.5" stroke-width="2"/><path d="M272.5 507.5L252.5 519.0" stroke-width="2"/><path d="M245.0 405.0L222.0 405.0" stroke-width="2"/><path d="M272.5 302.5L252.5 291.0" stroke-width="2"/><path d="M347.5 227.5L336.0 207.5" stroke-width="2"/>
+    <path d="M450 405V250M450 405l120 78" stroke-width="10"/>
+    <circle cx="450" cy="405" r="12"/>
+    <rect x="220" y="710" width="460" height="92" rx="14" stroke-width="3" opacity=".7"/>
+    <path d="M220 760h460M300 710v92M380 710v92M460 710v92M540 710v92M620 710v92" opacity=".28" stroke-width="2"/>
+    
+  </g>
+  <g fill="none" stroke="#00d15a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M450 405V250" stroke-width="12"/><circle cx="450" cy="405" r="19" fill="#00d15a" stroke="none"/>
+  </g>
+  <rect width="900" height="900" fill="url(#vignette)"/>
+  <rect x="24" y="24" width="852" height="852" rx="30" fill="none" stroke="#ffffff" stroke-opacity=".14"/>
+  <g stroke="#ffffff" stroke-opacity=".32" stroke-width="2">
+    <path d="M24 70V24h46M830 24h46v46M876 830v46h-46M70 876H24v-46"/>
+  </g>
+  <g fill="#00d15a">
+    <circle cx="70" cy="70" r="5"/>
+    <circle cx="830" cy="830" r="5"/>
+  </g>
+</svg>
