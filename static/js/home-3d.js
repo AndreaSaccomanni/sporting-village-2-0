@@ -90,16 +90,16 @@ function init(container) {
     const envTexture = buildEnvironment(renderer, scene);
 
     scene.add(new THREE.AmbientLight(0xffffff, 0.55));
-    const keyLight = new THREE.DirectionalLight(0xeaf0ff, 2.6);
+    const keyLight = new THREE.DirectionalLight(0xeaf0ff, 2.2);
     keyLight.position.set(5, 6, 6);
     scene.add(keyLight);
     const rimLight = new THREE.DirectionalLight(ACCENT, 1.2);
     rimLight.position.set(-6, -4, -3);
     scene.add(rimLight);
-    const edgeLight = new THREE.DirectionalLight(0xf4f8ff, 2.2);
+    const edgeLight = new THREE.DirectionalLight(0xf4f8ff, 2.0);
     edgeLight.position.set(-4, 3, -5);
     scene.add(edgeLight);
-    const faceLight = new THREE.DirectionalLight(0xdce8f2, 1.5);
+    const faceLight = new THREE.DirectionalLight(0xdce8f2, 0.55);
     faceLight.position.set(0, 0, 10);
     scene.add(faceLight);
 
@@ -132,6 +132,9 @@ function init(container) {
     let raf = 0;
     let running = false;
     let last = 0;
+    let autoSpin = 0;
+    let spin = 0;
+    let spinTarget = 0;
 
     function remap(progress) {
         for (let i = 1; i < KEYS.length; i += 1) {
@@ -176,7 +179,9 @@ function init(container) {
         look.lerp(aim, 1 - Math.exp(-6 * Math.max(dt, 1 / 240)));
         camera.lookAt(look);
 
-        core.group.rotation.y += dt * 0.14;
+        autoSpin += dt * 0.14;
+        spin = THREE.MathUtils.damp(spin, spinTarget, 4, dt);
+        core.group.rotation.y = autoSpin + spin;
         core.group.rotation.x = THREE.MathUtils.damp(
             core.group.rotation.x,
             state.progress * 0.8 - 0.3,
@@ -285,6 +290,42 @@ function init(container) {
         return;
     }
 
+    const grab = document.querySelector("[data-core-grab]");
+    if (grab && tier !== "static") {
+        let dragging = false;
+        let pointerId = null;
+        let lastX = 0;
+
+        grab.addEventListener("pointerdown", function (event) {
+            if (event.pointerType === "mouse" && event.button !== 0) return;
+            dragging = true;
+            pointerId = event.pointerId;
+            lastX = event.clientX;
+            grab.classList.add("is-dragging");
+            if (grab.setPointerCapture) grab.setPointerCapture(event.pointerId);
+        });
+
+        grab.addEventListener("pointermove", function (event) {
+            if (!dragging || event.pointerId !== pointerId) return;
+            const delta = event.clientX - lastX;
+            lastX = event.clientX;
+            spinTarget += delta * 0.008;
+        });
+
+        function release(event) {
+            if (event.pointerId !== pointerId) return;
+            dragging = false;
+            grab.classList.remove("is-dragging");
+            if (pointerId !== null && grab.releasePointerCapture) {
+                try { grab.releasePointerCapture(pointerId); } catch (error) {}
+            }
+            pointerId = null;
+        }
+
+        grab.addEventListener("pointerup", release);
+        grab.addEventListener("pointercancel", release);
+    }
+
     window.addEventListener("pagehide", function (event) {
         if (event.persisted) return;
         cleanup();
@@ -373,9 +414,9 @@ function buildCore(tier) {
     const uniforms = { time: { value: 0 } };
     const material = new THREE.MeshStandardMaterial({
         color: 0x2a333d,
-        metalness: 0.78,
-        roughness: 0.3,
-        envMapIntensity: 2.0
+        metalness: 0.82,
+        roughness: 0.38,
+        envMapIntensity: 1.9
     });
 
     material.onBeforeCompile = function (shader) {

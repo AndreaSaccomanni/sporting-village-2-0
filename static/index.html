@@ -23,7 +23,7 @@
     <meta property="og:locale" content="it_IT" />
     <meta property="og:site_name" content="Sporting Village 2.0" />
     <meta property="og:title" content="Sporting Village 2.0 · Cura e benessere a 360°." />
-    <meta property="og:description" content="Otto discipline, un solo posto. Palestra e corsi ad Alviano (TR): danza aerea, calisthenics, yoga, pilates, boxe, funzionale, posturale e Zumba." />
+    <meta property="og:description" content="Otto discipline, un solo universo. Palestra e corsi ad Alviano (TR): danza aerea, calisthenics, yoga, pilates, boxe, funzionale, posturale e Zumba." />
     <meta property="og:image" content="https://andreasaccomanni.github.io/sporting-village-2-0/images/og-cover.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -108,7 +108,7 @@
                         <span class="title-line title-line--accent"><span>a 360°.</span></span>
                         <span class="hero-title-mark" aria-hidden="true">2<span>.</span>0</span>
                     </h1>
-                    <p class="hero-lead">Un lavoro coordinato con professionisti di vari settori. Otto discipline, un solo posto: l'allenamento si adatta a te.</p>
+                    <p class="hero-lead">Un lavoro coordinato con professionisti di vari settori. Otto discipline, un solo universo: l'allenamento si adatta a te.</p>
                     <div class="hero-actions">
                         <a class="button button-primary button-lg" href="corsi.html">
                             Scopri i corsi
@@ -143,7 +143,11 @@
                 </div>
             </div>
 
-            <a class="hero-scroll" href="#home-3d" aria-label="Scorri per esplorare la home in 3D">
+            <div class="core-grab" data-core-grab aria-hidden="true">
+                <span>↔</span> Universo SV 2.0 · Trascina
+            </div>
+
+            <a class="hero-scroll" href="#home-3d" aria-label="Scorri per esplorare l'universo Sporting Village in 3D">
                 <span class="hero-scroll-track" aria-hidden="true"></span>
                 <span>Scorri</span>
             </a>
@@ -152,9 +156,9 @@
         <section class="home-3d" id="home-3d" aria-labelledby="home-3d-title">
             <div class="section-shell">
                 <div class="home-3d-head" data-reveal>
-                    <p class="eyebrow"><span class="eyebrow-index">3D</span> Il Village</p>
-                    <h2 class="section-title" id="home-3d-title">Una forma<br />in movimento.</h2>
-                    <p class="section-intro">Un segno in movimento accompagna la home: cambia con lo scroll e lascia spazio ai contenuti, come un respiro che segue la pagina.</p>
+                    <p class="eyebrow"><span class="eyebrow-index">3D</span> Universo Sporting Village</p>
+                    <h2 class="section-title" id="home-3d-title">Universo<br />Sporting Village.</h2>
+                    <p class="section-intro">Un centro, otto orbite. Il Village come un sistema in movimento: ogni disciplina è un pianeta, ogni percorso ruota intorno a te.</p>
                 </div>
                 <div class="home-3d-meta">
                     <span>Alviano</span>
@@ -178,6 +182,33 @@
                         <h2 class="section-title">Una disciplina<br />per ogni obiettivo.</h2>
                     </div>
                     <p class="section-intro" data-reveal data-delay="1">Forza, mobilità, respiro e ritmo. Scegli il corso che ti somiglia — o provane più di uno: qui non c'è un solo modo di allenarsi.</p>
+                </div>
+
+                <div class="course-orbit" data-course-orbit>
+                    <div class="course-orbit-stage" data-orbit-stage aria-label="Mappa interattiva degli otto corsi. Trascina per ruotare, apri un pianeta per leggere il corso.">
+                        <div class="orbit-grid" aria-hidden="true"></div>
+                        <span class="orbit-ring orbit-ring--inner" aria-hidden="true"></span>
+                        <span class="orbit-ring orbit-ring--outer" aria-hidden="true"></span>
+                        <div class="orbit-core" aria-hidden="true">
+                            <span>SV<span>2.0</span></span>
+                            <small>Universo SV</small>
+                        </div>
+                        <div class="orbit-planets" data-orbit-planets></div>
+                        <p class="orbit-drag"><span aria-hidden="true">↔</span> Trascina per ruotare</p>
+                    </div>
+                    <div class="course-orbit-side">
+                        <p class="eyebrow"><span class="eyebrow-index">01.1</span> Universo Sporting Village</p>
+                        <div class="orbit-readout" aria-live="polite">
+                            <span class="orbit-count" data-orbit-count>01 / 08</span>
+                            <h3 data-orbit-title>Danza aerea</h3>
+                            <p data-orbit-meta>Acrobatica · Forza, equilibrio</p>
+                        </div>
+                        <p class="orbit-hint">Otto discipline in orbita intorno al centro. Trascina la mappa, esplora i pianeti e apri la scheda del corso.</p>
+                        <div class="orbit-controls">
+                            <button type="button" data-orbit-prev aria-label="Corso precedente"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left" /></svg></button>
+                            <button type="button" data-orbit-next aria-label="Corso successivo"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="course-grid">
@@ -583,6 +614,9 @@
         <symbol id="i-arrow-right" viewBox="0 0 24 24">
             <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </symbol>
+        <symbol id="i-arrow-left" viewBox="0 0 24 24">
+            <path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
         <symbol id="i-arrow-up-right" viewBox="0 0 24 24">
             <path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
         </symbol>
@@ -599,6 +633,7 @@
     </svg>
 
     <script src="js/site.js"></script>
+    <script src="js/course-orbit.js"></script>
     <script src="js/home-3d-loader.js" defer></script>
 </body>
 </html>

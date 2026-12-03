@@ -40,9 +40,10 @@ Non serve un dominio: gli URL canonici e `og:url` sono già impostati su `https:
 | `static/staff.html` | Team fisso e insegnanti dei corsi |
 | `static/contatti.html` | Leonardo e Jacopo, telefono e WhatsApp, sede e social |
 | `static/site.css` | Design system, layout, animazioni, responsive; trattamenti traslucidi delle sezioni sulla scena 3D |
-| `static/js/site.js` | Menu mobile, reveal on scroll, barra di avanzamento, filtro corsi, coreografia Motion della home mobile |
-| `static/js/home-3d.js` | Sfondo 3D astratto: nucleo metallico, guscio wireframe, anello orbitale, polvere; quattro keyframe di camera, scroll/pointer damped |
+| `static/js/site.js` | Menu mobile, reveal on scroll, barra di avanzamento, filtro corsi, coreografia Motion della home mobile, tilt 3D delle card |
+| `static/js/home-3d.js` | Sfondo 3D astratto: nucleo metallico, guscio wireframe, anello orbitale, polvere; quattro keyframe di camera, scroll/pointer damped e trascinamento del nucleo |
 | `static/js/home-3d-loader.js` | Caricamento differito dopo il load; fallback CSS per WebGL2 assente, `saveData` o errore; reduced motion renderizza un solo frame statico |
+| `static/js/course-orbit.js` | Universo corsi: otto pianeti cliccabili, drag con inerzia, readout, frecce, pausa in hover e layout mobile |
 | `static/js/three.module.min.js` + `three.core.min.js` | Three.js r180 self-hosted (MIT); nessuna CDN a runtime |
 | `static/js/three.LICENSE.txt` | Licenza MIT di Three.js |
 | `static/js/motion.js` | Motion 14.14.0 (UMD, locale, MIT): caricato solo nella home mobile; licenza in `motion.LICENSE.txt` |
@@ -112,9 +113,11 @@ Il sito è pronto per essere caricato così com'è su GitHub Pages, Cloudflare P
 - Nella home mobile lo staff è nascosto e la riga statistiche passa sotto l’hero: la prima schermata è dedicata allo slogan, con il 2.0 affiancato al titolo.
 - La home mobile carica Motion solo sotto 720px e con `prefers-reduced-motion` disattivato; titolo, 2.0, testi e glow hanno un ingresso coreografato.
 - Ogni pagina interna sostituisce il grande numero con un pannello grafico SVG originale; la home ha una banda grafica “Otto discipline” tra corsi e palestra. I pannelli hanno un drift lento, disattivato con reduced motion.
-- **Home 3D**: un solo canvas fisso dietro l’intera home, su desktop e mobile. Il soggetto è un nucleo astratto (niente attrezzi da palestra), con camera a quattro keyframe che segue lo scroll; nessun hijack. Il canvas è decorativo (`aria-hidden`, non focusabile), il copy resta HTML. La home è interamente scura: dark `rgba(7, 10, 8, .62)`, ex-light `rgba(9, 14, 11, .72)`, contatti `.82`, footer `.88`; l’hero mobile crea uno spazio dedicato al nucleo prima del testo.
-- **Budget 3D**: 5 draw call, circa 15k triangoli, 179 KB gzip per Three.js + 4,5 KB per la scena e 0,6 KB per il loader; DPR limitato a 1.75 desktop / 1 low-tier mobile; nessuna shadow map né post-processing. Scroll, pointer e camera passano da un solo valore damped; il loop si ferma a tab nascosto.
-- **Fallback 3D**: reduced motion → un frame statico senza loop; WebGL2 assente, `saveData`, errore di caricamento o JavaScript disattivato → poster CSS a gradiente. `webglcontextlost` ferma la scena e mostra il fallback.
+- **Universo Sporting Village**: la home è un sistema 3D. Il canvas fisso disegna un nucleo astratto con camera a quattro keyframe che segue lo scroll; il nucleo si può ruotare trascinando l’area dedicata nell’hero. Nessun hijack: lo scroll nativo resta nativo.
+- **Orbit dei corsi**: nella sezione Corsi, un modulo foreground (DOM + CSS 3D) mette gli otto corsi in orbita. Si trascina per ruotare, hover/focus aggiornano il readout, le frecce cambiano corso; ogni pianeta è un link alla scheda. Su mobile si impila sotto il copy, resta trascinabile e non blocca lo scroll verticale.
+- **Home scura**: sezioni dark `rgba(7, 10, 8, .62)`, ex-light `rgba(9, 14, 11, .72)`, contatti `.82`, footer `.88`; le card hanno tilt 3D al puntatore (solo pointer fine) e gli ingressi di sezione usano una leggera rotazione prospettica. L’hero mobile crea uno spazio dedicato al nucleo prima del testo.
+- **Budget 3D**: 5 draw call WebGL, circa 15k triangoli, 179 KB gzip per Three.js + 4,8 KB per la scena, 0,6 KB per il loader e 2,5 KB per l’orbita; DPR limitato a 1.75 desktop / 1 low-tier mobile; nessuna shadow map né post-processing. L’orbita corsi è DOM, non un secondo contesto WebGL. Scroll, pointer e camera passano da un solo valore damped; il loop si ferma a tab nascosto.
+- **Fallback 3D**: reduced motion → un frame statico senza loop e orbita immobile ma navigabile; WebGL2 assente, `saveData`, errore di caricamento o JavaScript disattivato → poster CSS a gradiente; l’orbita senza JS resta nascosta e le card corsi restano disponibili. `webglcontextlost` ferma la scena e mostra il fallback.
 - La home mobile chiude la prima schermata con un indicatore “Scorri”; il filtro del catalogo usa un fade-through breve e il conteggio visibile dei corsi. Il cursore luminoso delle card è aggiornato con `requestAnimationFrame`. Il pulse dei label usa transform/opacity, non box-shadow.
 - I cross-link tra pagine usano una barra compatta “Continua” con pillole, non tre card ripetute.
 - I link testuali non hanno sottolineatura; restano riconoscibili da colore, freccia e hover.

@@ -289,6 +289,55 @@
 
     initMobileHeroMotion();
 
+    /* ---------- Tilt 3D leggero sulle card della home ---------- */
+
+    if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        const tiltCards = document.querySelectorAll(".page-home .course-card, .page-home .path-option, .page-home .staff-card, .page-home .season-card");
+
+        tiltCards.forEach(function (card) {
+            let frame = 0;
+            let rect = null;
+            let px = 0;
+            let py = 0;
+
+            function update() {
+                if (!rect) return;
+                const rx = (-py * 3.4).toFixed(2);
+                const ry = (px * 3.4).toFixed(2);
+                card.style.transform = "perspective(900px) rotateX(" + rx + "deg) rotateY(" + ry + "deg) translateY(-3px)";
+                frame = 0;
+            }
+
+            card.addEventListener("pointerenter", function () {
+                rect = card.getBoundingClientRect();
+                card.classList.add("is-tilting");
+            });
+
+            card.addEventListener("pointermove", function (event) {
+                if (!rect) rect = card.getBoundingClientRect();
+                px = (event.clientX - rect.left) / rect.width - 0.5;
+                py = (event.clientY - rect.top) / rect.height - 0.5;
+                if (!frame) frame = window.requestAnimationFrame(update);
+            });
+
+            card.addEventListener("pointerleave", function () {
+                if (frame) window.cancelAnimationFrame(frame);
+                frame = 0;
+                rect = null;
+                card.classList.remove("is-tilting");
+                card.style.transform = "";
+            });
+
+            card.addEventListener("pointercancel", function () {
+                if (frame) window.cancelAnimationFrame(frame);
+                frame = 0;
+                rect = null;
+                card.classList.remove("is-tilting");
+                card.style.transform = "";
+            });
+        });
+    }
+
     /* ---------- Alone che segue il puntatore sulle card ---------- */
 
     if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
