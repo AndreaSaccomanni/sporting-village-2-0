@@ -165,19 +165,71 @@ ul { margin: 0; padding: 0; list-style: none; }
     width: 100%;
     height: 100%;
 }
-.home-bg .gym-poster { opacity: .32; filter: blur(14px) saturate(.8); }
-.home-bg .gym-mount.has-webgl .gym-poster { opacity: .16; }
+.home-bg .gym-poster { opacity: .9; }
+.home-bg .gym-mount.has-webgl .gym-poster { opacity: .35; }
 .home-bg .gym-mount.is-ready .gym-poster { opacity: 0; }
-.home-bg .gym-mount.is-fallback .gym-poster { opacity: .4; filter: blur(10px) saturate(.85); }
+.home-bg .gym-mount.is-fallback .gym-poster { opacity: .9; }
+
+/* Darken the frame edges so the abstract core stays the focal point. */
+.home-bg::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 50% 44%, transparent 30%, rgba(7, 10, 8, .62) 100%);
+}
 
 main,
 .site-footer { position: relative; z-index: 1; }
 
 .page-home .hero { background: transparent; }
-.page-home .section-dark { background: rgba(7, 10, 8, .8); }
-.page-home .section-light { background: rgba(238, 242, 236, .93); }
+.page-home .section-dark { background: rgba(7, 10, 8, .62); }
+.page-home .section-light {
+    --paper: #0b110d;
+    --paper-2: #101812;
+    --ink-dark: var(--ink);
+    --muted-dark: var(--muted);
+    --line-dark: var(--line);
+    --line-dark-strong: var(--line-strong);
+    background: rgba(9, 14, 11, .72);
+    color: var(--ink);
+}
 .page-home .contact-info { background: rgba(7, 10, 8, .82); }
 .page-home .site-footer { background: rgba(4, 6, 5, .88); }
+
+/* The two former light sections are now dark. Flip the components that
+   hard-code paper/dark-ink values, without touching the inner pages. */
+.page-home .section-light .eyebrow-index {
+    color: var(--green);
+    border-color: rgba(0, 209, 90, .35);
+}
+.page-home .section-light .pulse-dot { background: var(--green); }
+.page-home .palestra-watermark { color: rgba(255, 255, 255, .035); }
+.page-home .palestra-cta { background: var(--surface-2); border-color: var(--line); }
+.page-home .palestra-cta:hover { color: var(--green-ink); }
+.page-home .palestra-cta:hover .palestra-cta-arrow {
+    color: var(--ink);
+    background: var(--green-ink);
+    border-color: var(--green-ink);
+}
+.page-home .manifesto { border-left-color: var(--green); }
+.page-home .fact-value,
+.page-home .staff-role,
+.page-home .path-option--light .path-option-num { color: var(--green); }
+.page-home .staff-card,
+.page-home .paths-grid--light .path-option--light {
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border-color: var(--line);
+    color: var(--ink);
+}
+.page-home .staff-card:hover { border-color: rgba(0, 209, 90, .45); }
+.page-home .text-link--dark { color: var(--ink); }
+.page-home .text-link--dark:hover { color: var(--green); }
+.page-home .section-title,
+.page-home .section-intro,
+.page-home .palestra-lead,
+.page-home .manifesto { text-shadow: 0 1px 30px rgba(7, 10, 8, .7); }
 
 .svg-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -678,17 +730,30 @@ main,
     display: block;
 }
 .gym-poster {
-    object-fit: cover;
-    opacity: .72;
-    filter: saturate(.8) contrast(1.05);
+    overflow: hidden;
+    opacity: .9;
+    background:
+        radial-gradient(55% 50% at 50% 44%, #1b232e 0%, #0b0e13 58%, #070a08 82%),
+        #070a08;
     transition: opacity .7s var(--ease-out);
+}
+.gym-poster::after {
+    content: "";
+    position: absolute;
+    inset: -25%;
+    background: conic-gradient(
+        from 200deg at 50% 46%,
+        transparent 0deg,
+        rgba(0, 209, 90, .08) 70deg,
+        transparent 150deg
+    );
 }
 .gym-canvas {
     z-index: 1;
     opacity: 0;
     transition: opacity .8s var(--ease-out);
 }
-.gym-mount.has-webgl .gym-poster { opacity: .22; }
+.gym-mount.has-webgl .gym-poster { opacity: .35; }
 .gym-mount.is-ready .gym-canvas { opacity: 1; }
 .gym-mount.is-ready .gym-poster { opacity: 0; }
 .gym-mount.is-fallback .gym-canvas { display: none; }
@@ -1395,11 +1460,6 @@ main,
     text-transform: uppercase;
 }
 
-@keyframes gymLoad {
-    0% { transform: scaleX(0); opacity: .35; }
-    55% { transform: scaleX(1); opacity: 1; }
-    100% { transform: scaleX(1); opacity: .2; }
-}
 @keyframes scrollCue {
     0% { transform: translateY(-100%); opacity: 0; }
     18% { opacity: 1; }
@@ -1770,8 +1830,9 @@ main,
 @media (max-width: 720px) {
     /* il 3D resta dietro, ma il copy mobile ha bisogno di una base */
     .page-home .hero {
-        background: linear-gradient(90deg, rgba(7, 10, 8, .74) 0%, rgba(7, 10, 8, .38) 58%, transparent 88%);
+        background: linear-gradient(90deg, rgba(7, 10, 8, .74) 0%, rgba(7, 10, 8, .24) 58%, transparent 88%);
     }
+    .page-home .hero-title { margin-bottom: 210px; }
     .page-home .home-3d {
         background: linear-gradient(90deg, rgba(7, 10, 8, .88) 0%, rgba(7, 10, 8, .64) 62%, rgba(7, 10, 8, .12) 100%);
     }

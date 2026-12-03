@@ -27,11 +27,6 @@
         }, 10000);
     }
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        fallback();
-        return;
-    }
-
     const connection = navigator.connection;
     if (connection && connection.saveData) {
         fallback();
@@ -39,20 +34,24 @@
     }
 
     const testCanvas = document.createElement("canvas");
-    if (!(testCanvas.getContext("webgl2") || testCanvas.getContext("webgl"))) {
+    const gl = testCanvas.getContext("webgl2");
+    if (!gl) {
         fallback();
         return;
     }
+    const lose = gl.getExtension("WEBGL_lose_context");
+    if (lose) lose.loseContext();
 
-    const idle = window.requestIdleCallback || function (callback) {
-        return window.setTimeout(callback, 180);
-    };
+    function idle(callback) {
+        if (window.requestIdleCallback) window.requestIdleCallback(callback, { timeout: 1200 });
+        else window.setTimeout(callback, 180);
+    }
 
     if (document.readyState === "complete") {
-        idle(loadScene, { timeout: 1200 });
+        idle(loadScene);
     } else {
         window.addEventListener("load", function () {
-            idle(loadScene, { timeout: 1200 });
+            idle(loadScene);
         }, { once: true });
     }
 })();

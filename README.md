@@ -1,6 +1,6 @@
 # Sporting Village 2.0 — sito multi-pagina
 
-Sito statico (HTML, CSS e JavaScript, senza build) per **ASD Sporting Village 2.0**, palestra e centro corsi ad Alviano (TR). La home ha una scena 3D a tutto schermo che accompagna lo scroll; ogni voce del menu ha una pagina dedicata, ogni corso ha la sua scheda con insegnante, orari e dettagli. Non ha database, autenticazione, form o cookie di profilazione.
+Sito statico (HTML, CSS e JavaScript, senza build) per **ASD Sporting Village 2.0**, palestra e centro corsi ad Alviano (TR). La home ha una scena 3D astratta a tutto schermo che accompagna lo scroll; ogni voce del menu ha una pagina dedicata, ogni corso ha la sua scheda con insegnante, orari e dettagli. Non ha database, autenticazione, form o cookie di profilazione.
 
 ## Anteprima in locale
 
@@ -41,15 +41,14 @@ Non serve un dominio: gli URL canonici e `og:url` sono già impostati su `https:
 | `static/contatti.html` | Leonardo e Jacopo, telefono e WhatsApp, sede e social |
 | `static/site.css` | Design system, layout, animazioni, responsive; trattamenti traslucidi delle sezioni sulla scena 3D |
 | `static/js/site.js` | Menu mobile, reveal on scroll, barra di avanzamento, filtro corsi, coreografia Motion della home mobile |
-| `static/js/home-3d.js` | Sfondo 3D a tutta pagina: bilanciere, dischi, manubrio, palla medica, camera a keyframe ancorati alle sezioni, scroll/pointer damped |
-| `static/js/home-3d-loader.js` | Caricamento differito dopo il load; fallback per reduced motion, WebGL assente, `saveData` o errore |
+| `static/js/home-3d.js` | Sfondo 3D astratto: nucleo metallico, guscio wireframe, anello orbitale, polvere; quattro keyframe di camera, scroll/pointer damped |
+| `static/js/home-3d-loader.js` | Caricamento differito dopo il load; fallback CSS per WebGL2 assente, `saveData` o errore; reduced motion renderizza un solo frame statico |
 | `static/js/three.module.min.js` + `three.core.min.js` | Three.js r180 self-hosted (MIT); nessuna CDN a runtime |
 | `static/js/three.LICENSE.txt` | Licenza MIT di Three.js |
 | `static/js/motion.js` | Motion 14.14.0 (UMD, locale, MIT): caricato solo nella home mobile; licenza in `motion.LICENSE.txt` |
 | `static/fonts/` | Chakra Petch e Space Grotesk, self-hosted (licenza SIL OFL) |
 | `static/images/` | Logo, favicon e immagine social |
 | `static/images/art/` | 14 pannelli SVG originali per gli hero delle pagine (impianti, corsi, servizi, staff, contatti) |
-| `static/images/home-3d-poster.jpg` | Frame statico usato come poster/fallback a tutto schermo |
 | `static/images/staff/` | Ritratti dello staff ricavati dalle card Instagram |
 | `scripts/build_pages.py` | Generatore delle pagine interne e dei corsi (strumento di sviluppo) |
 | `scripts/build_art.py` | Generatore dei pannelli SVG in `static/images/art/` (Pillow per il mosaico staff) |
@@ -113,9 +112,9 @@ Il sito è pronto per essere caricato così com'è su GitHub Pages, Cloudflare P
 - Nella home mobile lo staff è nascosto e la riga statistiche passa sotto l’hero: la prima schermata è dedicata allo slogan, con il 2.0 affiancato al titolo.
 - La home mobile carica Motion solo sotto 720px e con `prefers-reduced-motion` disattivato; titolo, 2.0, testi e glow hanno un ingresso coreografato.
 - Ogni pagina interna sostituisce il grande numero con un pannello grafico SVG originale; la home ha una banda grafica “Otto discipline” tra corsi e palestra. I pannelli hanno un drift lento, disattivato con reduced motion.
-- **Home 3D**: un solo canvas fisso dietro l’intera home, su desktop e mobile. La camera segue lo scroll con keyframe ancorati ai centri delle sezioni (`#home-3d`, `#corsi`, `#palestra`, `#servizi-preview`, `#staff`, `#contatti`), quindi resta in sincrono anche se cambia l’altezza della pagina. Il canvas è decorativo (`aria-hidden`, non focusabile), il copy resta HTML; le sezioni dark usano un velo `rgba(7, 10, 8, .8)`, le light `rgba(238, 242, 236, .93)`, l’hero un gradiente solo su mobile.
-- **Budget 3D**: 24 draw call, 26k triangoli, 179 KB gzip per Three.js + 5,6 KB per la scena e 0,6 KB per il loader; DPR limitato a 1.75 desktop / 1.5 mobile; nessuna shadow map né post-processing. Scroll, pointer e camera passano da un solo valore damped, senza hijack; il loop si ferma a tab nascosto.
-- **Fallback 3D**: poster sfocato a tutto schermo per `prefers-reduced-motion`, WebGL assente, `saveData`, errore di caricamento o JavaScript disattivato; `webglcontextlost` ferma la scena e mostra il poster.
+- **Home 3D**: un solo canvas fisso dietro l’intera home, su desktop e mobile. Il soggetto è un nucleo astratto (niente attrezzi da palestra), con camera a quattro keyframe che segue lo scroll; nessun hijack. Il canvas è decorativo (`aria-hidden`, non focusabile), il copy resta HTML. La home è interamente scura: dark `rgba(7, 10, 8, .62)`, ex-light `rgba(9, 14, 11, .72)`, contatti `.82`, footer `.88`; l’hero mobile crea uno spazio dedicato al nucleo prima del testo.
+- **Budget 3D**: 5 draw call, circa 15k triangoli, 179 KB gzip per Three.js + 4,5 KB per la scena e 0,6 KB per il loader; DPR limitato a 1.75 desktop / 1 low-tier mobile; nessuna shadow map né post-processing. Scroll, pointer e camera passano da un solo valore damped; il loop si ferma a tab nascosto.
+- **Fallback 3D**: reduced motion → un frame statico senza loop; WebGL2 assente, `saveData`, errore di caricamento o JavaScript disattivato → poster CSS a gradiente. `webglcontextlost` ferma la scena e mostra il fallback.
 - La home mobile chiude la prima schermata con un indicatore “Scorri”; il filtro del catalogo usa un fade-through breve e il conteggio visibile dei corsi. Il cursore luminoso delle card è aggiornato con `requestAnimationFrame`. Il pulse dei label usa transform/opacity, non box-shadow.
 - I cross-link tra pagine usano una barra compatta “Continua” con pillole, non tre card ripetute.
 - I link testuali non hanno sottolineatura; restano riconoscibili da colore, freccia e hover.

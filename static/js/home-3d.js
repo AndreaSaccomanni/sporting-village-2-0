@@ -1,293 +1,226 @@
 import * as THREE from "./three.module.min.js";
 
-/* The camera flies across the gym floor while the page scrolls. `anchor`
-   pins a key to a section; `at` is only the fallback when that section is
-   not rendered (e.g. the mobile-only beat on desktop widths). */
-const CAMERA_KEYS = [
-    { anchor: null, at: 0, pos: [0.2, 1.8, 11.2], look: [-2.7, 0.4, 0] },
-    { anchor: "#home-3d", at: 0.1, pos: [1.6, 1.5, 9.2], look: [-2.4, 0.35, 0] },
-    { anchor: "#corsi", at: 0.24, pos: [2.9, 1.6, 7.8], look: [-1.4, 0.4, 0] },
-    { anchor: "#palestra", at: 0.42, pos: [-2.7, 2.3, 8.4], look: [-1, 0, 0] },
-    { anchor: "#servizi-preview", at: 0.58, pos: [1.6, 2.8, 8.8], look: [-0.7, 0.2, 0] },
-    { anchor: "#staff", at: 0.74, pos: [-1.4, 2.4, 9.8], look: [-1, 0.1, 0] },
-    { anchor: "#contatti", at: 0.9, pos: [0, 2, 11.6], look: [-0.3, 0.25, 0] }
+/* The home background: one abstract core, four camera keys, native scroll.
+   No gym props. The object is decoration; the HTML copy carries the page. */
+const BG = 0x070a08;
+const ACCENT = 0x00d15a;
+const KEYS = [
+    { at: 0, pos: [0, 0, 8], look: [-0.5, 0.1, 0] },
+    { at: 0.33, pos: [3, 1.4, 6.8], look: [-1.5, 0.35, 0] },
+    { at: 0.66, pos: [-3, 0.6, 6.4], look: [-1.2, -0.1, 0] },
+    { at: 1, pos: [0.5, -0.4, 5.6], look: [-0.5, 0.1, 0] }
 ];
 
+const NOISE = /* glsl */ `
+    float svHash(vec3 p) {
+        return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453);
+    }
+    float svNoise(vec3 p) {
+        vec3 i = floor(p);
+        vec3 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(
+            mix(mix(svHash(i), svHash(i + vec3(1, 0, 0)), f.x),
+                mix(svHash(i + vec3(0, 1, 0)), svHash(i + vec3(1, 1, 0)), f.x), f.y),
+            mix(mix(svHash(i + vec3(0, 0, 1)), svHash(i + vec3(1, 0, 1)), f.x),
+                mix(svHash(i + vec3(0, 1, 1)), svHash(i + vec3(1, 1, 1)), f.x), f.y),
+            f.z
+        );
+    }
+`;
+
+const clamp = THREE.MathUtils.clamp;
 const mount = document.getElementById("gym-mount");
 
 if (mount && !mount.dataset.sceneReady) {
     mount.dataset.sceneReady = "1";
-
-    const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedQuery.matches) {
-        mount.classList.add("is-fallback");
-    } else {
-        try {
-            init(mount);
-        } catch (error) {
-            mount.classList.add("is-fallback");
-            console.error("3D scene failed:", (error && (error.stack || error.message)) || error);
-        }
-    }
+    init(mount);
 }
 
-function init(mount) {
-    const mobileQuery = window.matchMedia("(max-width: 720px)");
+function detectTier() {
+    const probe = document.createElement("canvas");
+    const gl = probe.getContext("webgl2");
+    if (!gl) return "poster";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return "static";
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const memory = navigator.deviceMemory ?? 8;
+    return coarse || memory <= 4 ? "low" : "high";
+}
+
+function init(container) {
+    const tier = detectTier();
+    if (tier === "poster") {
+        container.classList.add("is-fallback");
+        return;
+    }
+
     const canvas = document.createElement("canvas");
     let renderer;
 
     try {
         renderer = new THREE.WebGLRenderer({
             canvas,
-            antialias: true,
             alpha: false,
+            antialias: tier === "high",
             powerPreference: "high-performance"
         });
     } catch (error) {
-        mount.classList.add("is-fallback");
+        container.classList.add("is-fallback");
         return;
     }
 
-    renderer.setClearColor(0x070a08, 1);
+    const bg = new THREE.Color(BG);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier === "high" ? 1.75 : 1));
+    renderer.setClearColor(BG, 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.1;
     renderer.shadowMap.enabled = false;
+
     canvas.className = "gym-canvas";
     canvas.setAttribute("aria-hidden", "true");
-    mount.prepend(canvas);
+    container.prepend(canvas);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x070a08);
-    scene.fog = new THREE.FogExp2(0x070a08, 0.028);
+    scene.background = bg;
+    scene.fog = new THREE.Fog(BG, 9, 24);
 
-    const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
-    camera.position.set(0.2, 1.9, 10.4);
-    camera.lookAt(0, 0.15, 0);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 80);
+    const envTexture = buildEnvironment(renderer, scene);
 
-    buildEnvironment(renderer, scene);
-    buildLights(scene);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const keyLight = new THREE.DirectionalLight(0xeaf0ff, 2.6);
+    keyLight.position.set(5, 6, 6);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(ACCENT, 1.2);
+    rimLight.position.set(-6, -4, -3);
+    scene.add(rimLight);
+    const edgeLight = new THREE.DirectionalLight(0xf4f8ff, 2.2);
+    edgeLight.position.set(-4, 3, -5);
+    scene.add(edgeLight);
+    const faceLight = new THREE.DirectionalLight(0xdce8f2, 1.5);
+    faceLight.position.set(0, 0, 10);
+    scene.add(faceLight);
 
-    const floor = new THREE.Group();
-    const floorMaterial = new THREE.MeshStandardMaterial({
-        color: 0x0a100c,
-        roughness: 0.9,
-        metalness: 0.12
-    });
-    const floorMesh = new THREE.Mesh(new THREE.CircleGeometry(6, 96), floorMaterial);
-    floorMesh.rotation.x = -Math.PI / 2;
-    floorMesh.position.y = -1.25;
-    floor.add(floorMesh);
+    const core = buildCore(tier);
+    scene.add(core.group);
 
-    const platform = new THREE.Mesh(
-        new THREE.CylinderGeometry(2.34, 2.52, 0.16, 64),
-        new THREE.MeshStandardMaterial({ color: 0x080d0a, roughness: 0.76, metalness: 0.25 })
+    const glow = buildGlow();
+    scene.add(glow);
+
+    const dust = buildDust(tier === "high" ? 1400 : 350);
+    scene.add(dust);
+
+    const posCurve = new THREE.CatmullRomCurve3(
+        KEYS.map(function (k) { return new THREE.Vector3(k.pos[0], k.pos[1], k.pos[2]); }),
+        false,
+        "catmullrom",
+        0.5
     );
-    platform.position.y = -1.36;
-    floor.add(platform);
-
-    const ringMaterial = new THREE.MeshBasicMaterial({
-        color: 0x00d15a,
-        transparent: true,
-        opacity: 0.5,
-        side: THREE.DoubleSide,
-        depthWrite: false
-    });
-    const outerRing = new THREE.Mesh(new THREE.RingGeometry(2.25, 2.3, 96), ringMaterial);
-    outerRing.rotation.x = -Math.PI / 2;
-    outerRing.position.y = -1.235;
-    floor.add(outerRing);
-
-    const innerRing = new THREE.Mesh(
-        new THREE.RingGeometry(1.3, 1.315, 96),
-        new THREE.MeshBasicMaterial({
-            color: 0x00d15a,
-            transparent: true,
-            opacity: 0.16,
-            side: THREE.DoubleSide,
-            depthWrite: false
-        })
+    const lookCurve = new THREE.CatmullRomCurve3(
+        KEYS.map(function (k) { return new THREE.Vector3(k.look[0], k.look[1], k.look[2]); }),
+        false,
+        "catmullrom",
+        0.5
     );
-    innerRing.rotation.x = -Math.PI / 2;
-    innerRing.position.y = -1.23;
-    floor.add(innerRing);
-    scene.add(floor);
-
-    const grid = new THREE.GridHelper(12, 24, 0x0f3a20, 0x0a1810);
-    grid.position.y = -1.22;
-    grid.material.transparent = true;
-    grid.material.opacity = 0.22;
-    scene.add(grid);
-
-    const barbell = buildBarbell();
-    scene.add(barbell.group);
-
-    const dumbbell = buildDumbbell();
-    dumbbell.group.position.set(-2.25, -0.88, 1.15);
-    dumbbell.group.rotation.set(0.05, 0.6, -0.08);
-    scene.add(dumbbell.group);
-
-    const medicineBall = buildMedicineBall();
-    medicineBall.position.set(2.25, -0.87, 1.1);
-    scene.add(medicineBall);
-
-    const backdrop = buildBackdrop();
-    backdrop.position.set(0, 1.05, -3.4);
-    scene.add(backdrop);
-
-    const particles = buildParticles();
-    scene.add(particles);
 
     const pointer = { x: 0, y: 0 };
-    const damped = { x: 0, y: 0, scroll: 0 };
-    const lookPoint = new THREE.Vector3();
-    const clock = new THREE.Clock();
-    let keys = [];
-    let posCurve = null;
-    let lookCurve = null;
-    let maxScroll = 1;
+    const aim = new THREE.Vector3();
+    const look = new THREE.Vector3();
+    const state = { progress: 0, maxScroll: 1, width: 0, height: 0 };
+    let raf = 0;
     let running = false;
-    let elapsed = 0;
-    let rebuildQueued = false;
-    let lastWidth = 0;
-    let lastHeight = 0;
-
-    function clamp(value, min, max) {
-        return Math.min(max, Math.max(min, value));
-    }
-
-    function anchorAt(selector) {
-        const element = selector ? document.querySelector(selector) : null;
-        if (!element || !element.offsetParent) return null;
-        const rect = element.getBoundingClientRect();
-        const center = rect.top + window.scrollY + rect.height / 2 - window.innerHeight / 2;
-        return clamp(center / maxScroll, 0, 1);
-    }
-
-    /* Keys are pinned to section centres, so the camera stays in sync when
-       copy, images or fonts change the page height. */
-    function rebuild() {
-        maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-        keys = [];
-        CAMERA_KEYS.forEach(function (key) {
-            const at = key.anchor ? anchorAt(key.anchor) : key.at;
-            if (at === null) return;
-            if (keys.length && at <= keys[keys.length - 1].at + 0.002) return;
-            keys.push({
-                at: at,
-                pos: new THREE.Vector3(key.pos[0], key.pos[1], key.pos[2]),
-                look: new THREE.Vector3(key.look[0], key.look[1], key.look[2])
-            });
-        });
-        if (!keys.length) {
-            keys.push({
-                at: 0,
-                pos: new THREE.Vector3(0.2, 1.9, 10.4),
-                look: new THREE.Vector3(-1.2, 0.35, 0)
-            });
-        }
-        if (keys[0].at > 0) keys[0].at = 0;
-        posCurve = new THREE.CatmullRomCurve3(keys.map(function (k) { return k.pos; }), false, "centripetal");
-        lookCurve = new THREE.CatmullRomCurve3(keys.map(function (k) { return k.look; }), false, "centripetal");
-    }
-
-    function scheduleRebuild() {
-        if (rebuildQueued) return;
-        rebuildQueued = true;
-        window.requestAnimationFrame(function () {
-            rebuildQueued = false;
-            rebuild();
-        });
-    }
+    let last = 0;
 
     function remap(progress) {
-        const count = keys.length;
-        if (count < 2) return 0;
-        if (progress <= keys[0].at) return 0;
-        if (progress >= keys[count - 1].at) return 1;
-        for (let i = 1; i < count; i += 1) {
-            if (progress <= keys[i].at) {
-                const span = Math.max(keys[i].at - keys[i - 1].at, 0.0001);
-                const segment = (progress - keys[i - 1].at) / span;
-                return (i - 1 + segment) / (count - 1);
-            }
+        for (let i = 1; i < KEYS.length; i += 1) {
+            const a = KEYS[i - 1].at;
+            const b = KEYS[i].at;
+            if (progress <= b) return (i - 1 + (progress - a) / (b - a)) / (KEYS.length - 1);
         }
         return 1;
     }
 
-    function resize() {
-        const width = mount.clientWidth || window.innerWidth;
-        const height = mount.clientHeight || window.innerHeight;
+    function measure() {
+        state.maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const width = container.clientWidth || window.innerWidth;
+        const height = container.clientHeight || window.innerHeight;
         if (!width || !height) return;
-        if (width !== lastWidth || height !== lastHeight) {
-            lastWidth = width;
-            lastHeight = height;
-            const dpr = mobileQuery.matches ? 1.5 : 1.75;
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dpr));
-            renderer.setSize(width, height, false);
-            camera.aspect = width / height;
-            camera.fov = camera.aspect < 0.9 ? 44 : 36;
-            camera.updateProjectionMatrix();
-        }
-        scheduleRebuild();
+        if (width === state.width && height === state.height) return;
+        state.width = width;
+        state.height = height;
+        renderer.setSize(width, height, false);
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        if (tier === "static") render(0);
     }
 
-    function onPointerMove(event) {
-        if (mobileQuery.matches) return;
-        pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
-        pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
+    function render(dt) {
+        const target = clamp(window.scrollY / state.maxScroll, 0, 1);
+        state.progress = clamp(THREE.MathUtils.damp(state.progress, target, 4, dt), 0, 1);
+
+        /* getPointAt indezes the curve; never pass an unclamped value. */
+        const u = clamp(remap(state.progress), 0, 1);
+        posCurve.getPointAt(u, camera.position);
+        lookCurve.getPointAt(u, aim);
+
+        /* Portrait frames are narrow: pull back so the object still fits. */
+        const portrait = camera.aspect < 1;
+        const spread = clamp(1.1 / camera.aspect, 1, 2.0);
+        camera.position.sub(aim).multiplyScalar(spread).add(aim);
+        if (portrait) aim.y += 0.9;
+
+        camera.position.x += pointer.x * 0.3;
+        camera.position.y += pointer.y * 0.18;
+        look.lerp(aim, 1 - Math.exp(-6 * Math.max(dt, 1 / 240)));
+        camera.lookAt(look);
+
+        core.group.rotation.y += dt * 0.14;
+        core.group.rotation.x = THREE.MathUtils.damp(
+            core.group.rotation.x,
+            state.progress * 0.8 - 0.3,
+            2,
+            dt
+        );
+        core.shell.rotation.z -= dt * 0.05;
+        core.ring.rotation.x = THREE.MathUtils.damp(
+            core.ring.rotation.x,
+            1.35 + state.progress * 0.5,
+            2,
+            dt
+        );
+        core.ring.rotation.y += dt * 0.08;
+        dust.rotation.y += dt * 0.006;
+        core.uniforms.time.value += dt;
+
+        renderer.render(scene, camera);
     }
 
-    function resetPointer() {
-        pointer.x = 0;
-        pointer.y = 0;
+    function frame(now) {
+        if (!running) return;
+        const dt = Math.min(Math.max((now - last) / 1000, 0), 1 / 30);
+        last = now;
+        render(dt);
+        raf = window.requestAnimationFrame(frame);
     }
 
     function start() {
-        if (running) return;
+        if (running || tier === "static") return;
         running = true;
-        clock.start();
-        renderer.setAnimationLoop(tick);
+        last = performance.now();
+        raf = window.requestAnimationFrame(frame);
     }
 
     function stop() {
-        if (!running) return;
         running = false;
-        renderer.setAnimationLoop(null);
+        window.cancelAnimationFrame(raf);
     }
 
-    function tick() {
-        if (document.hidden) return;
-        const dt = Math.min(Math.max(clock.getDelta(), 0), 1 / 30);
-        elapsed += dt;
-
-        damped.x = THREE.MathUtils.damp(damped.x, pointer.x, 5, dt);
-        damped.y = THREE.MathUtils.damp(damped.y, pointer.y, 5, dt);
-        damped.scroll = THREE.MathUtils.damp(damped.scroll, clamp(window.scrollY / maxScroll, 0, 1), 4, dt);
-
-        const u = remap(clamp(damped.scroll, 0, 1));
-        posCurve.getPoint(u, camera.position);
-        lookCurve.getPoint(u, lookPoint);
-
-        if (camera.aspect < 1) {
-            const spread = clamp(1.15 / camera.aspect, 1, 2.2);
-            camera.position.sub(lookPoint).multiplyScalar(spread).add(lookPoint);
-        }
-
-        camera.position.x += damped.x * 0.22;
-        camera.position.y -= damped.y * 0.1;
-        camera.lookAt(lookPoint);
-
-        const lift = Math.sin(elapsed * 0.9) * 0.035;
-        barbell.group.position.y = 0.16 + lift;
-        barbell.group.rotation.y = -0.58 + Math.sin(elapsed * 0.32) * 0.035 + damped.x * 0.11;
-        barbell.group.rotation.z = 0.035 + damped.y * 0.025;
-        dumbbell.group.rotation.y = 0.6 + Math.sin(elapsed * 0.22) * 0.08;
-        dumbbell.group.position.y = -0.88 + Math.sin(elapsed * 0.8 + 1.2) * 0.016;
-        medicineBall.rotation.y = Math.sin(elapsed * 0.18) * 0.2;
-        particles.rotation.y = elapsed * 0.018;
-
-        renderer.render(scene, camera);
+    function onPointerMove(event) {
+        if (tier === "static") return;
+        pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -((event.clientY / window.innerHeight) * 2 - 1);
     }
 
     function onVisibilityChange() {
@@ -298,49 +231,20 @@ function init(mount) {
     function onContextLost(event) {
         event.preventDefault();
         stop();
-        mount.classList.add("is-fallback");
+        container.classList.add("is-fallback");
     }
 
     function onContextRestored() {
-        mount.classList.remove("is-fallback");
-        resize();
+        container.classList.remove("is-fallback");
+        measure();
         start();
     }
 
-    if (new URLSearchParams(window.location.search).has("debug")) {
-        window.__home3d = { renderer: renderer, scene: scene, camera: camera };
-    }
-
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerleave", resetPointer, { passive: true });
-    canvas.addEventListener("webglcontextlost", onContextLost, false);
-    canvas.addEventListener("webglcontextrestored", onContextRestored, false);
-    document.addEventListener("visibilitychange", onVisibilityChange);
-
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(document.body);
-
-    rebuild();
-    resize();
-
-    try {
-        renderer.render(scene, camera);
-        mount.classList.remove("is-fallback");
-        mount.classList.add("has-webgl");
-        window.requestAnimationFrame(function () {
-            mount.classList.add("is-ready");
-            start();
-        });
-    } catch (error) {
-        mount.classList.add("is-fallback");
-        renderer.dispose();
-        return;
-    }
-
-    window.addEventListener("pagehide", function (event) {
-        if (event.persisted) return;
+    function cleanup() {
         stop();
         resizeObserver.disconnect();
+        window.removeEventListener("pointermove", onPointerMove);
+        document.removeEventListener("visibilitychange", onVisibilityChange);
         scene.traverse(function (object) {
             if (object.geometry) object.geometry.dispose();
             if (!object.material) return;
@@ -350,223 +254,196 @@ function init(mount) {
                 material.dispose();
             });
         });
-        if (scene.environment) scene.environment.dispose();
+        if (envTexture) envTexture.dispose();
         renderer.dispose();
-    }, { once: true });
-}
+    }
 
-function buildEnvironment(renderer, scene) {
-    const canvas = document.createElement("canvas");
-    canvas.width = 1024;
-    canvas.height = 512;
-    const context = canvas.getContext("2d");
-    const gradient = context.createLinearGradient(0, 0, 0, 512);
-    gradient.addColorStop(0, "#15231a");
-    gradient.addColorStop(0.42, "#080d0a");
-    gradient.addColorStop(0.75, "#0b1a10");
-    gradient.addColorStop(1, "#030504");
-    context.fillStyle = gradient;
-    context.fillRect(0, 0, 1024, 512);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    canvas.addEventListener("webglcontextlost", onContextLost, false);
+    canvas.addEventListener("webglcontextrestored", onContextRestored, false);
 
-    const glow = context.createRadialGradient(760, 150, 0, 760, 150, 330);
-    glow.addColorStop(0, "rgba(0, 209, 90, .5)");
-    glow.addColorStop(0.45, "rgba(0, 145, 62, .16)");
-    glow.addColorStop(1, "rgba(0, 0, 0, 0)");
-    context.fillStyle = glow;
-    context.fillRect(0, 0, 1024, 512);
+    const resizeObserver = new ResizeObserver(measure);
+    resizeObserver.observe(container);
+    resizeObserver.observe(document.body);
 
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.mapping = THREE.EquirectangularReflectionMapping;
-    texture.colorSpace = THREE.SRGBColorSpace;
+    measure();
+    posCurve.getPointAt(0, camera.position);
+    lookCurve.getPointAt(0, look);
 
-    scene.environment = texture;
-}
-
-function buildLights(scene) {
-    scene.add(new THREE.AmbientLight(0x213526, 0.9));
-
-    const key = new THREE.DirectionalLight(0xf4fff6, 3.1);
-    key.position.set(4.5, 6.5, 5);
-    scene.add(key);
-
-    const fill = new THREE.DirectionalLight(0x83ffb1, 1.2);
-    fill.position.set(-4, 2.5, 3.5);
-    scene.add(fill);
-
-    const green = new THREE.PointLight(0x00d15a, 16, 12, 2);
-    green.position.set(-3.2, 1.2, 2.8);
-    scene.add(green);
-
-    const rim = new THREE.PointLight(0x53f58d, 8, 10, 2);
-    rim.position.set(3.4, 0.4, 1.8);
-    scene.add(rim);
-}
-
-function buildBarbell() {
-    const group = new THREE.Group();
-    const plateGeometry = new THREE.CylinderGeometry(1.18, 1.18, 0.17, 64);
-    plateGeometry.rotateZ(Math.PI / 2);
-    const rimGeometry = new THREE.TorusGeometry(1.14, 0.035, 10, 64);
-    const innerRimGeometry = new THREE.TorusGeometry(0.72, 0.018, 8, 64);
-    const hubGeometry = new THREE.CylinderGeometry(0.2, 0.2, 0.24, 32);
-    hubGeometry.rotateZ(Math.PI / 2);
-    const sleeveGeometry = new THREE.CylinderGeometry(0.115, 0.115, 0.78, 24);
-    sleeveGeometry.rotateZ(Math.PI / 2);
-    const collarGeometry = new THREE.CylinderGeometry(0.19, 0.19, 0.08, 24);
-    collarGeometry.rotateZ(Math.PI / 2);
-
-    const barMaterial = new THREE.MeshStandardMaterial({ color: 0xcbd5ce, roughness: 0.22, metalness: 0.94 });
-    const sleeveMaterial = new THREE.MeshStandardMaterial({ color: 0x667169, roughness: 0.34, metalness: 0.85 });
-    const plateMaterial = new THREE.MeshStandardMaterial({ color: 0x0e1812, roughness: 0.38, metalness: 0.55 });
-    const hubMaterial = new THREE.MeshStandardMaterial({ color: 0x8c978f, roughness: 0.28, metalness: 0.9 });
-    const neonMaterial = new THREE.MeshBasicMaterial({ color: 0x00d15a, toneMapped: false });
-    const innerNeonMaterial = new THREE.MeshBasicMaterial({ color: 0x53f58d, transparent: true, opacity: 0.6, toneMapped: false });
-
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 4.9, 24), barMaterial);
-    shaft.rotation.z = Math.PI / 2;
-    group.add(shaft);
-
-    const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.093, 0.093, 1.7, 24), sleeveMaterial);
-    grip.rotation.z = Math.PI / 2;
-    group.add(grip);
-
-    const sleeveTransforms = [];
-    const collarTransforms = [];
-    const plateTransforms = [];
-    const hubTransforms = [];
-    const rimTransforms = [];
-    const innerRimTransforms = [];
-
-    [-1, 1].forEach(function (side) {
-        sleeveTransforms.push({ position: [side * 2.35, 0, 0] });
-        collarTransforms.push({ position: [side * 2.02, 0, 0] });
-
-        [1.58, 1.82].forEach(function (distance) {
-            plateTransforms.push({ position: [side * distance, 0, 0] });
-            hubTransforms.push({ position: [side * distance, 0, 0] });
-
-            [-1, 1].forEach(function (face) {
-                rimTransforms.push({ position: [side * distance + face * 0.095, 0, 0], rotation: [0, Math.PI / 2, 0] });
-                innerRimTransforms.push({ position: [side * distance + face * 0.092, 0, 0], rotation: [0, Math.PI / 2, 0] });
-            });
+    try {
+        render(0);
+        container.classList.remove("is-fallback");
+        container.classList.add("has-webgl");
+        window.requestAnimationFrame(function () {
+            container.classList.add("is-ready");
+            start();
         });
-    });
+    } catch (error) {
+        container.classList.add("is-fallback");
+        renderer.dispose();
+        return;
+    }
 
-    group.add(instancedMesh(sleeveGeometry, sleeveMaterial, sleeveTransforms));
-    group.add(instancedMesh(collarGeometry, hubMaterial, collarTransforms));
-    group.add(instancedMesh(plateGeometry, plateMaterial, plateTransforms));
-    group.add(instancedMesh(hubGeometry, hubMaterial, hubTransforms));
-    group.add(instancedMesh(rimGeometry, neonMaterial, rimTransforms));
-    group.add(instancedMesh(innerRimGeometry, innerNeonMaterial, innerRimTransforms));
+    window.addEventListener("pagehide", function (event) {
+        if (event.persisted) return;
+        cleanup();
+    }, { once: true });
 
-    group.position.y = 0.16;
-    group.rotation.set(0.035, -0.58, 0.035);
-    return { group: group };
+    if (new URLSearchParams(window.location.search).has("debug")) {
+        window.__home3d = { renderer: renderer, scene: scene, camera: camera };
+    }
 }
 
-function instancedMesh(geometry, material, transforms) {
-    const mesh = new THREE.InstancedMesh(geometry, material, transforms.length);
-    const dummy = new THREE.Object3D();
-    transforms.forEach(function (transform, index) {
-        dummy.position.set(transform.position[0], transform.position[1], transform.position[2]);
-        if (transform.rotation) dummy.rotation.set(transform.rotation[0], transform.rotation[1], transform.rotation[2]);
-        else dummy.rotation.set(0, 0, 0);
-        dummy.updateMatrix();
-        mesh.setMatrixAt(index, dummy.matrix);
-    });
-    mesh.instanceMatrix.needsUpdate = true;
-    return mesh;
-}
-
-function buildDumbbell() {
-    const group = new THREE.Group();
-    const handle = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.055, 0.055, 0.9, 18),
-        new THREE.MeshStandardMaterial({ color: 0xaab5ad, roughness: 0.3, metalness: 0.9 })
-    );
-    handle.rotation.z = Math.PI / 2;
-    group.add(handle);
-
-    [-1, 1].forEach(function (side) {
-        const weight = new THREE.Mesh(
-            new THREE.CylinderGeometry(0.36, 0.36, 0.2, 32),
-            new THREE.MeshStandardMaterial({ color: 0x101a13, roughness: 0.5, metalness: 0.4 })
-        );
-        weight.rotation.z = Math.PI / 2;
-        weight.position.x = side * 0.53;
-        group.add(weight);
-
-        const band = new THREE.Mesh(
-            new THREE.TorusGeometry(0.3, 0.018, 8, 48),
-            new THREE.MeshBasicMaterial({ color: 0x00d15a, transparent: true, opacity: 0.8, toneMapped: false })
-        );
-        band.rotation.y = Math.PI / 2;
-        band.position.x = side * 0.64;
-        group.add(band);
-    });
-    return { group: group };
-}
-
-function buildMedicineBall() {
-    const group = new THREE.Group();
-    const ball = new THREE.Mesh(
-        new THREE.SphereGeometry(0.38, 32, 24),
-        new THREE.MeshStandardMaterial({ color: 0x0c1710, roughness: 0.72, metalness: 0.22 })
-    );
-    group.add(ball);
-
-    const band = new THREE.Mesh(
-        new THREE.TorusGeometry(0.375, 0.018, 8, 64),
-        new THREE.MeshBasicMaterial({ color: 0x00d15a, transparent: true, opacity: 0.7, toneMapped: false })
-    );
-    band.rotation.x = Math.PI / 2;
-    group.add(band);
-    return group;
-}
-
-function buildBackdrop() {
+function buildGlow() {
     const canvas = document.createElement("canvas");
     canvas.width = 256;
     canvas.height = 256;
     const context = canvas.getContext("2d");
     const gradient = context.createRadialGradient(128, 128, 0, 128, 128, 128);
-    gradient.addColorStop(0, "rgba(0, 209, 90, .32)");
-    gradient.addColorStop(0.4, "rgba(0, 145, 62, .1)");
+    gradient.addColorStop(0, "rgba(0, 209, 90, .3)");
+    gradient.addColorStop(0.45, "rgba(0, 209, 90, .08)");
     gradient.addColorStop(1, "rgba(0, 0, 0, 0)");
     context.fillStyle = gradient;
     context.fillRect(0, 0, 256, 256);
 
     const texture = new THREE.CanvasTexture(canvas);
-    const material = new THREE.MeshBasicMaterial({
+    texture.colorSpace = THREE.SRGBColorSpace;
+
+    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({
         map: texture,
+        color: 0xb6ffd2,
         transparent: true,
+        opacity: 0.2,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        opacity: 0.7,
         toneMapped: false
-    });
-    const plane = new THREE.Mesh(new THREE.PlaneGeometry(9, 7), material);
-    plane.renderOrder = -1;
-    return plane;
+    }));
+    sprite.position.set(0, 0, -1.6);
+    sprite.scale.set(6, 6, 1);
+    return sprite;
 }
 
-function buildParticles() {
-    const count = 70;
+function buildEnvironment(renderer, scene) {
+    const envScene = new THREE.Scene();
+    envScene.background = new THREE.Color(0x1b232c);
+
+    const room = new THREE.Mesh(
+        new THREE.BoxGeometry(14, 10, 14),
+        new THREE.MeshBasicMaterial({ color: 0x030504, side: THREE.BackSide })
+    );
+    envScene.add(room);
+
+    const panels = [];
+    function panel(color, position, scale) {
+        const mesh = new THREE.Mesh(
+            new THREE.PlaneGeometry(1, 1),
+            new THREE.MeshBasicMaterial({ color: color, side: THREE.DoubleSide })
+        );
+        mesh.position.set(position[0], position[1], position[2]);
+        mesh.scale.set(scale[0], scale[1], 1);
+        mesh.lookAt(0, 0, 0);
+        envScene.add(mesh);
+        panels.push(mesh);
+    }
+
+    panel(0xffffff, [0, 4, -4], [7, 2.2]);
+    panel(ACCENT, [-4.5, -0.5, -2.5], [2.5, 5]);
+    panel(0x9fb4ff, [4.5, 1, -3], [2.2, 4]);
+    panel(ACCENT, [0, -4, -1], [4, 1.2]);
+    panel(0xdce6f2, [0, 0, 6], [5, 3]);
+
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const target = pmrem.fromScene(envScene, 0.045);
+    scene.environment = target.texture;
+    pmrem.dispose();
+
+    room.geometry.dispose();
+    room.material.dispose();
+    panels.forEach(function (mesh) {
+        mesh.geometry.dispose();
+        mesh.material.dispose();
+    });
+
+    return target.texture;
+}
+
+function buildCore(tier) {
+    const group = new THREE.Group();
+    const uniforms = { time: { value: 0 } };
+    const material = new THREE.MeshStandardMaterial({
+        color: 0x2a333d,
+        metalness: 0.78,
+        roughness: 0.3,
+        envMapIntensity: 2.0
+    });
+
+    material.onBeforeCompile = function (shader) {
+        shader.uniforms.uTime = uniforms.time;
+        shader.vertexShader = "uniform float uTime;\n" + NOISE + shader.vertexShader.replace(
+            "#include <begin_vertex>",
+            "#include <begin_vertex>\n" +
+            "float svN = svNoise(position * 1.4 + vec3(0.0, uTime * 0.35, 0.0));\n" +
+            "transformed += objectNormal * (svN - 0.5) * 0.34;"
+        );
+    };
+
+    const blob = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.25, tier === "high" ? 24 : 10),
+        material
+    );
+    group.add(blob);
+
+    const shell = new THREE.Mesh(
+        new THREE.IcosahedronGeometry(1.25, 1),
+        new THREE.MeshBasicMaterial({
+            color: ACCENT,
+            wireframe: true,
+            transparent: true,
+            opacity: 0.055,
+            toneMapped: false
+        })
+    );
+    shell.scale.setScalar(1.36);
+    group.add(shell);
+
+    const ring = new THREE.Mesh(
+        new THREE.TorusGeometry(1.78, 0.005, 6, 220),
+        new THREE.MeshBasicMaterial({
+            color: ACCENT,
+            transparent: true,
+            opacity: 0.42,
+            toneMapped: false
+        })
+    );
+    ring.rotation.set(1.35, 0, 0.3);
+    group.add(ring);
+
+    return { group: group, shell: shell, ring: ring, uniforms: uniforms };
+}
+
+function buildDust(count) {
     const positions = new Float32Array(count * 3);
     for (let i = 0; i < count; i += 1) {
-        positions[i * 3] = (Math.random() - 0.5) * 5.4;
-        positions[i * 3 + 1] = Math.random() * 3.2 - 0.7;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 3.2;
+        positions[i * 3] = (Math.random() - 0.5) * 18;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 10;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 12 - 2;
     }
+
     const geometry = new THREE.BufferGeometry();
     geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const material = new THREE.PointsMaterial({
-        color: 0x53f58d,
-        size: 0.018,
-        transparent: true,
-        opacity: 0.5,
-        depthWrite: false,
-        toneMapped: false
-    });
-    return new THREE.Points(geometry, material);
+
+    const dust = new THREE.Points(
+        geometry,
+        new THREE.PointsMaterial({
+            size: 0.02,
+            color: 0xc9d4ff,
+            sizeAttenuation: true,
+            transparent: true,
+            opacity: 0.5,
+            depthWrite: false
+        })
+    );
+    dust.frustumCulled = false;
+    return dust;
 }
