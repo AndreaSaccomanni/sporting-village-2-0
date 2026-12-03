@@ -116,15 +116,19 @@
                     <p class="hero-note">Non sai da dove iniziare? Scrivici: ti aiutiamo a scegliere.</p>
                 </div>
 
-                <div class="hero-visual" aria-hidden="true">
-                    <div class="hero-visual-glow"></div>
-                    <svg class="orbit-text" viewBox="0 0 520 520">
-                        <defs>
-                            <path id="orbit-path" d="M260,260 m-212,0 a212,212 0 1,1 424,0 a212,212 0 1,1 -424,0" />
-                        </defs>
-                        <text><textPath href="#orbit-path" startOffset="0">SPORTING VILLAGE 2.0 · ALVIANO · UMBRIA · ALLENATI CON NOI · </textPath></text>
-                    </svg>
-                    <div class="hero-big">2<span>.</span>0</div>
+                <div class="hero-visual" data-gym-slot="desktop" aria-hidden="true">
+                    <div class="gym-mount" id="gym-mount" aria-hidden="true">
+                        <img class="gym-poster" src="images/home-3d-poster.jpg" width="491" height="491" alt="" />
+                        <div class="gym-loader">
+                            <span>Preparo la scena</span>
+                            <i></i>
+                        </div>
+                        <div class="gym-hud">
+                            <span class="gym-live"><i></i> LIVE 3D</span>
+                            <span class="gym-hud-label">SPORTING VILLAGE · 2.0</span>
+                        </div>
+                        <div class="gym-frame" aria-hidden="true"></div>
+                    </div>
                 </div>
             </div>
 
@@ -147,10 +151,27 @@
                 </div>
             </div>
 
-            <a class="hero-scroll" href="#corsi" aria-label="Scorri per scoprire i corsi">
+            <a class="hero-scroll" href="#home-3d" aria-label="Scorri per entrare nella sala pesi in 3D">
                 <span class="hero-scroll-track" aria-hidden="true"></span>
                 <span>Scorri</span>
             </a>
+        </section>
+
+        <section class="home-3d" id="home-3d" aria-labelledby="home-3d-title">
+            <div class="section-shell">
+                <div class="home-3d-head" data-reveal>
+                    <p class="eyebrow"><span class="eyebrow-index">3D</span> Sala pesi</p>
+                    <h2 class="section-title" id="home-3d-title">Entra nella<br />sala.</h2>
+                    <p class="section-intro">Una vista ravvicinata della sala pesi del Village. Attrezzi, luci e lo spazio in cui costruisci il tuo allenamento.</p>
+                </div>
+                <div class="home-3d-viewport" data-reveal data-delay="1">
+                    <div class="home-3d-slot" data-gym-slot="mobile"></div>
+                </div>
+                <div class="home-3d-meta">
+                    <span>Alviano</span>
+                    <a class="text-link text-link--light" href="palestra.html#sala-pesi">Scopri la sala <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>
+                </div>
+            </div>
         </section>
 
         <div class="marquee" aria-hidden="true">
@@ -589,5 +610,6 @@
     </svg>
 
     <script src="js/site.js"></script>
+    <script src="js/home-3d-loader.js" defer></script>
 </body>
 </html>

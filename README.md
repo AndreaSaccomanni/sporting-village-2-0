@@ -1,6 +1,6 @@
 # Sporting Village 2.0 — sito multi-pagina
 
-Sito statico (HTML, CSS e JavaScript, senza build) per **ASD Sporting Village 2.0**, palestra e centro corsi ad Alviano (TR). La home introduce il Village; ogni voce del menu ha una pagina dedicata, ogni corso ha la sua scheda con insegnante, orari e dettagli. Non ha database, autenticazione, form o cookie di profilazione.
+Sito statico (HTML, CSS e JavaScript, senza build) per **ASD Sporting Village 2.0**, palestra e centro corsi ad Alviano (TR). La home introduce il Village con una scena 3D dedicata alla sala pesi; ogni voce del menu ha una pagina dedicata, ogni corso ha la sua scheda con insegnante, orari e dettagli. Non ha database, autenticazione, form o cookie di profilazione.
 
 ## Anteprima in locale
 
@@ -41,10 +41,15 @@ Non serve un dominio: gli URL canonici e `og:url` sono già impostati su `https:
 | `static/contatti.html` | Leonardo e Jacopo, telefono e WhatsApp, sede e social |
 | `static/site.css` | Design system, layout, animazioni, responsive |
 | `static/js/site.js` | Menu mobile, reveal on scroll, barra di avanzamento, filtro corsi, coreografia Motion della home mobile |
+| `static/js/home-3d.js` | Scena Three.js procedurale della home: bilanciere, dischi, manubrio, palla medica, camera con scroll/pointer |
+| `static/js/home-3d-loader.js` | Caricamento differito della scena: desktop dopo il load, mobile quando la sezione 3D si avvicina |
+| `static/js/three.module.min.js` + `three.core.min.js` | Three.js r180 self-hosted (MIT); nessuna CDN a runtime |
+| `static/js/three.LICENSE.txt` | Licenza MIT di Three.js |
 | `static/js/motion.js` | Motion 14.14.0 (UMD, locale, MIT): caricato solo nella home mobile; licenza in `motion.LICENSE.txt` |
 | `static/fonts/` | Chakra Petch e Space Grotesk, self-hosted (licenza SIL OFL) |
 | `static/images/` | Logo, favicon e immagine social |
 | `static/images/art/` | 14 pannelli SVG originali per gli hero delle pagine (impianti, corsi, servizi, staff, contatti) |
+| `static/images/home-3d-poster.jpg` | Frame statico della scena 3D usato come poster/fallback |
 | `static/images/staff/` | Ritratti dello staff ricavati dalle card Instagram |
 | `scripts/build_pages.py` | Generatore delle pagine interne e dei corsi (strumento di sviluppo) |
 | `scripts/build_art.py` | Generatore dei pannelli SVG in `static/images/art/` (Pillow per il mosaico staff) |
@@ -108,6 +113,9 @@ Il sito è pronto per essere caricato così com'è su GitHub Pages, Cloudflare P
 - Nella home mobile lo staff è nascosto e la riga statistiche passa sotto l’hero: la prima schermata è dedicata allo slogan, con il 2.0 affiancato al titolo.
 - La home mobile carica Motion solo sotto 720px e con `prefers-reduced-motion` disattivato; titolo, 2.0, testi e glow hanno un ingresso coreografato.
 - Ogni pagina interna sostituisce il grande numero con un pannello grafico SVG originale; la home ha una banda grafica “Otto discipline” tra corsi e palestra. I pannelli hanno un drift lento, disattivato con reduced motion.
+- **Home 3D**: la scena WebGL è solo nella home. Desktop: dentro l’hero. Mobile: in una sezione dedicata dopo il primo schermo, caricata in lazy quando entra nel viewport. Il canvas è decorativo (`aria-hidden`), il copy resta HTML.
+- **Budget 3D**: circa 24 draw call, 26k triangoli, 179 KB gzip per Three.js + 5 KB per la scena; DPR limitato a 1.75 desktop / 1.5 mobile; nessuna shadow map né post-processing. Scroll e pointer aggiornano un solo valore damped, senza hijack dello scroll.
+- **Fallback 3D**: poster statico per `prefers-reduced-motion`, WebGL assente, `saveData` o errore; la scena si ferma quando è fuori dal viewport e gestisce `webglcontextlost`.
 - La home mobile chiude la prima schermata con un indicatore “Scorri”; il filtro del catalogo usa un fade-through breve e il conteggio visibile dei corsi. Il cursore luminoso delle card è aggiornato con `requestAnimationFrame`. Il pulse dei label usa transform/opacity, non box-shadow.
 - I cross-link tra pagine usano una barra compatta “Continua” con pillole, non tre card ripetute.
 - I link testuali non hanno sottolineatura; restano riconoscibili da colore, freccia e hover.

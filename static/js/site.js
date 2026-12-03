@@ -209,8 +209,9 @@
         if (!window.matchMedia("(max-width: 720px)").matches) return;
         const hero = document.querySelector(".hero");
         const stats = document.querySelector(".hero-stats");
+        const stage = document.querySelector(".home-3d");
         if (!hero || !stats || stats.parentElement !== hero) return;
-        hero.after(stats);
+        (stage || hero).after(stats);
         document.documentElement.classList.add("stats-moved");
     }
 
