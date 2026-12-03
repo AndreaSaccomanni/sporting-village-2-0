@@ -1,27 +1,38 @@
 import * as THREE from "./three.module.min.js";
 
+/* The camera flies across the gym floor while the page scrolls. `anchor`
+   pins a key to a section; `at` is only the fallback when that section is
+   not rendered (e.g. the mobile-only beat on desktop widths). */
+const CAMERA_KEYS = [
+    { anchor: null, at: 0, pos: [0.2, 1.8, 11.2], look: [-2.7, 0.4, 0] },
+    { anchor: "#home-3d", at: 0.1, pos: [1.6, 1.5, 9.2], look: [-2.4, 0.35, 0] },
+    { anchor: "#corsi", at: 0.24, pos: [2.9, 1.6, 7.8], look: [-1.4, 0.4, 0] },
+    { anchor: "#palestra", at: 0.42, pos: [-2.7, 2.3, 8.4], look: [-1, 0, 0] },
+    { anchor: "#servizi-preview", at: 0.58, pos: [1.6, 2.8, 8.8], look: [-0.7, 0.2, 0] },
+    { anchor: "#staff", at: 0.74, pos: [-1.4, 2.4, 9.8], look: [-1, 0.1, 0] },
+    { anchor: "#contatti", at: 0.9, pos: [0, 2, 11.6], look: [-0.3, 0.25, 0] }
+];
+
 const mount = document.getElementById("gym-mount");
 
 if (mount && !mount.dataset.sceneReady) {
     mount.dataset.sceneReady = "1";
 
-    const mobileQuery = window.matchMedia("(max-width: 720px)");
     const reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (reducedQuery.matches) {
         mount.classList.add("is-fallback");
     } else {
         try {
-            init(mount, mobileQuery);
+            init(mount);
         } catch (error) {
             mount.classList.add("is-fallback");
-            console.error("3D scene failed:", error);
+            console.error("3D scene failed:", (error && (error.stack || error.message)) || error);
         }
     }
 }
 
-function init(mount, mobileQuery) {
-    const desktopSlot = document.querySelector('[data-gym-slot="desktop"]');
-    const mobileSlot = document.querySelector('[data-gym-slot="mobile"]');
+function init(mount) {
+    const mobileQuery = window.matchMedia("(max-width: 720px)");
     const canvas = document.createElement("canvas");
     let renderer;
 
@@ -51,7 +62,7 @@ function init(mount, mobileQuery) {
     scene.fog = new THREE.FogExp2(0x070a08, 0.028);
 
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 60);
-    camera.position.set(0, 1.8, 9.9);
+    camera.position.set(0.2, 1.9, 10.4);
     camera.lookAt(0, 0.15, 0);
 
     buildEnvironment(renderer, scene);
@@ -129,58 +140,107 @@ function init(mount, mobileQuery) {
 
     const pointer = { x: 0, y: 0 };
     const damped = { x: 0, y: 0, scroll: 0 };
+    const lookPoint = new THREE.Vector3();
     const clock = new THREE.Clock();
-    let visible = true;
+    let keys = [];
+    let posCurve = null;
+    let lookCurve = null;
+    let maxScroll = 1;
     let running = false;
     let elapsed = 0;
-    let mountTop = 0;
-    let mountWidth = 1;
-    let mountHeight = 1;
-    let scrollTarget = 0;
-    let compactScene = false;
+    let rebuildQueued = false;
+    let lastWidth = 0;
+    let lastHeight = 0;
 
-    function resize() {
-        const width = mount.clientWidth;
-        const height = mount.clientHeight;
-        if (!width || !height) return;
-        measure();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobileQuery.matches ? 1.5 : 1.75));
-        renderer.setSize(width, height, false);
-        camera.aspect = width / height;
-        camera.fov = camera.aspect < 0.9 ? 44 : 36;
-        camera.updateProjectionMatrix();
+    function clamp(value, min, max) {
+        return Math.min(max, Math.max(min, value));
     }
 
-    function placeMount() {
-        const target = mobileQuery.matches ? mobileSlot : desktopSlot;
-        if (target && mount.parentElement !== target) target.appendChild(mount);
-        resize();
+    function anchorAt(selector) {
+        const element = selector ? document.querySelector(selector) : null;
+        if (!element || !element.offsetParent) return null;
+        const rect = element.getBoundingClientRect();
+        const center = rect.top + window.scrollY + rect.height / 2 - window.innerHeight / 2;
+        return clamp(center / maxScroll, 0, 1);
+    }
+
+    /* Keys are pinned to section centres, so the camera stays in sync when
+       copy, images or fonts change the page height. */
+    function rebuild() {
+        maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        keys = [];
+        CAMERA_KEYS.forEach(function (key) {
+            const at = key.anchor ? anchorAt(key.anchor) : key.at;
+            if (at === null) return;
+            if (keys.length && at <= keys[keys.length - 1].at + 0.002) return;
+            keys.push({
+                at: at,
+                pos: new THREE.Vector3(key.pos[0], key.pos[1], key.pos[2]),
+                look: new THREE.Vector3(key.look[0], key.look[1], key.look[2])
+            });
+        });
+        if (!keys.length) {
+            keys.push({
+                at: 0,
+                pos: new THREE.Vector3(0.2, 1.9, 10.4),
+                look: new THREE.Vector3(-1.2, 0.35, 0)
+            });
+        }
+        if (keys[0].at > 0) keys[0].at = 0;
+        posCurve = new THREE.CatmullRomCurve3(keys.map(function (k) { return k.pos; }), false, "centripetal");
+        lookCurve = new THREE.CatmullRomCurve3(keys.map(function (k) { return k.look; }), false, "centripetal");
+    }
+
+    function scheduleRebuild() {
+        if (rebuildQueued) return;
+        rebuildQueued = true;
+        window.requestAnimationFrame(function () {
+            rebuildQueued = false;
+            rebuild();
+        });
+    }
+
+    function remap(progress) {
+        const count = keys.length;
+        if (count < 2) return 0;
+        if (progress <= keys[0].at) return 0;
+        if (progress >= keys[count - 1].at) return 1;
+        for (let i = 1; i < count; i += 1) {
+            if (progress <= keys[i].at) {
+                const span = Math.max(keys[i].at - keys[i - 1].at, 0.0001);
+                const segment = (progress - keys[i - 1].at) / span;
+                return (i - 1 + segment) / (count - 1);
+            }
+        }
+        return 1;
+    }
+
+    function resize() {
+        const width = mount.clientWidth || window.innerWidth;
+        const height = mount.clientHeight || window.innerHeight;
+        if (!width || !height) return;
+        if (width !== lastWidth || height !== lastHeight) {
+            lastWidth = width;
+            lastHeight = height;
+            const dpr = mobileQuery.matches ? 1.5 : 1.75;
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, dpr));
+            renderer.setSize(width, height, false);
+            camera.aspect = width / height;
+            camera.fov = camera.aspect < 0.9 ? 44 : 36;
+            camera.updateProjectionMatrix();
+        }
+        scheduleRebuild();
     }
 
     function onPointerMove(event) {
         if (mobileQuery.matches) return;
-        pointer.x = (event.offsetX / mountWidth) * 2 - 1;
-        pointer.y = (event.offsetY / mountHeight) * 2 - 1;
+        pointer.x = (event.clientX / window.innerWidth) * 2 - 1;
+        pointer.y = (event.clientY / window.innerHeight) * 2 - 1;
     }
 
     function resetPointer() {
         pointer.x = 0;
         pointer.y = 0;
-    }
-
-    function updateScrollTarget() {
-        const top = mountTop - window.scrollY;
-        const distance = window.innerHeight + mountHeight;
-        scrollTarget = distance > 0 ? Math.min(1, Math.max(0, (window.innerHeight - top) / distance)) : 0;
-    }
-
-    function measure() {
-        const rect = mount.getBoundingClientRect();
-        mountTop = rect.top + window.scrollY;
-        mountWidth = Math.max(1, rect.width);
-        mountHeight = Math.max(1, rect.height);
-        compactScene = rect.width < 430;
-        updateScrollTarget();
     }
 
     function start() {
@@ -197,13 +257,26 @@ function init(mount, mobileQuery) {
     }
 
     function tick() {
-        if (!visible || document.hidden) return;
-        const dt = Math.min(clock.getDelta(), 1 / 30);
+        if (document.hidden) return;
+        const dt = Math.min(Math.max(clock.getDelta(), 0), 1 / 30);
         elapsed += dt;
 
         damped.x = THREE.MathUtils.damp(damped.x, pointer.x, 5, dt);
         damped.y = THREE.MathUtils.damp(damped.y, pointer.y, 5, dt);
-        damped.scroll = THREE.MathUtils.damp(damped.scroll, scrollTarget, 4, dt);
+        damped.scroll = THREE.MathUtils.damp(damped.scroll, clamp(window.scrollY / maxScroll, 0, 1), 4, dt);
+
+        const u = remap(clamp(damped.scroll, 0, 1));
+        posCurve.getPoint(u, camera.position);
+        lookCurve.getPoint(u, lookPoint);
+
+        if (camera.aspect < 1) {
+            const spread = clamp(1.15 / camera.aspect, 1, 2.2);
+            camera.position.sub(lookPoint).multiplyScalar(spread).add(lookPoint);
+        }
+
+        camera.position.x += damped.x * 0.22;
+        camera.position.y -= damped.y * 0.1;
+        camera.lookAt(lookPoint);
 
         const lift = Math.sin(elapsed * 0.9) * 0.035;
         barbell.group.position.y = 0.16 + lift;
@@ -214,19 +287,12 @@ function init(mount, mobileQuery) {
         medicineBall.rotation.y = Math.sin(elapsed * 0.18) * 0.2;
         particles.rotation.y = elapsed * 0.018;
 
-        const baseZ = (compactScene ? 10.45 : 9.9) - damped.scroll * 0.8;
-        const baseY = 1.82 + damped.scroll * 0.1;
-        camera.position.x = damped.x * 0.24;
-        camera.position.y = baseY - damped.y * 0.12;
-        camera.position.z = baseZ;
-        camera.lookAt(0, 0.15 + damped.scroll * 0.08, 0);
-
         renderer.render(scene, camera);
     }
 
     function onVisibilityChange() {
         if (document.hidden) stop();
-        else if (visible) start();
+        else start();
     }
 
     function onContextLost(event) {
@@ -241,33 +307,20 @@ function init(mount, mobileQuery) {
         start();
     }
 
-    const intersectionObserver = "IntersectionObserver" in window
-        ? new IntersectionObserver(function (entries) {
-            visible = entries.some(function (entry) { return entry.isIntersecting; });
-            if (visible && !document.hidden) start();
-            else stop();
-        }, { rootMargin: "120px 0px" })
-        : null;
-
-    if (intersectionObserver) intersectionObserver.observe(mount);
-
-    if (mobileQuery.addEventListener) {
-        mobileQuery.addEventListener("change", placeMount);
-    } else if (mobileQuery.addListener) {
-        mobileQuery.addListener(placeMount);
+    if (new URLSearchParams(window.location.search).has("debug")) {
+        window.__home3d = { renderer: renderer, scene: scene, camera: camera };
     }
 
-    const resizeObserver = new ResizeObserver(resize);
-    resizeObserver.observe(mount);
-
-    mount.addEventListener("pointermove", onPointerMove, { passive: true });
-    mount.addEventListener("pointerleave", resetPointer, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerleave", resetPointer, { passive: true });
     canvas.addEventListener("webglcontextlost", onContextLost, false);
     canvas.addEventListener("webglcontextrestored", onContextRestored, false);
     document.addEventListener("visibilitychange", onVisibilityChange);
-    window.addEventListener("scroll", updateScrollTarget, { passive: true });
 
-    placeMount();
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(document.body);
+
+    rebuild();
     resize();
 
     try {
@@ -287,7 +340,6 @@ function init(mount, mobileQuery) {
     window.addEventListener("pagehide", function (event) {
         if (event.persisted) return;
         stop();
-        intersectionObserver && intersectionObserver.disconnect();
         resizeObserver.disconnect();
         scene.traverse(function (object) {
             if (object.geometry) object.geometry.dispose();
