@@ -176,7 +176,7 @@ function init(container) {
 
     const edgeLight = new THREE.DirectionalLight(0xd8fff0, 1.2);
     edgeLight.position.set(-3, 6, -6);
-    scene.add(edgeLight);
+    if (!lowTier) scene.add(edgeLight);
 
     const coreLight = new THREE.PointLight(ACCENT_BRIGHT, 28, 14, 2);
     coreLight.position.set(0, 0, 0.4);
@@ -188,11 +188,11 @@ function init(container) {
     const core = buildCore(lowTier);
     system.add(core.group);
 
-    const particles = buildParticles(lowTier ? 160 : 1200, lowTier);
+    const particles = buildParticles(lowTier ? 96 : 1200, lowTier);
     scene.add(particles.stars.group);
     scene.add(particles.dust.group);
 
-    const nebulas = buildNebulas(lowTier ? 1 : 3);
+    const nebulas = buildNebulas(lowTier ? 0 : 3);
     scene.add(nebulas.group);
 
     const planets = COURSES.map(function (course, index) {
@@ -263,7 +263,7 @@ function init(container) {
     let spin = 0;
     let spinTarget = 0;
     let spinVelocity = 0;
-    let autoSpin = 0;
+    let autoSpin = lowTier ? 2.64 : 0;
     let suppressClickUntil = 0;
     let firstFrame = true;
     let booted = false;
@@ -335,7 +335,7 @@ function init(container) {
             }
             camera.updateProjectionMatrix();
         }
-        system.scale.setScalar(camera.aspect < 0.9 ? 1.15 : 1);
+        system.scale.setScalar(camera.aspect < 0.9 ? 0.58 : 1);
 
         if ((reduceNow || !running) && booted) {
             renderFrame(0, true);
@@ -387,6 +387,22 @@ function init(container) {
         pointer.y = THREE.MathUtils.damp(pointer.y, pointer.targetY, 4, dt);
         plannedPosition.x += pointer.x * (hovering ? 0.42 : 0.24);
         plannedPosition.y += pointer.y * (hovering ? 0.28 : 0.16);
+
+        if (camera.aspect < 0.9) {
+            const minDistance = 3.15 / (Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * Math.max(0.35, camera.aspect));
+            const dx = plannedPosition.x - plannedLook.x;
+            const dy = plannedPosition.y - plannedLook.y;
+            const dz = plannedPosition.z - plannedLook.z;
+            const distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            if (distance > 0.001 && distance < minDistance) {
+                const scale = minDistance / distance;
+                plannedPosition.set(
+                    plannedLook.x + dx * scale,
+                    plannedLook.y + dy * scale,
+                    plannedLook.z + dz * scale
+                );
+            }
+        }
 
         if (immediate || firstFrame) {
             camera.position.copy(plannedPosition);
@@ -666,6 +682,7 @@ function init(container) {
     }
 
     function onPointerMove(event) {
+        if (event.pointerType === "touch") return;
         pointer.targetX = (event.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
         pointer.targetY = -((event.clientY / Math.max(1, window.innerHeight)) * 2 - 1);
         pointer.clientX = event.clientX;
@@ -725,6 +742,7 @@ function init(container) {
     function sceneRelevant() {
         if (reduceNow) return false;
         const y = window.scrollY || window.pageYOffset || 0;
+        if (y < (state.heroHeight || window.innerHeight) * 0.35) return false;
         return y < (state.coursesBottom || state.chapterBottom) + window.innerHeight * 0.2;
     }
 
@@ -853,6 +871,71 @@ function init(container) {
         if (reduceNow) renderFrame(0, true);
     }
 
+    /* ---------- horizontal scroll / swipe: rotate the orbit ---------- */
+
+    let orbitPointerId = null;
+    let orbitLastX = 0;
+    let orbitLastY = 0;
+    let orbitLastTime = 0;
+    let orbitMoved = 0;
+
+    function horizontalAllowed(target) {
+        return !(target instanceof Element && target.closest("a, button, [data-core-grab]"));
+    }
+
+    function onOrbitDown(event) {
+        if (reduceNow || !inUniverse() || !horizontalAllowed(event.target)) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        orbitPointerId = event.pointerId;
+        orbitLastX = event.clientX;
+        orbitLastY = event.clientY;
+        orbitLastTime = performance.now();
+        orbitMoved = 0;
+        if (section.setPointerCapture) {
+            try { section.setPointerCapture(event.pointerId); } catch (error) {}
+        }
+    }
+
+    function onOrbitMove(event) {
+        if (orbitPointerId === null || event.pointerId !== orbitPointerId) return;
+        const dx = event.clientX - orbitLastX;
+        const dy = event.clientY - orbitLastY;
+        if (Math.abs(dx) > Math.abs(dy) + 1) {
+            const now = performance.now();
+            const elapsed = Math.max(now - orbitLastTime, 8) / 1000;
+            spinTarget += dx * 0.006;
+            spinVelocity = clamp((dx / elapsed) * 0.006, -2.2, 2.2);
+            orbitMoved += Math.abs(dx);
+            suppressClickUntil = now + 220;
+            orbitLastX = event.clientX;
+            orbitLastY = event.clientY;
+            orbitLastTime = now;
+        } else if (Math.abs(dy) > 8 && Math.abs(dx) < 4) {
+            orbitPointerId = null;
+            orbitMoved = 0;
+        }
+    }
+
+    function endOrbitDrag(event) {
+        if (orbitPointerId === null || (event && event.pointerId !== orbitPointerId)) return;
+        if (orbitMoved > 8) suppressClickUntil = performance.now() + 220;
+        if (section.releasePointerCapture) {
+            try { section.releasePointerCapture(orbitPointerId); } catch (error) {}
+        }
+        orbitPointerId = null;
+        orbitMoved = 0;
+    }
+
+    function onHorizontalWheel(event) {
+        if (reduceNow || !inUniverse() || !horizontalAllowed(event.target)) return;
+        if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) && !event.shiftKey) return;
+        const delta = event.deltaX || event.deltaY;
+        if (!delta) return;
+        event.preventDefault();
+        spinTarget += delta * 0.004;
+        spinVelocity = clamp(delta * 0.014, -2.2, 2.2);
+    }
+
     /* ---------- cards <-> planets ---------- */
 
     const cardHandlers = [];
@@ -891,6 +974,13 @@ function init(container) {
         grab.addEventListener("pointermove", onGrabMove);
         grab.addEventListener("pointerup", endDrag);
         grab.addEventListener("pointercancel", endDrag);
+    }
+    if (section) {
+        section.addEventListener("pointerdown", onOrbitDown);
+        section.addEventListener("pointermove", onOrbitMove);
+        section.addEventListener("pointerup", endOrbitDrag);
+        section.addEventListener("pointercancel", endOrbitDrag);
+        section.addEventListener("wheel", onHorizontalWheel, { passive: false });
     }
 
     const resizeObserver = new ResizeObserver(onResize);
@@ -933,6 +1023,13 @@ function init(container) {
             grab.removeEventListener("pointermove", onGrabMove);
             grab.removeEventListener("pointerup", endDrag);
             grab.removeEventListener("pointercancel", endDrag);
+        }
+        if (section) {
+            section.removeEventListener("pointerdown", onOrbitDown);
+            section.removeEventListener("pointermove", onOrbitMove);
+            section.removeEventListener("pointerup", endOrbitDrag);
+            section.removeEventListener("pointercancel", endOrbitDrag);
+            section.removeEventListener("wheel", onHorizontalWheel);
         }
         cardHandlers.forEach(function (handler) {
             handler.card.removeEventListener("pointerenter", handler.enter);
@@ -1027,7 +1124,7 @@ function init(container) {
     window.requestAnimationFrame(function () {
         if (destroyed) return;
         container.classList.add("is-ready");
-        start();
+        if (sceneRelevant()) start();
     });
 }
 
@@ -1036,7 +1133,7 @@ function init(container) {
 function buildCore(lowTier) {
     const group = new THREE.Group();
     const uniforms = { time: { value: 0 } };
-    const detail = lowTier ? 2 : 4;
+    const detail = lowTier ? 1 : 4;
 
     const material = new THREE.MeshStandardMaterial({
         color: 0x0d1a13,
@@ -1062,7 +1159,7 @@ function buildCore(lowTier) {
     group.add(blob);
 
     const corona = new THREE.Mesh(
-        new THREE.SphereGeometry(1.48, lowTier ? 18 : 48, lowTier ? 12 : 32),
+        new THREE.SphereGeometry(1.48, lowTier ? 14 : 48, lowTier ? 10 : 32),
         new THREE.ShaderMaterial({
             vertexShader: CORONA_VERTEX,
             fragmentShader: CORONA_FRAGMENT,
@@ -1075,7 +1172,7 @@ function buildCore(lowTier) {
     group.add(corona);
 
     const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(1.78, 0.007, 4, lowTier ? 56 : 220),
+        new THREE.TorusGeometry(1.78, 0.007, 4, lowTier ? 36 : 220),
         new THREE.MeshBasicMaterial({
             color: ACCENT,
             transparent: true,
@@ -1087,25 +1184,28 @@ function buildCore(lowTier) {
     ring.rotation.set(1.32, 0.08, 0.28);
     group.add(ring);
 
-    const outerRing = new THREE.Mesh(
-        new THREE.TorusGeometry(2.18, 0.0045, 4, lowTier ? 48 : 180),
-        new THREE.MeshBasicMaterial({
-            color: ACCENT_BRIGHT,
-            transparent: true,
-            opacity: 0.2,
-            toneMapped: false,
-            depthWrite: false
-        })
-    );
-    outerRing.rotation.set(1.18, -0.24, -0.16);
-    group.add(outerRing);
+    let outerRing = null;
+    if (!lowTier) {
+        outerRing = new THREE.Mesh(
+            new THREE.TorusGeometry(2.18, 0.0045, 4, 180),
+            new THREE.MeshBasicMaterial({
+                color: ACCENT_BRIGHT,
+                transparent: true,
+                opacity: 0.2,
+                toneMapped: false,
+                depthWrite: false
+            })
+        );
+        outerRing.rotation.set(1.18, -0.24, -0.16);
+        group.add(outerRing);
+    }
 
     const haloTexture = radialTexture([
         [0, "rgba(214, 255, 231, .95)"],
         [0.12, "rgba(83, 245, 141, .5)"],
         [0.36, "rgba(0, 209, 90, .16)"],
         [1, "rgba(0, 0, 0, 0)"]
-    ], 256);
+    ], lowTier ? 128 : 256);
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({
         map: haloTexture,
         color: 0xd8ffea,
@@ -1116,44 +1216,46 @@ function buildCore(lowTier) {
         blending: THREE.AdditiveBlending,
         toneMapped: false
     }));
-    halo.scale.set(10.5, 10.5, 1);
+    halo.scale.set(lowTier ? 8.2 : 10.5, lowTier ? 8.2 : 10.5, 1);
     halo.position.set(0, 0, -0.4);
     group.add(halo);
 
-    const auraTexture = radialTexture([
-        [0, "rgba(83, 245, 141, .3)"],
-        [0.42, "rgba(0, 209, 90, .12)"],
-        [1, "rgba(0, 0, 0, 0)"]
-    ], 256);
-    const aura = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: auraTexture,
-        color: 0x53f58d,
-        transparent: true,
-        opacity: 0.4,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        toneMapped: false
-    }));
-    aura.scale.set(21, 21, 1);
-    aura.position.set(0, 0, -1.2);
-    group.add(aura);
+    if (!lowTier) {
+        const auraTexture = radialTexture([
+            [0, "rgba(83, 245, 141, .3)"],
+            [0.42, "rgba(0, 209, 90, .12)"],
+            [1, "rgba(0, 0, 0, 0)"]
+        ], 256);
+        const aura = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: auraTexture,
+            color: 0x53f58d,
+            transparent: true,
+            opacity: 0.4,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            toneMapped: false
+        }));
+        aura.scale.set(21, 21, 1);
+        aura.position.set(0, 0, -1.2);
+        group.add(aura);
 
-    const flareTexture = radialTexture([
-        [0, "rgba(255, 255, 255, .55)"],
-        [0.18, "rgba(83, 245, 141, .28)"],
-        [1, "rgba(0, 0, 0, 0)"]
-    ], 128);
-    const flare = new THREE.Sprite(new THREE.SpriteMaterial({
-        map: flareTexture,
-        color: 0xb8ffd2,
-        transparent: true,
-        opacity: 0.7,
-        depthWrite: false,
-        blending: THREE.AdditiveBlending,
-        toneMapped: false
-    }));
-    flare.scale.set(3.4, 3.4, 1);
-    group.add(flare);
+        const flareTexture = radialTexture([
+            [0, "rgba(255, 255, 255, .55)"],
+            [0.18, "rgba(83, 245, 141, .28)"],
+            [1, "rgba(0, 0, 0, 0)"]
+        ], 128);
+        const flare = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: flareTexture,
+            color: 0xb8ffd2,
+            transparent: true,
+            opacity: 0.7,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending,
+            toneMapped: false
+        }));
+        flare.scale.set(3.4, 3.4, 1);
+        group.add(flare);
+    }
 
     return {
         group: group,
@@ -1162,7 +1264,7 @@ function buildCore(lowTier) {
             if (!still) {
                 uniforms.time.value += dt;
                 ring.rotation.z += dt * 0.05;
-                outerRing.rotation.z -= dt * 0.03;
+                if (outerRing) outerRing.rotation.z -= dt * 0.03;
                 blob.rotation.y += dt * 0.08;
             }
         }
@@ -1176,7 +1278,7 @@ function buildPlanet(course, index, lowTier, parent) {
     parent.add(orbit);
 
     const orbitPoints = [];
-    const segments = lowTier ? 40 : 128;
+    const segments = lowTier ? 32 : 128;
     for (let step = 0; step < segments; step += 1) {
         const angle = (step / segments) * Math.PI * 2;
         orbitPoints.push(Math.cos(angle) * course.a, 0, Math.sin(angle) * course.b);
@@ -1203,27 +1305,31 @@ function buildPlanet(course, index, lowTier, parent) {
         emissive: course.color,
         emissiveIntensity: lowTier ? 0.65 : 0.42
     });
+    const bodyRadius = course.radius * (lowTier ? 1.22 : 1);
     const sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(course.radius, lowTier ? 14 : 32, lowTier ? 10 : 24),
+        new THREE.SphereGeometry(bodyRadius, lowTier ? 12 : 32, lowTier ? 8 : 24),
         material
     );
     sphere.userData.slug = course.slug;
     holder.add(sphere);
 
-    const ringMaterial = new THREE.MeshBasicMaterial({
-        color: course.color,
-        transparent: true,
-        opacity: 0.62,
-        toneMapped: false,
-        depthWrite: false
-    });
-    const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(course.radius * 1.9, Math.max(0.009, course.radius * 0.055), lowTier ? 3 : 5, lowTier ? 24 : 64),
-        ringMaterial
-    );
-    ring.rotation.x = Math.PI / 2 + course.ring;
-    ring.rotation.y = 0.4 + index * 0.12;
-    holder.add(ring);
+    let ringMaterial = null;
+    if (!lowTier) {
+        ringMaterial = new THREE.MeshBasicMaterial({
+            color: course.color,
+            transparent: true,
+            opacity: 0.62,
+            toneMapped: false,
+            depthWrite: false
+        });
+        const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(bodyRadius * 1.9, Math.max(0.009, bodyRadius * 0.055), 5, 64),
+            ringMaterial
+        );
+        ring.rotation.x = Math.PI / 2 + course.ring;
+        ring.rotation.y = 0.4 + index * 0.12;
+        holder.add(ring);
+    }
 
     let moonPivot = null;
     let moon = null;
@@ -1231,7 +1337,7 @@ function buildPlanet(course, index, lowTier, parent) {
         moonPivot = new THREE.Group();
         holder.add(moonPivot);
         moon = new THREE.Mesh(
-            new THREE.SphereGeometry(course.radius * 0.24, 10, 8),
+            new THREE.SphereGeometry(bodyRadius * 0.24, 10, 8),
             new THREE.MeshStandardMaterial({
                 color: 0xd6ffe6,
                 roughness: 0.55,
@@ -1240,7 +1346,7 @@ function buildPlanet(course, index, lowTier, parent) {
                 emissiveIntensity: 0.5
             })
         );
-        moon.position.set(course.radius * 2.3, course.radius * 0.35, 0);
+        moon.position.set(bodyRadius * 2.3, bodyRadius * 0.35, 0);
         moonPivot.add(moon);
     }
 
@@ -1267,7 +1373,7 @@ function buildPlanet(course, index, lowTier, parent) {
             const orbitScale = 0.18 + 0.82 * r;
             holder.position.set(
                 Math.cos(this.angle) * course.a * orbitScale,
-                Math.sin(this.angle * 1.7 + course.phase) * 0.11 * orbitScale,
+                Math.sin(this.angle * 1.7 + course.phase) * (lowTier ? 0.18 : 0.11) * orbitScale,
                 Math.sin(this.angle) * course.b * orbitScale
             );
             holder.rotation.z = Math.sin(this.angle * 0.6) * 0.16;
@@ -1280,7 +1386,7 @@ function buildPlanet(course, index, lowTier, parent) {
             holder.visible = r > 0.01;
             holder.scale.setScalar(this.scale);
             material.emissiveIntensity = THREE.MathUtils.damp(material.emissiveIntensity, (this.active ? 1.25 : 0.42) * (0.45 + 0.55 * r), 8, dt);
-            ringMaterial.opacity = THREE.MathUtils.damp(ringMaterial.opacity, (this.active ? 1 : 0.62) * r, 8, dt);
+            if (ringMaterial) ringMaterial.opacity = THREE.MathUtils.damp(ringMaterial.opacity, (this.active ? 1 : 0.62) * r, 8, dt);
             orbitLine.material.opacity = 0.13 * r;
         },
         setActive: function (active, immediate) {
@@ -1292,7 +1398,7 @@ function buildPlanet(course, index, lowTier, parent) {
                 this.scale = (active ? 1.1 : 1) * (0.35 + 0.65 * r);
                 holder.scale.setScalar(this.scale);
                 material.emissiveIntensity = (active ? 1.25 : 0.42) * (0.45 + 0.55 * r);
-                ringMaterial.opacity = (active ? 1 : 0.62) * r;
+                if (ringMaterial) ringMaterial.opacity = (active ? 1 : 0.62) * r;
             }
             if (moon) moon.material.emissiveIntensity = active ? 1.1 : 0.5;
         }

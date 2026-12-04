@@ -1116,6 +1116,7 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
     z-index: var(--z-base);
     margin-block: clamp(72px, 10vh, 128px);
     padding-block: clamp(30px, 5vw, 64px);
+    touch-action: pan-y;
 }
 .home-3d .section-shell {
     padding: clamp(24px, 4vw, 44px);
