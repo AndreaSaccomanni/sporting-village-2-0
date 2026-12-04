@@ -41,7 +41,6 @@
     --surface-2: #131a15;
     --surface-3: #18211a;
     --surface-4: #1e2a21;
-    --hero-surface: #202923;
     --green: #00d15a;
     --green-bright: #53f58d;
     --green-deep: #007a34;
@@ -90,7 +89,6 @@
     --surface-2: oklch(0.225 0.014 157);
     --surface-3: oklch(0.265 0.016 157);
     --surface-4: oklch(0.31 0.018 157);
-    --hero-surface: oklch(0.270 0.017 156);
 
     --green: oklch(0.752 0.212 149);
     --green-bright: oklch(0.862 0.196 152);
@@ -3625,33 +3623,14 @@ html.is-entering main {
     min-height: 100vh;
     min-height: 100svh;
     padding: 0;
-    background: var(--hero-surface);
-}
-
-/* The page-home gradient is more specific; keep the centered version on the home hero. */
-.page-home .hero.hero--panel {
     background:
-        radial-gradient(ellipse 58% 48% at 50% 36%, var(--green-a10), transparent 70%),
-        radial-gradient(ellipse 95% 90% at 50% 55%, transparent 55%, var(--black-a20) 100%),
-        linear-gradient(180deg, transparent 72%, var(--bg-soft) 100%),
-        var(--hero-surface);
+        radial-gradient(ellipse 70% 60% at 50% 30%, var(--green-a10), transparent 65%),
+        linear-gradient(180deg, var(--veil-1), transparent 32%, transparent 76%, var(--veil-1));
 }
 
-.hero--panel .hero-glow {
-    top: 14%;
-    left: 50%;
-    right: auto;
-    width: min(88vw, 1040px);
-    transform: translateX(-50%);
-    background: radial-gradient(circle at 50% 50%, var(--green-a14), transparent 62%);
-    filter: none;
-    opacity: .7;
-    animation: heroGlow 16s var(--ease-in-out) infinite alternate;
-}
-
-@keyframes heroGlow {
-    from { transform: translateX(-50%) scale(1); opacity: .55; }
-    to { transform: translateX(-52%) scale(1.06); opacity: .85; }
+/* The page-home gradient is more specific, as before the centered-hero pass. */
+.page-home .hero.hero--panel {
+    background: linear-gradient(100deg, var(--veil-1), var(--veil-hero) 54%, transparent 80%);
 }
 
 .universe-panel--hero {
@@ -3664,13 +3643,9 @@ html.is-entering main {
     justify-items: center;
     gap: clamp(12px, 1.7vh, 20px);
     text-align: center;
-    border: 0;
     border-radius: 0;
-    background: transparent;
-    background-image: none;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
+    border-left: 0;
+    border-right: 0;
 }
 
 .universe-panel--hero > * { width: min(1040px, 100%); }
@@ -3813,7 +3788,6 @@ html.is-entering main {
         gap: 14px;
         margin-top: 2px;
     }
-    .hero--panel .hero-glow { top: 10%; width: 120vw; }
 }
 
 /* Short phones: keep the first panel full-viewport without dropping content. */
@@ -3896,4 +3870,10 @@ html.is-entering main {
         padding: 84px var(--gutter) 44px;
     }
     .hero--panel .hero-scroll { display: none; }
+}
+
+@media (max-width: 1000px) {
+    .page-home .hero.hero--panel {
+        background: linear-gradient(90deg, var(--veil-1), var(--veil-hero) 58%, transparent 90%);
+    }
 }

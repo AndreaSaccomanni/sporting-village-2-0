@@ -19,7 +19,7 @@
 
         const script = document.createElement("script");
         script.type = "module";
-        script.src = "js/home-3d.js?v=13";
+        script.src = "js/home-3d.js?v=15";
         script.addEventListener("error", function () {
             fallback();
         }, { once: true });
