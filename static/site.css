@@ -3623,49 +3623,127 @@ html.is-entering main {
     min-height: 100svh;
     padding: 0;
     background:
-        radial-gradient(ellipse 70% 60% at 50% 30%, var(--green-a10), transparent 65%),
-        linear-gradient(180deg, var(--veil-1), transparent 32%, transparent 76%, var(--veil-1));
+        radial-gradient(ellipse 52% 42% at 50% 44%, var(--black-a35), transparent 72%),
+        radial-gradient(ellipse 62% 52% at 50% 38%, var(--green-a14), transparent 70%),
+        linear-gradient(180deg, var(--veil-1), transparent 28%, transparent 72%, var(--veil-1));
+}
+
+/* The page-home gradient is more specific; keep the centered version on the home hero. */
+.page-home .hero.hero--panel {
+    background:
+        radial-gradient(ellipse 52% 42% at 50% 44%, var(--black-a35), transparent 72%),
+        radial-gradient(ellipse 62% 52% at 50% 38%, var(--green-a14), transparent 70%),
+        linear-gradient(180deg, var(--veil-1), transparent 28%, transparent 72%, var(--veil-1));
+}
+
+.hero--panel .hero-glow {
+    top: 14%;
+    left: 50%;
+    right: auto;
+    width: min(88vw, 1040px);
+    transform: translateX(-50%);
+    background: radial-gradient(circle at 50% 50%, var(--green-a14), transparent 62%);
+    filter: none;
+    opacity: .7;
+    animation: heroGlow 16s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes heroGlow {
+    from { transform: translateX(-50%) scale(1); opacity: .55; }
+    to { transform: translateX(-52%) scale(1.06); opacity: .85; }
 }
 
 .universe-panel--hero {
     width: 100%;
     min-height: 100vh;
     min-height: 100svh;
-    padding: clamp(96px, 14vh, 156px) var(--gutter) clamp(86px, 11vh, 132px);
+    padding: clamp(96px, 13vh, 150px) var(--gutter) clamp(88px, 12vh, 130px);
     display: grid;
     align-content: center;
-    justify-items: start;
+    justify-items: center;
     gap: clamp(12px, 1.7vh, 20px);
+    text-align: center;
+    border: 0;
     border-radius: 0;
-    border-left: 0;
-    border-right: 0;
+    background: transparent;
+    background-image: none;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
-.universe-panel--hero > * { width: min(680px, 100%); }
-.universe-panel--hero .home-3d-head { max-width: 680px; }
+.universe-panel--hero > * { width: min(1040px, 100%); }
+.universe-panel--hero .home-3d-head { max-width: 1040px; }
 .universe-panel--hero .home-3d-head .section-title {
-    margin-top: 12px;
-    font-size: clamp(2.6rem, 1.4rem + 3.6vw, 4.4rem);
+    margin-top: 0;
+    font-size: clamp(3rem, 1rem + 6.4vw, 6rem);
+    line-height: .84;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+    text-shadow: 0 2px 30px var(--bg-deep);
 }
+.hero-title-accent { color: var(--green); }
 .universe-panel--hero .section-intro {
-    margin-top: 16px;
+    max-width: 58ch;
+    margin: clamp(14px, 2vh, 22px) auto 0;
     padding-left: 0;
     border-left: 0;
+    color: var(--ink-soft);
+    font-size: clamp(1.02rem, .96rem + .25vw, 1.22rem);
+    line-height: 1.55;
 }
-.universe-panel--hero .hero-lead,
-.universe-panel--hero .hero-actions,
-.universe-panel--hero .hero-note { margin: 0; }
+.universe-panel--hero .hero-lead {
+    max-width: 64ch;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: clamp(.98rem, .94rem + .16vw, 1.08rem);
+    line-height: 1.6;
+}
+.universe-panel--hero .hero-actions {
+    justify-content: center;
+    margin: 0;
+}
+.universe-panel--hero .hero-note {
+    max-width: 56ch;
+    margin: 2px auto 0;
+    padding: 0;
+    border: 0;
+    text-align: center;
+}
 .universe-panel--hero .hero-stats {
     width: 100%;
-    margin: 4px 0 0;
+    margin: clamp(22px, 3.5vh, 38px) 0 0;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: transparent;
+    background-image: none;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+.universe-panel--hero .stat {
+    align-items: center;
+    text-align: center;
+    padding: 16px 18px 18px;
 }
 .universe-panel--hero .home-3d-meta {
+    width: 100%;
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    text-align: left;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+}
+.hero--panel .hero-scroll {
+    left: 50%;
+    right: auto;
+    bottom: clamp(12px, 2.2vh, 22px);
+    transform: translateX(-50%);
+    flex-direction: column;
+    gap: 8px;
 }
 
 .home-3d--reveal {
@@ -3700,29 +3778,121 @@ html.is-entering main {
     .universe-panel--hero .home-3d-meta { flex-direction: column; align-items: flex-start; }
 }
 
-/* First panel: soft lower edge so the universe bleeds in. */
-.universe-panel--hero {
-    -webkit-mask-image: linear-gradient(180deg, var(--bg) 91%, transparent 100%);
-    mask-image: linear-gradient(180deg, var(--bg) 91%, transparent 100%);
-}
-
 @media (max-width: 720px) {
     .universe-panel--hero {
-        padding: 76px 18px 48px;
-        gap: 9px;
+        padding: 84px 18px 78px;
+        gap: 10px;
     }
     .universe-panel--hero .home-3d-head .section-title {
-        font-size: clamp(1.9rem, 8.8vw, 2.9rem);
+        font-size: clamp(2.15rem, 9vw, 3.3rem);
+        line-height: .86;
     }
     .universe-panel--hero .section-intro,
     .universe-panel--hero .hero-lead {
         font-size: .92rem;
-        line-height: 1.45;
+        line-height: 1.5;
+    }
+    .universe-panel--hero .hero-actions {
+        flex-wrap: nowrap;
+        gap: 8px;
     }
     .universe-panel--hero .hero-actions .button {
-        flex: 1 1 46%;
-        padding-inline: 14px;
+        flex: 1 1 0;
+        min-width: 0;
+        padding: 12px 10px;
+        font-size: .82rem;
+        letter-spacing: .08em;
     }
-    .universe-panel--hero .hero-stats .stat { padding: 10px 12px; }
-    .universe-panel--hero .home-3d-meta { margin-top: 2px; }
+    .universe-panel--hero .hero-stats { margin-top: 18px; }
+    .universe-panel--hero .hero-stats .stat { padding: 12px 10px 14px; }
+    .universe-panel--hero .home-3d-meta {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin-top: 2px;
+    }
+    .hero--panel .hero-glow { top: 10%; width: 120vw; }
+}
+
+/* Short phones: keep the first panel full-viewport without dropping content. */
+@media (max-width: 720px) and (max-height: 720px) {
+    .universe-panel--hero {
+        padding: 76px 18px 58px;
+        gap: 6px;
+    }
+    .universe-panel--hero .home-3d-head .section-title {
+        font-size: clamp(1.75rem, 8.4vw, 3rem);
+    }
+    .universe-panel--hero .section-intro,
+    .universe-panel--hero .hero-lead {
+        font-size: .84rem;
+        line-height: 1.42;
+    }
+    .universe-panel--hero .hero-actions .button {
+        padding: 10px 8px;
+        font-size: .78rem;
+    }
+    .universe-panel--hero .hero-note {
+        font-size: .78rem;
+        line-height: 1.4;
+    }
+    .universe-panel--hero .hero-stats { margin-top: 10px; }
+    .universe-panel--hero .hero-stats .stat { padding: 8px 6px 10px; }
+    .universe-panel--hero .stat-value { font-size: 1.3rem; }
+    .universe-panel--hero .stat-label { font-size: 8px; }
+    .universe-panel--hero .home-3d-meta { font-size: 9px; gap: 10px; }
+}
+
+@media (max-width: 720px) and (max-height: 600px) {
+    .universe-panel--hero {
+        padding: 70px 14px 44px;
+        gap: 4px;
+    }
+    .universe-panel--hero .home-3d-head .section-title {
+        font-size: clamp(1.65rem, 8.2vw, 2.7rem);
+    }
+    .universe-panel--hero .section-intro,
+    .universe-panel--hero .hero-lead {
+        font-size: .8rem;
+        line-height: 1.38;
+    }
+    .universe-panel--hero .hero-note { font-size: .74rem; }
+    .universe-panel--hero .hero-actions { gap: 6px; }
+    .universe-panel--hero .hero-actions .button {
+        padding: 8px 6px;
+        font-size: .7rem;
+        letter-spacing: .04em;
+        gap: 6px;
+    }
+    .universe-panel--hero .hero-actions .icon { width: 14px; height: 14px; }
+    .hero--panel .hero-scroll { display: none; }
+    .universe-panel--hero .hero-stats .stat { padding: 6px 5px 8px; }
+    .universe-panel--hero .stat-value { font-size: 1.18rem; }
+    .universe-panel--hero .stat-label { font-size: 7.5px; letter-spacing: .08em; }
+    .universe-panel--hero .home-3d-meta { font-size: 8px; }
+}
+
+/* Short laptop viewports: keep the first panel exactly one viewport high. */
+@media (min-width: 721px) and (max-height: 740px) {
+    .universe-panel--hero {
+        padding: 78px var(--gutter) 64px;
+        gap: 8px;
+    }
+    .universe-panel--hero .home-3d-head .section-title {
+        font-size: clamp(3rem, 1rem + 5.6vw, 5.6rem);
+    }
+    .universe-panel--hero .hero-stats {
+        margin-top: clamp(14px, 2.2vh, 22px);
+    }
+    .universe-panel--hero .stat {
+        padding: 12px 14px 14px;
+    }
+}
+
+@media (min-width: 721px) and (max-height: 640px) {
+    .universe-panel--hero {
+        padding: 84px var(--gutter) 44px;
+    }
+    .hero--panel .hero-scroll { display: none; }
 }
