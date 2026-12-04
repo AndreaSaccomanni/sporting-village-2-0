@@ -1,0 +1,75 @@
+# Piano di redesign — Sporting Village 2.0
+
+## Obiettivo
+Rendere il sito vetrina più moderno e cinematografico senza perdere nulla: route, testi, descrizioni corsi, contatti, meta e anchor restano. La home diventa un universo 3D a tutta scena con gli 8 corsi come pianeti. Nessun backend, nessuna build, output statico in `static/`.
+
+## Vincoli di progetto
+- Modalità ESISTENTE: branch `redesign/2026-12-03`; nessun push/deploy senza richiesta.
+- HTML/CSS/JS vanilla; niente framework, niente Tailwind, niente UI kit.
+- Route: tutte le 15 `.html` + anchor elencati in `design/brief.md`.
+- Peso: prima vista ≤ 300 KB gzip, entry JS ≤ 180 KB, CSS ≤ 40 KB, font ≤ 150 KB, chunk 3D lazy ≤ 1.5 MB.
+- Un solo canvas WebGL: solo `index.html`. Fallback statico + `prefers-reduced-motion`.
+
+## File e proprietari
+| File / area | Azione | Proprietario |
+|---|---|---|
+| `static/site.css` | Riscrittura token, layout, componenti, pannelli, card, header/footer, responsive | design-architect |
+| `static/index.html` | Nuova struttura home: hero a tutta scena, sezioni leggibili, elenco corsi accessibile, testi preservati | layout-content |
+| `static/servizi.html` + 13 pagine generate | Nuova presentazione, stessi testi/link/meta | layout-content |
+| `scripts/build_pages.py` | Adeguare template header/footer/sezioni al nuovo sistema; rigenerare le 13 pagine | layout-content |
+| `static/js/home-3d.js` | Scena universo: nucleo, 8 pianeti, particelle, camera su scroll, hover/click/drag, cleanup | scene-3d |
+| `static/js/home-3d-loader.js` | Caricamento lazy dopo 2,4 s, saveData, fallback, reduced motion; il renderer reale rileva WebGL2 | scene-3d |
+| `static/js/site.js` | Transizioni zoom-in/zoom-out tra pagine, reveal, menu mobile, progress | motion-transitions |
+| `static/js/transitions.js` (nuovo, solo se necessario) | Gestione navigazione e View Transitions con fallback | motion-transitions |
+| `design/references/screen-recordings/*` | Frame di reference già estratti | orchestratore |
+| `static/images/universe-1280.webp` + `universe-390.webp` | Poster statico di fallback (27 KB / 15 KB) | scene-3d |
+
+Nessun altro file toccato. `static/fonts/`, `static/images/` esistenti invariati salvo poster di fallback.
+
+## Sequenza
+1. **design-architect** — design system: palette ricalibrata sulle tonalità esistenti, tipografia, spaziature, griglia, componenti (header, sezioni, card corso, pannelli vetro, CTA), stati focus/hover, responsive. Nessun contenuto.
+2. **layout-content** — scheletro e contenuti: home con hero a tutta scena + elenco corsi accessibile, pagine interne riallineate, `build_pages.py` aggiornato e pagine rigenerate. Stessi testi/link/meta.
+3. **scene-3d + motion-transitions in parallelo** — scena universo e transizioni tra pagine.
+4. **layout-content** — integrazione di scena e motion nel markup della home e nelle pagine, senza cambiare contenuti.
+5. **qa-verifier** — verifica criteri; nessuna modifica ai sorgenti.
+6. Un solo giro di correzioni, assegnato al proprietario del file che fallisce.
+
+## Criteri di accettazione
+- **A-EXIST-1 Route parity**: tutte le 15 route `.html` e gli anchor `#catalogo`, `#formule`, `#percorso`, `#servizi`, `#sala-pesi`, `#home-3d`, `#contatti`, `#top`, `#contenuto` rispondono 200 e i link interni non sono rotti.
+- **A-EXIST-2 Content parity**: ogni voce di `design/content-inventory.md` (heading, paragrafi chiave, CTA, telefoni, WhatsApp, Instagram, Maps, meta, alt utili) è presente con lo stesso testo. Le sezioni orari, staff, marquee, banda arte e intro palestra sono state rimosse dalla home su richiesta: i contenuti restano nelle pagine dedicate, non cancellati.
+- **A-EXIST-3 Stabilità**: server statico senza errori in console; fallback senza WebGL2, con `saveData`, con WebGL perso e con reduced motion; nessun canvas fuori dalla home.
+- **A-EXIST-4 Peso**: home prima vista ≤ 300 KB gzip; entry JS ≤ 180 KB; CSS ≤ 40 KB gzip; font ≤ 150 KB; chunk 3D lazy ≤ 1.5 MB; poster ≤ 300 KB.
+- **A-HOME-1 Universo**: la prima vista è il pannello di presentazione a tutto schermo; scorrendo, l'universo 3D emerge con nucleo e 8 pianeti-corso; nella fascia dell'universo hover/focus evidenzia e click/tap apre la scheda corso. Sopra le card i pianeti non intercettano i click.
+- **A-HOME-2 Scroll**: lo scroll muove camera e reveal in modo fluido; le sezioni restano leggibili; il 3D continua fino alla fine della sezione corsi e poi si ferma; le card corso restano link accessibili da tastiera e screen reader.
+- **A-MOTION-1 Transizioni**: navigazione interna con zoom-in della pagina corrente e zoom-out di rivelazione della nuova; reduced motion = cambio immediato; nessun errore se View Transitions non è supportato.
+- **A-QA-1 Verifica visiva**: screenshot a 360, 768 e 1280 px; nessun overflow orizzontale; contrasto e focus visibili; axe senza violazioni critiche.
+
+## Rischi e mitigazioni
+- **WebGL pesante su telefoni vecchi**: scena lazy fuori dall'entry, dpr limitato, particelle ridotte su mobile, fallback poster, reduced motion a frame singolo.
+- **Scroll bloccato o sequestrato**: la scena segue lo scroll nativo, nessun `preventDefault` sullo scroll; sezioni con altezza reale.
+- **Leggibilità sopra il 3D**: pannelli traslucidi con contrasto verificato; testo non sopra zone troppo luminose.
+- **Transizioni cross-browser**: fallback JS/CSS; nessuna dipendenza da View Transitions.
+- **Duplicazione markup in 15 file**: modifiche veicolate da `build_pages.py`; check di parità dopo la rigenerazione.
+- **Contenuti "da confermare"**: orari/quota/sede yoga restano testo, non dati certi.
+- **Nessun test/build**: QA manuale con Playwright + axe, screenshot e controllo console; nessuna asserzione automatica sul contenuto.
+- **Foto future**: non blocca; la scena è procedurale e le foto staff restano quelle attuali.
+- **Sala pesi 3D**: fuori scope di questa fase; annotata come evoluzione.
+
+## Stato
+Implementazione completata e verificata. Checkpoint allineato su `redesign/2026-12-03`: home pannello + universo rivelato, sezioni alleggerite, poster WebP, transizioni 720 ms, QA console/axe/LCP. Nessun push o deploy.
+
+## Decisioni prese in corso d'opera
+- Home riordinata: il pannello di presentazione occupa la prima schermata; scorrendo, l'universo 3D emerge (pianeti che si staccano dal nucleo con scala e raggio orbitale progressivi, camera che si allarga). Corsi, sala pesi, servizi, contatti e footer restano; marquee, banda arte, intro palestra, orari e staff escono dalla home e restano raggiungibili dal menu e dalle pagine.
+- Il 3D resta attivo fino alla fine della sezione corsi; i pianeti sono cliccabili solo nella fascia dell'universo, non sulle card. Nessuna libreria GSAP aggiunta: il loop scroll/3D esistente copre il reveal senza +70 KB né un secondo driver; le skill GSAP sono state consultate per timing/cleanup.
+- Rimosso il probe WebGL2 dal loader: era un secondo contesto e un long task che ritardava l'LCP. Il renderer reale fa già il controllo WebGL2 con fallback.
+- Home scene-first: la prima vista è quasi solo universo 3D con eyebrow, h1 compatto e hint; presentazione, CTA, nota e statistiche passano in un pannello di vetro nel capitolo `#home-3d`. Nessun testo rimosso.
+- Transizioni: uscita 300 ms con zoom verso il punto cliccato (`transform-origin`), ingresso 420 ms da scala 1,08 a 1; totale 720 ms, entro la specifica 500–800 ms. La scena 3D smette di disegnare durante l'uscita per liberare il thread.
+- Etichette pianeti solo sul pianeta attivo (hover/focus): niente nomi sovrapposti. La prima vista è centrata e a schermo pieno su ogni dispositivo.
+- Interazione limitata alla prima schermata: fuori da lì i pianeti non sono cliccabili e l'etichetta non compare, ma la scena continua ad animarsi; le card corsi restano normali link.
+- Mobile: tier leggero (dpr 1, 30 fps, particelle 160, geometrie ridotte, niente env map né blur), poster WebP 15 KB mostrato subito e come fallback, fallback colore OKLCH→hex per browser datati.
+- Rimossa la libreria Motion (191 KB) e la coreografia mobile: la home mobile usa animazioni CSS, entry JS e LCP migliorano. Eliminati `static/js/motion.js` e la licenza.
+- Rimossa la mappa orbitale DOM `.course-orbit` e `static/js/course-orbit.js`: gli 8 pianeti sono nella scena WebGL, le card corso restano la versione accessibile.
+- La scena 3D parte 2,4 s dopo il load, dopo due frame: la prima schermata dipinge testo e logo prima del costo di inizializzazione WebGL e l'LCP resta ≤ 2,5 s.
+- Etichette pianeti: collision avoidance con nudging; sotto 1000 px sono nascoste per leggibilità. L'ottava etichetta compare ruotando o su hover/focus; tutte le card restano accessibili.
+- Preload dei font Chakra Petch 700 e Space Grotesk 400 su tutte le pagine.
+- Aria-label del brand estesa con "Alviano" per evitare il mismatch nome visibile/etichetta.

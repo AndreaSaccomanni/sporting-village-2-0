@@ -7,7 +7,9 @@
     <title>La palestra · Sporting Village 2.0</title>
     <link rel="icon" type="image/png" href="images/favicon.png" sizes="any" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <link rel="stylesheet" href="site.css" />
+    <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css?v=9" />
     <meta name="description" content="900 mq ad Alviano: sala pesi, spazio corsi e Centro Salute. Tre percorsi per la sala pesi: base, programmazione a lungo termine e personal." />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="https://andreasaccomanni.github.io/sporting-village-2-0/palestra.html" />
@@ -28,7 +30,7 @@
     
     <header class="site-header" id="site-header">
         <div class="header-inner">
-            <a class="brand" href="index.html" aria-label="Sporting Village 2.0 — torna alla home">
+            <a class="brand" href="index.html" aria-label="Sporting Village 2.0 Alviano — torna alla home">
                 <img class="brand-mark" src="images/logo-mark.png" width="99" height="55" alt="" />
                 <span class="brand-text">
                     <span class="brand-name">Sporting Village</span>
@@ -102,19 +104,19 @@
                     <p class="section-intro" data-reveal data-delay="1">Non un solo modo di intendere la sala pesi. Scegli il livello di supporto che vuoi: dalla scheda inclusa al personal che ti segue per tutta la sessione.</p>
                 </div>
                 <div class="paths-grid">
-                <article class="path-option">
+                <article class="path-option" data-reveal>
                     <span class="path-option-num">01</span>
                     <span class="path-option-label">Base</span>
                     <h3>Pacchetto base</h3>
                     <p>La scheda personalizzata è inclusa nell'abbonamento: parti con un programma costruito su di te e allenati in autonomia.</p>
                 </article>
-                <article class="path-option">
+                <article class="path-option" data-reveal data-delay="1">
                     <span class="path-option-num">02</span>
                     <span class="path-option-label">Percorso</span>
                     <h3>Programmazione a lungo termine</h3>
                     <p>Per chi vuole allenarsi in maniera più specifica, con un piano che dura nel tempo e verifiche periodiche.</p>
                 </article>
-                <article class="path-option">
+                <article class="path-option" data-reveal data-delay="2">
                     <span class="path-option-num">03</span>
                     <span class="path-option-label">Personal</span>
                     <h3>Personal</h3>
@@ -170,7 +172,7 @@
     
     <footer class="site-footer">
         <div class="footer-inner">
-            <a class="brand brand--footer" href="index.html" aria-label="Sporting Village 2.0 — torna alla home">
+            <a class="brand brand--footer" href="index.html" aria-label="Sporting Village 2.0 Alviano — torna alla home">
                 <img class="brand-mark" src="images/logo-mark.png" width="99" height="55" alt="" />
                 <span class="brand-text">
                     <span class="brand-name">Sporting Village</span>
@@ -208,6 +210,6 @@
   </symbol>
 </svg>
 
-    <script src="js/site.js"></script>
+    <script src="js/site.js?v=9"></script>
 </body>
 </html>

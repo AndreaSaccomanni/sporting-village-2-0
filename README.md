@@ -1,6 +1,6 @@
 # Sporting Village 2.0 — sito multi-pagina
 
-Sito statico (HTML, CSS e JavaScript, senza build) per **ASD Sporting Village 2.0**, palestra e centro corsi ad Alviano (TR). La home ha una scena 3D astratta a tutto schermo che accompagna lo scroll; ogni voce del menu ha una pagina dedicata, ogni corso ha la sua scheda con insegnante, orari e dettagli. Non ha database, autenticazione, form o cookie di profilazione.
+Sito statico (HTML, CSS e JavaScript, senza build) per **ASD Sporting Village 2.0**, palestra e centro corsi ad Alviano (TR). La home apre su un pannello a tutto schermo con la presentazione e le statistiche; scorrendo, l'universo 3D emerge con gli otto corsi come pianeti cliccabili. Sotto restano i corsi, la sala pesi, i servizi e i contatti; orari e staff si raggiungono dal menu, senza appesantire la home. Ogni corso ha la sua scheda con insegnante, orari e dettagli. Le pagine si aprono con una transizione zoom di 720 ms, disattivata per chi preferisce ridurre il movimento. Non ha database, autenticazione, form o cookie di profilazione.
 
 ## Anteprima in locale
 
@@ -31,7 +31,7 @@ Non serve un dominio: gli URL canonici e `og:url` sono già impostati su `https:
 
 | File | Contenuto |
 |---|---|
-| `static/index.html` | Home: hero e sezioni sopra un unico sfondo 3D fisso (corsi, palestra, servizi, orari, staff, contatti) |
+| `static/index.html` | Home: pannello di presentazione a tutto schermo, universo 3D rivelato dallo scroll, corsi, sala pesi, servizi e contatti; orari e staff restano nelle pagine dedicate |
 | `static/corsi.html` | Catalogo degli otto corsi con filtro per categoria |
 | `static/corso-*.html` | Una pagina per corso: programma, benefici, insegnante, orari, corsi correlati |
 | `static/servizi.html` | Abbonamenti mensile e annuale, percorso personalizzato, servizi e promozioni |
@@ -40,15 +40,13 @@ Non serve un dominio: gli URL canonici e `og:url` sono già impostati su `https:
 | `static/staff.html` | Team fisso e insegnanti dei corsi |
 | `static/contatti.html` | Leonardo e Jacopo, telefono e WhatsApp, sede e social |
 | `static/site.css` | Design system, layout, animazioni, responsive; trattamenti traslucidi delle sezioni sulla scena 3D |
-| `static/js/site.js` | Menu mobile, reveal on scroll, barra di avanzamento, filtro corsi, coreografia Motion della home mobile, tilt 3D delle card |
-| `static/js/home-3d.js` | Sfondo 3D astratto: nucleo metallico, guscio wireframe, anello orbitale, polvere; quattro keyframe di camera, scroll/pointer damped e trascinamento del nucleo |
+| `static/js/site.js` | Menu mobile, reveal on scroll, barra di avanzamento, filtro corsi, tilt 3D delle card, transizioni zoom tra pagine (300 ms in uscita, 420 ms in ingresso) |
+| `static/js/home-3d.js` | Universo 3D: nucleo metallico, otto pianeti-corso, orbite, campo di particelle e nebulose; camera su scroll, drag e hover. I pianeti sono cliccabili solo nella prima schermata; l'etichetta compare solo sul pianeta attivo |
 | `static/js/home-3d-loader.js` | Caricamento differito dopo il load; fallback CSS per WebGL2 assente, `saveData` o errore; reduced motion renderizza un solo frame statico |
-| `static/js/course-orbit.js` | Universo corsi: otto pianeti cliccabili, drag con inerzia, readout, frecce, pausa in hover e layout mobile |
 | `static/js/three.module.min.js` + `three.core.min.js` | Three.js r180 self-hosted (MIT); nessuna CDN a runtime |
 | `static/js/three.LICENSE.txt` | Licenza MIT di Three.js |
-| `static/js/motion.js` | Motion 14.14.0 (UMD, locale, MIT): caricato solo nella home mobile; licenza in `motion.LICENSE.txt` |
 | `static/fonts/` | Chakra Petch e Space Grotesk, self-hosted (licenza SIL OFL) |
-| `static/images/` | Logo, favicon e immagine social |
+| `static/images/` | Logo, favicon, immagine social e poster statici dell'universo (`universe-390.webp`, `universe-1280.webp`) mostrati prima del WebGL e come fallback |
 | `static/images/art/` | 14 pannelli SVG originali per gli hero delle pagine (impianti, corsi, servizi, staff, contatti) |
 | `static/images/staff/` | Ritratti dello staff ricavati dalle card Instagram |
 | `scripts/build_pages.py` | Generatore delle pagine interne e dei corsi (strumento di sviluppo) |
@@ -111,13 +109,14 @@ Il sito è pronto per essere caricato così com'è su GitHub Pages, Cloudflare P
 - Ogni pagina corso mostra l'insegnante, gli orari e i corsi correlati; il vecchio blocco ripetuto “Da qui, dove vuoi andare?” è stato rimosso dalle pagine corso.
 - Le pagine interne hanno un hero a tutta altezza su mobile: la prima schermata resta scura, senza sezioni chiare.
 - Nella home mobile lo staff è nascosto e la riga statistiche passa sotto l’hero: la prima schermata è dedicata allo slogan, con il 2.0 affiancato al titolo.
-- La home mobile carica Motion solo sotto 720px e con `prefers-reduced-motion` disattivato; titolo, 2.0, testi e glow hanno un ingresso coreografato.
+- La home mobile usa solo animazioni CSS (transform e opacity), disattivate con `prefers-reduced-motion`.
 - Ogni pagina interna sostituisce il grande numero con un pannello grafico SVG originale; la home ha una banda grafica “Otto discipline” tra corsi e palestra. I pannelli hanno un drift lento, disattivato con reduced motion.
 - **Universo Sporting Village**: la home è un sistema 3D. Il canvas fisso disegna un nucleo astratto con camera a quattro keyframe che segue lo scroll; il nucleo si può ruotare trascinando l’area dedicata nell’hero. Nessun hijack: lo scroll nativo resta nativo.
 - **Orbit dei corsi**: nella sezione Corsi, un modulo foreground (DOM + CSS 3D) mette gli otto corsi in orbita. Si trascina per ruotare, hover/focus aggiornano il readout, le frecce cambiano corso; ogni pianeta è un link alla scheda. Su mobile si impila sotto il copy, resta trascinabile e non blocca lo scroll verticale.
 - **Home scura**: sezioni dark `rgba(7, 10, 8, .62)`, ex-light `rgba(9, 14, 11, .72)`, contatti `.82`, footer `.88`; le card hanno tilt 3D al puntatore (solo pointer fine) e gli ingressi di sezione usano una leggera rotazione prospettica. L’hero mobile crea uno spazio dedicato al nucleo prima del testo.
 - **Budget 3D**: 5 draw call WebGL, circa 15k triangoli, 179 KB gzip per Three.js + 4,8 KB per la scena, 0,6 KB per il loader e 2,5 KB per l’orbita; DPR limitato a 1.75 desktop / 1 low-tier mobile; nessuna shadow map né post-processing. L’orbita corsi è DOM, non un secondo contesto WebGL. Scroll, pointer e camera passano da un solo valore damped; il loop si ferma a tab nascosto.
-- **Fallback 3D**: reduced motion → un frame statico senza loop e orbita immobile ma navigabile; WebGL2 assente, `saveData`, errore di caricamento o JavaScript disattivato → poster CSS a gradiente; l’orbita senza JS resta nascosta e le card corsi restano disponibili. `webglcontextlost` ferma la scena e mostra il fallback.
+- **Fallback 3D**: reduced motion → un frame statico senza loop, con i pianeti ancora cliccabili; WebGL2 assente, `saveData`, errore di caricamento o JavaScript disattivato → poster statico dell'universo (WebP, 15–27 KB); senza JS la scena resta nascosta e le card corsi restano disponibili. `webglcontextlost` ferma la scena e mostra il fallback.
+- **Mobile**: tier leggero con dpr 1, 30 fps, geometrie ridotte, niente environment map né blur di sfondo; il poster resta visibile durante l'inizializzazione della scena.
 - La home mobile chiude la prima schermata con un indicatore “Scorri”; il filtro del catalogo usa un fade-through breve e il conteggio visibile dei corsi. Il cursore luminoso delle card è aggiornato con `requestAnimationFrame`. Il pulse dei label usa transform/opacity, non box-shadow.
 - I cross-link tra pagine usano una barra compatta “Continua” con pillole, non tre card ripetute.
 - I link testuali non hanno sottolineatura; restano riconoscibili da colore, freccia e hover.

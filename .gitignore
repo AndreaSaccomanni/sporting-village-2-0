@@ -2,3 +2,6 @@ __pycache__/
 *.py[cod]
 .DS_Store
 Thumbs.db
+
+# catture e frame di QA/reference, non servono al sito pubblicato
+design/references/

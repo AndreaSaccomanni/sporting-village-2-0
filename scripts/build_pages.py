@@ -58,7 +58,7 @@ def header(active):
     return f"""
     <header class="site-header" id="site-header">
         <div class="header-inner">
-            <a class="brand" href="index.html" aria-label="Sporting Village 2.0 — torna alla home">
+            <a class="brand" href="index.html" aria-label="Sporting Village 2.0 Alviano — torna alla home">
                 <img class="brand-mark" src="images/logo-mark.png" width="99" height="55" alt="" />
                 <span class="brand-text">
                     <span class="brand-name">Sporting Village</span>
@@ -105,7 +105,7 @@ def footer():
     return f"""
     <footer class="site-footer">
         <div class="footer-inner">
-            <a class="brand brand--footer" href="index.html" aria-label="Sporting Village 2.0 — torna alla home">
+            <a class="brand brand--footer" href="index.html" aria-label="Sporting Village 2.0 Alviano — torna alla home">
                 <img class="brand-mark" src="images/logo-mark.png" width="99" height="55" alt="" />
                 <span class="brand-text">
                     <span class="brand-name">Sporting Village</span>
@@ -201,7 +201,9 @@ def shell(active, title, description, body_class, content, og_title=None):
     <title>{title}</title>
     <link rel="icon" type="image/png" href="images/favicon.png" sizes="any" />
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
-    <link rel="stylesheet" href="site.css" />
+    <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="site.css?v=9" />
     <meta name="description" content="{description}" />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="{SITE_URL}/__PAGE__" />
@@ -224,7 +226,7 @@ def shell(active, title, description, body_class, content, og_title=None):
     <main id="contenuto" tabindex="-1">{content}</main>
     {footer()}
     {SPRITE}
-    <script src="js/site.js"></script>
+    <script src="js/site.js?v=9"></script>
 </body>
 </html>
 """
@@ -412,13 +414,11 @@ def course_card(c, filterable=False):
 def instructor_card(inst):
     if inst.get("photo"):
         avatar = f'<img src="{inst["photo"]}" width="120" height="120" alt="{inst["name"]}" loading="lazy" />'
-        cls = " instructor-avatar--photo"
     else:
         avatar = f'<span>{inst["initials"]}</span>'
-        cls = ""
     return f"""
                 <article class="instructor-card">
-                    <div class="instructor-avatar{cls}" aria-hidden="true">{avatar}</div>
+                    <div class="instructor-avatar" aria-hidden="true">{avatar}</div>
                     <div>
                         <span class="instructor-label">Insegnante</span>
                         <h3>{inst["name"]}</h3>
@@ -451,7 +451,7 @@ def course_page(c):
         breadcrumb([("Home", "index.html"), ("Corsi", "corsi.html"), (c["name"], None)]),
         art_label=c["tag"]
     ) + f"""
-        <section class="section section-light course-page">
+        <section class="section section-dark">
             <div class="section-shell">
                 {meta}
                 <div class="course-layout">
@@ -476,7 +476,7 @@ def course_page(c):
                 </div>
             </div>
         </section>
-        <section class="section section-dark">
+        <section class="section section-light">
             <div class="section-shell">
                 <div class="section-head section-head--tight">
                     <div data-reveal><p class="eyebrow">Continua</p><h2 class="section-title">Altri corsi.</h2></div>
@@ -531,12 +531,12 @@ def palestra_page():
         ("03", "Personal", "Un personal trainer al tuo fianco per tutto l'allenamento: tecnica, carichi e ritmo seguiti da vicino.", "Personal"),
     ]
     path_cards = "".join(f"""
-                <article class="path-option">
+                <article class="path-option" data-reveal{f' data-delay="{i}"' if i else ''}>
                     <span class="path-option-num">{n}</span>
                     <span class="path-option-label">{lab}</span>
                     <h3>{t}</h3>
                     <p>{d}</p>
-                </article>""" for n, t, d, lab in paths)
+                </article>""" for i, (n, t, d, lab) in enumerate(paths))
     content = page_hero(
         'La palestra<span>.</span>',
         "900 mq ad Alviano: sala pesi, spazio per i corsi e un Centro Salute con professionisti che lavorano insieme.",

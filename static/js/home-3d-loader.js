@@ -4,27 +4,32 @@
     const mount = document.getElementById("gym-mount");
     if (!mount) return;
 
+    const TIMEOUT = 8000;
     let requested = false;
 
     function fallback() {
+        if (mount.classList.contains("is-ready")) return;
         mount.classList.add("is-fallback");
     }
 
     function loadScene() {
         if (requested) return;
         requested = true;
+        mount.dataset.sceneRequested = "1";
 
         const script = document.createElement("script");
         script.type = "module";
-        script.src = "js/home-3d.js";
-        script.addEventListener("error", fallback, { once: true });
+        script.src = "js/home-3d.js?v=9";
+        script.addEventListener("error", function () {
+            fallback();
+        }, { once: true });
         document.head.appendChild(script);
 
         window.setTimeout(function () {
             if (!mount.classList.contains("is-ready") && !mount.classList.contains("is-fallback")) {
                 fallback();
             }
-        }, 10000);
+        }, TIMEOUT);
     }
 
     const connection = navigator.connection;
@@ -33,25 +38,26 @@
         return;
     }
 
-    const testCanvas = document.createElement("canvas");
-    const gl = testCanvas.getContext("webgl2");
-    if (!gl) {
-        fallback();
-        return;
-    }
-    const lose = gl.getExtension("WEBGL_lose_context");
-    if (lose) lose.loseContext();
-
     function idle(callback) {
-        if (window.requestIdleCallback) window.requestIdleCallback(callback, { timeout: 1200 });
-        else window.setTimeout(callback, 180);
+        if (window.requestIdleCallback) window.requestIdleCallback(callback, { timeout: 2000 });
+        else window.setTimeout(callback, 240);
+    }
+
+    /* Let the first screen (hero text and logo) paint before the WebGL scene
+       starts compiling shaders and building geometry. */
+    function schedule() {
+        window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+                window.setTimeout(function () {
+                    idle(loadScene);
+                }, 2400);
+            });
+        });
     }
 
     if (document.readyState === "complete") {
-        idle(loadScene);
+        schedule();
     } else {
-        window.addEventListener("load", function () {
-            idle(loadScene);
-        }, { once: true });
+        window.addEventListener("load", schedule, { once: true });
     }
 })();
