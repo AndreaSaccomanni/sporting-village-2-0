@@ -203,7 +203,7 @@ def shell(active, title, description, body_class, content, og_title=None):
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="site.css?v=27" />
+    <link rel="stylesheet" href="site.css?v=35" />
     <meta name="description" content="{description}" />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="{SITE_URL}/__PAGE__" />
@@ -226,7 +226,7 @@ def shell(active, title, description, body_class, content, og_title=None):
     <main id="contenuto" tabindex="-1">{content}</main>
     {footer()}
     {SPRITE}
-    <script src="js/site.js?v=27"></script>
+    <script src="js/site.js?v=32"></script>
 </body>
 </html>
 """
