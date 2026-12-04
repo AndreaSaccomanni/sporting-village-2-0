@@ -3724,8 +3724,8 @@ html.is-entering main {
 }
 
 .home-3d--reveal {
-    min-height: 100vh;
-    min-height: 100svh;
+    min-height: 180vh;
+    min-height: 180svh;
     display: grid;
     align-content: end;
     padding: 0 var(--gutter) clamp(44px, 9vh, 88px);
@@ -3874,7 +3874,8 @@ html.is-entering main {
 }
 
 @media (max-width: 1000px) {
-    .page-home .hero.hero--panel {
-        background: linear-gradient(90deg, var(--veil-1), var(--veil-hero) 58%, transparent 90%);
+    .panel.universe-panel--hero {
+        background-color: transparent;
     }
 }
+
