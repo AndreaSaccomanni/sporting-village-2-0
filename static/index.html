@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="site.css?v=20" />
+    <link rel="stylesheet" href="site.css?v=27" />
     <meta name="description" content="Sporting Village 2.0, Alviano (TR): danza aerea, calisthenics, yoga, pilates, boxe, funzionale, posturale e Zumba. Scopri i corsi e contattaci." />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="https://andreasaccomanni.github.io/sporting-village-2-0/" />
@@ -146,6 +146,7 @@
 
         <section class="home-3d home-3d--reveal" id="home-3d" aria-label="Universo 3D dei corsi">
             <div class="planet-labels" id="planet-labels" data-planet-labels aria-hidden="true"></div>
+            <div class="planet-badges" data-planet-badges aria-hidden="true"></div>
             <div class="universe-cue" data-reveal>
                 <p class="eyebrow"><span class="pulse-dot"></span> Otto pianeti · otto corsi</p>
                 <p class="universe-hint">Trascina o scorri in orizzontale per ruotare. Apri un pianeta per scoprire il corso.</p>
@@ -153,7 +154,14 @@
             <div class="core-grab" data-core-grab aria-hidden="true">
                 <span>↔</span> Universo SV 2.0 · Trascina
             </div>
+            <nav class="universe-legend" aria-label="Gli otto corsi dell'universo 3D">
+                <p class="universe-legend-title">Gli 8 pianeti sono gli 8 corsi</p>
+                <ul class="universe-legend-list" data-universe-legend></ul>
+                <p class="universe-legend-hint">Stesso numero, stesso corso · Tocca un corso</p>
+            </nav>
         </section>
+
+        <div class="corsi-mark" aria-hidden="true">SV2.0</div>
 
         <section class="section section-dark" id="corsi">
             <div class="section-shell">
@@ -258,7 +266,6 @@
         </section>
 
         <section class="section section-light" id="palestra">
-            <div class="palestra-watermark" aria-hidden="true">SV2.0</div>
             <div class="section-shell">
                 <div class="sala-preview" data-reveal>
                     <div class="sala-preview-head">
@@ -454,7 +461,7 @@
         </symbol>
     </svg>
 
-    <script src="js/site.js?v=20"></script>
-    <script src="js/home-3d-loader.js?v=20" defer></script>
+    <script src="js/site.js?v=27"></script>
+    <script src="js/home-3d-loader.js?v=27" defer></script>
 </body>
 </html>

@@ -87,6 +87,15 @@ const PARTICLE_FRAGMENT = /* glsl */ `
 `;
 
 const clamp = THREE.MathUtils.clamp;
+
+function badgeInk(color) {
+    const channels = [(color >> 16) & 255, (color >> 8) & 255, color & 255].map(function (value) {
+        const channel = value / 255;
+        return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+    });
+    const luminance = 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+    return luminance > 0.42 ? "var(--green-ink)" : "var(--green-bright)";
+}
 const mount = document.getElementById("gym-mount");
 
 if (mount && !mount.dataset.sceneReady) {
@@ -144,7 +153,7 @@ function init(container) {
         return;
     }
 
-    const maxDpr = lowTier ? 1 : 1.75;
+    const maxDpr = lowTier ? 1.5 : 1.75;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
     renderer.setClearColor(BG, 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -204,10 +213,45 @@ function init(container) {
     const labelsRoot = document.querySelector("[data-planet-labels]");
     const labels = labelsRoot ? buildLabels(labelsRoot, planets) : [];
 
+    const badgesRoot = document.querySelector("[data-planet-badges]");
+    const badges = [];
+    if (badgesRoot) {
+        badgesRoot.textContent = "";
+        planets.forEach(function (planet, index) {
+            const el = document.createElement("span");
+            el.className = "planet-badge";
+            el.textContent = String(index + 1).padStart(2, "0");
+            el.style.setProperty("--badge-ink", badgeInk(COURSES[index].color));
+            badgesRoot.append(el);
+            badges.push({ el: el, planet: planet });
+        });
+    }
+
     const cardsBySlug = new Map();
     document.querySelectorAll(".course-card[data-course]").forEach(function (card) {
         cardsBySlug.set(card.getAttribute("data-course"), card);
     });
+
+    const legendList = document.querySelector("[data-universe-legend]");
+    if (legendList) {
+        legendList.textContent = "";
+        COURSES.forEach(function (course, index) {
+            const li = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = "corso-" + course.slug + ".html";
+            const number = document.createElement("span");
+            number.className = "universe-legend-index";
+            number.textContent = String(index + 1).padStart(2, "0");
+            const dot = document.createElement("span");
+            dot.className = "universe-legend-dot";
+            dot.style.setProperty("--dot-color", "#" + course.color.toString(16).padStart(6, "0"));
+            const name = document.createElement("span");
+            name.textContent = course.name;
+            link.append(number, dot, name);
+            li.append(link);
+            legendList.append(li);
+        });
+    }
 
     const grab = document.querySelector("[data-core-grab]");
     const section = document.getElementById("home-3d");
@@ -232,6 +276,8 @@ function init(container) {
     const pointerNdc = new THREE.Vector2(2, 2);
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, inside: false };
     const projected = new THREE.Vector3();
+    const coreWorld = new THREE.Vector3();
+    const coreScale = new THREE.Vector3();
     const toPlanet = new THREE.Vector3();
     const cameraDir = new THREE.Vector3();
     const plannedPosition = new THREE.Vector3();
@@ -243,6 +289,7 @@ function init(container) {
         height: 0,
         chapterTop: 0,
         chapterBottom: 0,
+        coursesTop: 0,
         coursesBottom: 0,
         heroHeight: 1,
         headerBottom: 0,
@@ -318,10 +365,12 @@ function init(container) {
             state.chapterBottom = window.innerHeight * 1.6;
         }
         const courses = document.querySelector("#corsi");
+        state.coursesTop = courses ? courses.offsetTop : Infinity;
         state.coursesBottom = courses ? courses.offsetTop + courses.offsetHeight : state.chapterBottom + height;
         state.keys = buildCameraKeys();
         refreshMasks();
         resizeLabels();
+        updateLegendState();
 
         const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
         if (width && height) {
@@ -444,6 +493,7 @@ function init(container) {
         canvas.style.opacity = String(reduceNow ? 1 : 0.16 + 0.84 * state.reveal);
         renderer.render(scene, camera);
         updateLabels();
+        updateBadges();
         firstFrame = false;
     }
 
@@ -618,6 +668,62 @@ function init(container) {
         label.el.classList.remove("is-visible");
     }
 
+    function hideBadge(badge) {
+        if (!badge.el.classList.contains("is-visible")) return;
+        badge.el.classList.remove("is-visible");
+    }
+
+    function updateBadges() {
+        if (!badgesRoot || !badges.length) return;
+        if (window.innerWidth > 720 || !inUniverse() || !stageClear()) {
+            badges.forEach(hideBadge);
+            return;
+        }
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const headerBottom = state.headerBottom;
+        camera.getWorldDirection(cameraDir);
+
+        core.group.getWorldPosition(coreWorld);
+        core.group.getWorldScale(coreScale);
+        const coreDistance = camera.position.distanceTo(coreWorld);
+        const coreRadius = 1.48 * Math.max(coreScale.x, coreScale.y, coreScale.z);
+        const coreScreenRadius = coreRadius / (coreDistance * Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5))) * (height * 0.5);
+        coreWorld.project(camera);
+        const coreScreenX = (coreWorld.x * 0.5 + 0.5) * width;
+        const coreScreenY = (-coreWorld.y * 0.5 + 0.5) * height;
+
+        badges.forEach(function (badge) {
+            const planet = badge.planet;
+            planet.anchor.getWorldPosition(projected);
+            toPlanet.subVectors(projected, camera.position);
+            const planetDistance = toPlanet.length();
+            if (toPlanet.dot(cameraDir) <= 0.15) {
+                hideBadge(badge);
+                return;
+            }
+            projected.project(camera);
+            if (projected.z < -1 || projected.z > 1) {
+                hideBadge(badge);
+                return;
+            }
+            const x = (projected.x * 0.5 + 0.5) * width;
+            const y = (-projected.y * 0.5 + 0.5) * height;
+            if (x < 8 || x > width - 8 || y < headerBottom + 6 || y > height - 8) {
+                hideBadge(badge);
+                return;
+            }
+            const behindCore = planetDistance > coreDistance &&
+                Math.hypot(x - coreScreenX, y - coreScreenY) < coreScreenRadius * 1.05;
+            if (behindCore) {
+                hideBadge(badge);
+                return;
+            }
+            badge.el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+            badge.el.classList.add("is-visible");
+        });
+    }
+
     function refreshMasks() {
         staticMasks.length = 0;
         textMasks.length = 0;
@@ -755,8 +861,23 @@ function init(container) {
         return y < state.chapterBottom - window.innerHeight * 0.12;
     }
 
+    function stageClear() {
+        const y = window.scrollY || window.pageYOffset || 0;
+        return (state.coursesTop || Infinity) - y > window.innerHeight * 0.55;
+    }
+
+    function updateLegendState() {
+        if (!section) return;
+        const y = window.scrollY || window.pageYOffset || 0;
+        const show = y > (state.heroHeight || window.innerHeight) * 0.9 &&
+            y < state.chapterBottom - window.innerHeight * 0.12 &&
+            stageClear();
+        section.classList.toggle("is-legend-visible", show);
+    }
+
     function onScroll() {
         if (destroyed) return;
+        updateLegendState();
         if (reduceNow) {
             labels.forEach(function (label) {
                 if ((window.scrollY || 0) > state.heroHeight * 0.15) label.el.classList.remove("is-visible");
@@ -1054,7 +1175,10 @@ function init(container) {
             labels.forEach(function (label) { label.el.remove(); });
             labelsRoot.style.display = "";
         }
+        if (badgesRoot) badgesRoot.textContent = "";
+        if (legendList) legendList.textContent = "";
         container.classList.remove("has-webgl", "is-ready", "is-fallback");
+        if (section) section.classList.remove("is-legend-visible");
         document.body.classList.remove("scene-hover");
     }
 
@@ -1073,6 +1197,7 @@ function init(container) {
 
     measure();
     resizeLabels();
+    updateLegendState();
     renderFrame(0, true);
     booted = true;
 
@@ -1133,7 +1258,7 @@ function init(container) {
 function buildCore(lowTier) {
     const group = new THREE.Group();
     const uniforms = { time: { value: 0 } };
-    const detail = lowTier ? 1 : 4;
+    const detail = lowTier ? 3 : 4;
 
     const material = new THREE.MeshStandardMaterial({
         color: 0x0d1a13,
@@ -1159,7 +1284,7 @@ function buildCore(lowTier) {
     group.add(blob);
 
     const corona = new THREE.Mesh(
-        new THREE.SphereGeometry(1.48, lowTier ? 14 : 48, lowTier ? 10 : 32),
+        new THREE.SphereGeometry(1.48, lowTier ? 24 : 48, lowTier ? 16 : 32),
         new THREE.ShaderMaterial({
             vertexShader: CORONA_VERTEX,
             fragmentShader: CORONA_FRAGMENT,
@@ -1172,7 +1297,7 @@ function buildCore(lowTier) {
     group.add(corona);
 
     const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(1.78, 0.007, 4, lowTier ? 36 : 220),
+        new THREE.TorusGeometry(1.78, 0.007, 4, lowTier ? 64 : 220),
         new THREE.MeshBasicMaterial({
             color: ACCENT,
             transparent: true,
@@ -1278,7 +1403,7 @@ function buildPlanet(course, index, lowTier, parent) {
     parent.add(orbit);
 
     const orbitPoints = [];
-    const segments = lowTier ? 32 : 128;
+    const segments = lowTier ? 64 : 128;
     for (let step = 0; step < segments; step += 1) {
         const angle = (step / segments) * Math.PI * 2;
         orbitPoints.push(Math.cos(angle) * course.a, 0, Math.sin(angle) * course.b);
@@ -1307,7 +1432,7 @@ function buildPlanet(course, index, lowTier, parent) {
     });
     const bodyRadius = course.radius * (lowTier ? 1.22 : 1);
     const sphere = new THREE.Mesh(
-        new THREE.SphereGeometry(bodyRadius, lowTier ? 12 : 32, lowTier ? 8 : 24),
+        new THREE.SphereGeometry(bodyRadius, lowTier ? 24 : 32, lowTier ? 18 : 24),
         material
     );
     sphere.userData.slug = course.slug;
