@@ -41,6 +41,7 @@
     --surface-2: #131a15;
     --surface-3: #18211a;
     --surface-4: #1e2a21;
+    --hero-surface: #202923;
     --green: #00d15a;
     --green-bright: #53f58d;
     --green-deep: #007a34;
@@ -89,6 +90,7 @@
     --surface-2: oklch(0.225 0.014 157);
     --surface-3: oklch(0.265 0.016 157);
     --surface-4: oklch(0.31 0.018 157);
+    --hero-surface: oklch(0.270 0.017 156);
 
     --green: oklch(0.752 0.212 149);
     --green-bright: oklch(0.862 0.196 152);
@@ -1114,6 +1116,7 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
 .home-3d {
     position: relative;
     z-index: var(--z-base);
+    margin-block: clamp(72px, 10vh, 128px);
     padding-block: clamp(30px, 5vw, 64px);
 }
 .home-3d .section-shell {
@@ -3622,18 +3625,16 @@ html.is-entering main {
     min-height: 100vh;
     min-height: 100svh;
     padding: 0;
-    background:
-        radial-gradient(ellipse 52% 42% at 50% 44%, var(--black-a35), transparent 72%),
-        radial-gradient(ellipse 62% 52% at 50% 38%, var(--green-a14), transparent 70%),
-        linear-gradient(180deg, var(--veil-1), transparent 28%, transparent 72%, var(--veil-1));
+    background: var(--hero-surface);
 }
 
 /* The page-home gradient is more specific; keep the centered version on the home hero. */
 .page-home .hero.hero--panel {
     background:
-        radial-gradient(ellipse 52% 42% at 50% 44%, var(--black-a35), transparent 72%),
-        radial-gradient(ellipse 62% 52% at 50% 38%, var(--green-a14), transparent 70%),
-        linear-gradient(180deg, var(--veil-1), transparent 28%, transparent 72%, var(--veil-1));
+        radial-gradient(ellipse 58% 48% at 50% 36%, var(--green-a10), transparent 70%),
+        radial-gradient(ellipse 95% 90% at 50% 55%, transparent 55%, var(--black-a20) 100%),
+        linear-gradient(180deg, transparent 72%, var(--bg-soft) 100%),
+        var(--hero-surface);
 }
 
 .hero--panel .hero-glow {
