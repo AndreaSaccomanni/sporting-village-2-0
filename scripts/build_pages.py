@@ -12,8 +12,6 @@ SITE_URL = "https://andreasaccomanni.github.io/sporting-village-2-0"
 NAV = [
     ("corsi", "corsi.html", "Corsi"),
     ("servizi", "servizi.html", "Servizi"),
-    ("palestra", "palestra.html", "La palestra"),
-    ("orari", "orari.html", "Orari"),
     ("staff", "staff.html", "Staff"),
     ("contatti", "contatti.html", "Contatti"),
 ]
@@ -68,10 +66,6 @@ def header(active):
             <nav class="desktop-nav" aria-label="Navigazione principale">
                 {"".join(links)}
             </nav>
-            <a class="button button-primary header-cta" href="contatti.html">
-                Scrivici
-                <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg>
-            </a>
             <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Apri il menu">
                 <span></span><span></span><span></span>
             </button>
@@ -174,22 +168,6 @@ def contact_cta():
 """
 
 
-def next_links(cards):
-    links = ""
-    for label, title, _text, href in cards:
-        links += f'<a class="next-link" href="{href}"><span class="next-link-label">{label}</span><strong>{title}</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>'
-    return f"""
-        <section class="next-section">
-            <div class="section-shell">
-                <div class="next-bar">
-                    <p class="next-heading">Continua</p>
-                    <nav class="next-links" aria-label="Pagine correlate">{links}</nav>
-                </div>
-            </div>
-        </section>
-"""
-
-
 def shell(active, title, description, body_class, content, og_title=None):
     og_title = og_title or title
     return f"""<!DOCTYPE html>
@@ -203,7 +181,7 @@ def shell(active, title, description, body_class, content, og_title=None):
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="site.css?v=35" />
+    <link rel="stylesheet" href="site.css?v=39" />
     <meta name="description" content="{description}" />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="{SITE_URL}/__PAGE__" />
@@ -226,7 +204,7 @@ def shell(active, title, description, body_class, content, og_title=None):
     <main id="contenuto" tabindex="-1">{content}</main>
     {footer()}
     {SPRITE}
-    <script src="js/site.js?v=32"></script>
+    <script src="js/site.js?v=36"></script>
 </body>
 </html>
 """
@@ -479,26 +457,41 @@ def course_page(c):
         <section class="section section-light">
             <div class="section-shell">
                 <div class="section-head section-head--tight">
-                    <div data-reveal><p class="eyebrow">Continua</p><h2 class="section-title">Altri corsi.</h2></div>
+                    <div data-reveal><h2 class="section-title">Altri corsi.</h2></div>
                     <a class="text-link" href="corsi.html">Tutti i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
                 </div>
                 <div class="related-grid">{related}</div>
             </div>
         </section>
-    """ + contact_cta()
+    """
     return shell("corsi", f'{c["name"]} · Sporting Village 2.0', c["lead"], "page-inner page-corso", content)
+
+
+def schedule_rows():
+    rows = ""
+    for c in COURSES:
+        inst = " · ".join(i["name"] for i in c["instructors"])
+        rows += f"""
+                <a class="schedule-item" href="corso-{c["slug"]}.html">
+                    <span class="schedule-course"><small>{c["num"]}</small>{c["name"]}</span>
+                    <span class="schedule-when">{c["when"]}</span>
+                    <span class="schedule-where">{c["where"]}</span>
+                    <span class="schedule-instructor">{inst}</span>
+                </a>"""
+    return rows
 
 
 def corsi_page():
     cards = "".join(course_card(c, True) for c in COURSES)
     filters = [("tutti", "Tutti"), ("forza", "Forza"), ("mobilita", "Mobilità"), ("ritmo", "Ritmo"), ("acrobatica", "Acrobatica")]
     chips = "".join(f'<button class="filter-chip{" is-active" if k == "tutti" else ""}" type="button" data-filter="{k}">{v}</button>' for k, v in filters)
+    rows = schedule_rows()
     content = page_hero(
         'Tutti i corsi<span>.</span>',
-        "Otto discipline, un solo posto. Scegli quella che ti somiglia — o cambia quando vuoi: qui non c'è un solo modo di allenarsi.",
-        "Corsi · Stagione 2026/2027", "corsi",
-        f'<div class="button-row"><a class="button button-primary button-lg" href="#catalogo">Esplora i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a><a class="button button-outline button-lg" href="contatti.html">Chiedi un consiglio <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a></div>',
-        breadcrumb([("Home", "index.html"), ("Corsi", None)]),
+        "Otto discipline, un solo posto. Orari, sedi e dettagli in una pagina unica: scegli il corso che ti somiglia e trova quando allenarti.",
+        "Corsi e orari · Stagione 2026/2027", "corsi",
+        f'<div class="button-row"><a class="button button-primary button-lg" href="#catalogo">Esplora i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a><a class="button button-outline button-lg" href="#orari">Orari e sedi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a></div>',
+        breadcrumb([("Home", "index.html"), ("Corsi e orari", None)]),
         art_label="Forza · Mobilità · Ritmo"
     ) + f"""
         <section class="section section-dark" id="catalogo">
@@ -516,12 +509,32 @@ def corsi_page():
                 </div>
             </div>
         </section>
-    """ + next_links([
-        ("Sala pesi", "Tre percorsi", "Base, programmazione lunga o personal.", "palestra.html#sala-pesi"),
-        ("Servizi", "Abbonamenti", "Mensile, annuale e percorsi su misura.", "servizi.html"),
-        ("Staff", "Le persone", "Chinesiologi e PT che ti seguono.", "staff.html"),
-    ]) + contact_cta()
-    return shell("corsi", "Corsi · Sporting Village 2.0", "Otto discipline allo Sporting Village 2.0 di Alviano: danza aerea, calisthenics, yoga, posturale, funzionale, pilates, boxe e Zumba.", "page-inner page-corsi", content)
+
+        <section class="section section-light" id="orari">
+            <div class="section-shell">
+                <div class="section-head section-head--tight">
+                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">02</span> Orari</p><h2 class="section-title">La settimana<br />del Village.</h2></div>
+                    <p class="section-intro" data-reveal data-delay="1">Orari indicativi raccolti dagli ultimi post del profilo. La stagione in corso può variare: chiedi conferma a Leonardo o Jacopo.</p>
+                </div>
+                <div class="schedule-list">{rows}</div>
+                <p class="schedule-note" data-reveal><strong>Nota:</strong> gli orari della sala pesi e dei corsi possono cambiare durante la stagione. Il calendario ufficiale è in segreteria; qui trovi la fotografia più recente.</p>
+            </div>
+        </section>
+
+        <section class="section section-dark">
+            <div class="section-shell">
+                <div class="section-head">
+                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">03</span> Sala pesi</p><h2 class="section-title">Quando<br />vuoi tu.</h2></div>
+                    <p class="section-intro" data-reveal data-delay="1">La sala pesi ha orari dedicati e tre percorsi: base, programmazione a lungo termine e personal. Chiedi gli orari di apertura aggiornati.</p>
+                </div>
+                <div class="button-row" data-reveal>
+                    <a class="button button-primary" href="palestra.html#sala-pesi">Scopri i tre percorsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
+                    <a class="button button-outline" href="contatti.html">Chiedi gli orari <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a>
+                </div>
+            </div>
+        </section>
+    """ + contact_cta()
+    return shell("corsi", "Corsi e orari · Sporting Village 2.0", "Corsi e orari dello Sporting Village 2.0 di Alviano: danza aerea, calisthenics, yoga, posturale, funzionale, pilates, boxe e Zumba, con giorni, sedi e insegnanti.", "page-inner page-corsi", content)
 
 
 def palestra_page():
@@ -588,62 +601,27 @@ def palestra_page():
                 <p class="plan-note" data-reveal><strong>Il team al completo.</strong> Conosci le persone che seguono i percorsi e gli allenamenti nella pagina Staff.</p>
             </div>
         </section>
-    """ + next_links([
-        ("Corsi", "Le discipline", "Otto corsi, tutti i livelli.", "corsi.html"),
-        ("Servizi", "Abbonamenti", "Formule e percorsi su misura.", "servizi.html"),
-        ("Staff", "Le persone", "Chinesiologi e PT.", "staff.html"),
-    ]) + contact_cta()
+    """
     return shell("palestra", "La palestra · Sporting Village 2.0", "900 mq ad Alviano: sala pesi, spazio corsi e Centro Salute. Tre percorsi per la sala pesi: base, programmazione a lungo termine e personal.", "page-inner page-palestra", content)
 
 
-def orari_page():
-    rows = ""
-    for c in COURSES:
-        inst = " · ".join(i["name"] for i in c["instructors"])
-        rows += f"""
-                <a class="schedule-item" href="corso-{c["slug"]}.html">
-                    <span class="schedule-course"><small>{c["num"]}</small>{c["name"]}</span>
-                    <span class="schedule-when">{c["when"]}</span>
-                    <span class="schedule-where">{c["where"]}</span>
-                    <span class="schedule-instructor">{inst}</span>
-                </a>"""
-    content = page_hero(
-        'Orari<span>.</span>',
-        "Giorni, orari e sedi dei corsi. Il calendario viene aggiornato con gli insegnanti: qui trovi l'ultima versione pubblicata, in segreteria quella definitiva.",
-        "Stagione 2026/2027", "orari",
-        f'<div class="button-row"><a class="button button-primary button-lg" href="contatti.html">Chiedi il calendario <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a><a class="button button-outline button-lg" href="corsi.html">Vedi i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></div>',
-        breadcrumb([("Home", "index.html"), ("Orari", None)]),
-        art_label="Stagione 2026/2027"
-    ) + f"""
-        <section class="section section-light">
-            <div class="section-shell">
-                <div class="section-head section-head--tight">
-                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">01</span> Calendario</p><h2 class="section-title">La settimana<br />del Village.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">Orari indicativi raccolti dagli ultimi post del profilo. La stagione in corso può variare: chiedi conferma a Leonardo o Jacopo.</p>
-                </div>
-                <div class="schedule-list">{rows}</div>
-                <p class="schedule-note" data-reveal><strong>Nota:</strong> gli orari della sala pesi e dei corsi possono cambiare durante la stagione. Il calendario ufficiale è in segreteria; qui trovi la fotografia più recente.</p>
-            </div>
-        </section>
-
-        <section class="section section-dark">
-            <div class="section-shell">
-                <div class="section-head">
-                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">02</span> Sala pesi</p><h2 class="section-title">Quando<br />vuoi tu.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">La sala pesi ha orari dedicati e tre percorsi: base, programmazione a lungo termine e personal. Chiedi gli orari di apertura aggiornati.</p>
-                </div>
-                <div class="button-row" data-reveal>
-                    <a class="button button-primary" href="palestra.html#sala-pesi">Scopri i tre percorsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
-                    <a class="button button-outline" href="contatti.html">Chiedi gli orari <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a>
-                </div>
-            </div>
-        </section>
-    """ + next_links([
-        ("Corsi", "Le discipline", "Danza, forza, mobilità e ritmo.", "corsi.html"),
-        ("Staff", "Le persone", "Chi insegna e chi ti segue.", "staff.html"),
-        ("Contatti", "Parla con noi", "Due referenti, un unico team.", "contatti.html"),
-    ]) + contact_cta()
-    return shell("orari", "Orari · Sporting Village 2.0", "Orari indicativi dei corsi dello Sporting Village 2.0 ad Alviano: calisthenics, boxe, danza aerea, yoga, posturale, pilates, funzionale e Zumba.", "page-inner page-orari", content)
+def orari_redirect():
+    return f"""<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orari · Sporting Village 2.0</title>
+    <link rel="canonical" href="{SITE_URL}/corsi.html" />
+    <meta name="robots" content="noindex,follow" />
+    <meta http-equiv="refresh" content="0; url=corsi.html#orari" />
+    <script>location.replace("corsi.html#orari");</script>
+</head>
+<body>
+    <p>Gli orari sono nella pagina <a href="corsi.html#orari">Corsi e orari</a>.</p>
+</body>
+</html>
+"""
 
 
 STAFF = [
@@ -697,11 +675,7 @@ def staff_page():
                 <div class="instructor-links">{instructors}</div>
             </div>
         </section>
-    """ + next_links([
-        ("Corsi", "Tutte le discipline", "Otto corsi, una pagina per ognuno.", "corsi.html"),
-        ("Orari", "Il calendario", "Giorni, orari e sedi.", "orari.html"),
-        ("Contatti", "Parla con noi", "Leonardo e Jacopo.", "contatti.html"),
-    ]) + contact_cta()
+    """
     return shell("staff", "Staff · Sporting Village 2.0", "Lo staff dello Sporting Village 2.0: Leonardo Bonaccorsi, Jacopo Schiaroli, Matteo Carboni e Rocco Guazzaroni, più gli insegnanti dei corsi.", "page-inner page-staff", content)
 
 
@@ -753,11 +727,7 @@ def contatti_page():
                 </div>
             </div>
         </section>
-    """ + next_links([
-        ("Corsi", "Le discipline", "Otto corsi, tutti i livelli.", "corsi.html"),
-        ("Servizi", "Abbonamenti", "Formule e percorsi.", "servizi.html"),
-        ("Staff", "Le persone", "Il team del Village.", "staff.html"),
-    ])
+    """
     return shell("contatti", "Contatti · Sporting Village 2.0", "Contatta lo Sporting Village 2.0 di Alviano: Leonardo 333 896 6872 e Jacopo 347 354 2153, telefono e WhatsApp.", "page-inner page-contatti", content)
 
 
@@ -772,7 +742,7 @@ def main():
     for c in COURSES:
         write(f"corso-{c['slug']}.html", course_page(c))
     write("palestra.html", palestra_page())
-    write("orari.html", orari_page())
+    write("orari.html", orari_redirect())
     write("staff.html", staff_page())
     write("contatti.html", contatti_page())
 

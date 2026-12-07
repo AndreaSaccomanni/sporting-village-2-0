@@ -185,7 +185,7 @@
     --content: 1240px;
     --content-narrow: 880px;
     --gutter: clamp(20px, 5vw, 72px);
-    --section-y: clamp(80px, 10vw, 148px);
+    --section-y: clamp(40px, 5vw, 64px);
     --header-h: 78px;
 
     /* --- Radius --- */
@@ -417,9 +417,9 @@ main p a:hover { color: var(--green); }
     grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr);
     align-items: end;
     gap: clamp(24px, 4vw, 64px);
-    margin-bottom: clamp(38px, 5vw, 64px);
+    margin-bottom: clamp(24px, 3vw, 40px);
 }
-.section-head--tight { margin-bottom: clamp(26px, 3.5vw, 40px); }
+.section-head--tight { margin-bottom: clamp(18px, 2.2vw, 30px); }
 
 .section-title {
     margin-top: 14px;
@@ -738,14 +738,6 @@ main p a:hover { color: var(--green); }
 .desktop-nav a:hover::after,
 .desktop-nav a.is-active::after { transform: scaleX(1); }
 .desktop-nav a.is-active { color: var(--green); }
-
-.header-cta {
-    flex: 0 0 auto;
-    min-height: 40px;
-    padding: 9px 16px;
-    font-size: 11px;
-    letter-spacing: .1em;
-}
 
 .menu-toggle {
     display: none;
@@ -2552,7 +2544,7 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
 .promo-note strong { color: var(--ink); }
 
 .page-contact {
-    padding-block: clamp(56px, 8vw, 92px);
+    padding-block: clamp(48px, 6vw, 72px);
     color: var(--green-ink);
     background:
         radial-gradient(ellipse 70% 90% at 84% 4%, var(--green-bright), transparent 58%),
@@ -2595,7 +2587,7 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
     transition: color var(--dur) var(--ease);
 }
 .page-contact-details a:hover { color: var(--green-ink-soft); text-decoration: underline; }
-.page-contact--compact { padding-block: clamp(56px, 7vw, 84px); }
+.page-contact--compact { padding-block: clamp(44px, 5vw, 60px); }
 .page-contact--compact .page-contact-inner { max-width: 100%; }
 .page-contact--compact .contact-title { font-size: clamp(2.5rem, 7vw, 5.8rem); }
 .page-contact--compact .page-contact-inner > p:not(.eyebrow) { max-width: 58ch; }
@@ -2949,77 +2941,6 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
 .instructor-link:hover .icon { color: var(--green); }
 .instructor-link:hover .icon { transform: translate(2px, -2px); }
 
-/* ==========================================================================
-   Next links / mini cards
-   ========================================================================== */
-
-.next-section {
-    padding-block: 22px;
-    background: var(--bg);
-    border-top: 1px solid var(--line);
-}
-.next-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-}
-.next-heading {
-    margin: 0;
-    color: var(--muted-2);
-    font-family: var(--display);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .16em;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-.next-links {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    width: min(100%, 800px);
-}
-.next-link {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    padding: 10px 16px;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    text-decoration: none;
-    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
-}
-.next-link-label {
-    color: var(--green);
-    font-family: var(--display);
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: .12em;
-    text-transform: uppercase;
-}
-.next-link strong {
-    min-width: 0;
-    overflow: hidden;
-    color: inherit;
-    font-family: var(--display);
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: .04em;
-    text-overflow: ellipsis;
-    text-transform: uppercase;
-    white-space: nowrap;
-}
-.next-link .icon {
-    margin-left: auto;
-    color: var(--muted);
-    transition: color var(--dur) var(--ease), transform var(--dur) var(--ease-out);
-}
-.next-link:hover { border-color: var(--green-a50); background: var(--green-a06); }
-.next-link:hover .icon { color: var(--green); transform: translate(2px, -2px); }
-
 .home-services-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -3210,8 +3131,7 @@ html.is-entering main {
 @media (max-width: 1000px) {
     :root { --header-h: 74px; }
 
-    .desktop-nav,
-    .header-cta { display: none; }
+    .desktop-nav { display: none; }
     .menu-toggle { display: block; }
     .mobile-panel { display: block; }
 
@@ -3260,8 +3180,6 @@ html.is-entering main {
     .course-source { max-width: 62ch; }
     .related-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .paths-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .next-bar { flex-direction: column; align-items: flex-start; gap: 12px; }
-    .next-links { width: 100%; }
     .schedule-item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 18px; }
     .schedule-course { grid-column: 1 / -1; margin-bottom: 3px; }
     .schedule-instructor { text-align: left; }
@@ -3406,8 +3324,6 @@ html.is-entering main {
     .path-option { min-height: 0; padding: 22px; }
     .path-option::after { display: none; }
     .paths-note { align-items: flex-start; flex-direction: column; }
-    .next-section { padding-block: 16px; }
-    .next-links { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .instructor-link { grid-template-columns: minmax(0, 1fr) 20px; gap: 4px 14px; }
     .instructor-link strong { grid-column: 1 / -1; }
     .instructor-link .icon { grid-column: 2; grid-row: 1; justify-self: end; }
@@ -3457,8 +3373,6 @@ html.is-entering main {
     .filter-chip { padding: 8px 12px; }
     .breadcrumb { font-size: 9px; gap: 6px; }
     .season-actions { align-items: flex-start; flex-direction: column; }
-    .next-link { padding-inline: 13px; }
-    .next-link strong { font-size: 11px; }
 }
 
 /* ==========================================================================
@@ -4136,5 +4050,11 @@ html.is-entering main {
 }
 
 /* The space the user wanted tightened is the corsi → palestra gap. */
-#corsi { padding-bottom: clamp(32px, 4vw, 56px); }
-#palestra { padding-top: clamp(40px, 5vw, 72px); }
+#corsi { padding-bottom: clamp(32px, 4vw, 48px); }
+#palestra { padding-top: clamp(32px, 4vw, 48px); }
+
+/* Mobile: no WebGL universe; keep the 3D experience for desktop and tablet. */
+@media (max-width: 720px) {
+    .page-home .home-bg,
+    .page-home #home-3d { display: none; }
+}

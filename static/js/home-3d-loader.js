@@ -3,6 +3,7 @@
 
     const mount = document.getElementById("gym-mount");
     if (!mount) return;
+    if (window.matchMedia("(max-width: 720px)").matches) return;
 
     const TIMEOUT = 8000;
     let requested = false;

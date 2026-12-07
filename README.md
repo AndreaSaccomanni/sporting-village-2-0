@@ -31,18 +31,18 @@ Non serve un dominio: gli URL canonici e `og:url` sono già impostati su `https:
 
 | File | Contenuto |
 |---|---|
-| `static/index.html` | Home: pannello di presentazione a tutto schermo, universo 3D rivelato dallo scroll, corsi, sala pesi, servizi e contatti; orari e staff restano nelle pagine dedicate |
-| `static/corsi.html` | Catalogo degli otto corsi con filtro per categoria |
+| `static/index.html` | Home: pannello di presentazione a tutto schermo, universo 3D rivelato dallo scroll su desktop e tablet, corsi, sala pesi, servizi e contatti; su telefono l'universo WebGL non viene caricato |
+| `static/corsi.html` | Catalogo degli otto corsi con filtro per categoria e calendario/orari unificato (`#orari`) |
 | `static/corso-*.html` | Una pagina per corso: programma, benefici, insegnante, orari, corsi correlati |
 | `static/servizi.html` | Abbonamenti mensile e annuale, percorso personalizzato, servizi e promozioni |
 | `static/palestra.html` | La palestra, i tre percorsi della sala pesi e il Centro Salute |
-| `static/orari.html` | Calendario indicativo di corsi e sedi |
+| `static/orari.html` | Redirect permanente a `corsi.html#orari` per mantenere il vecchio URL |
 | `static/staff.html` | Team fisso e insegnanti dei corsi |
 | `static/contatti.html` | Leonardo e Jacopo, telefono e WhatsApp, sede e social |
 | `static/site.css` | Design system, layout, animazioni, responsive; trattamenti traslucidi delle sezioni sulla scena 3D |
 | `static/js/site.js` | Menu mobile, reveal on scroll, barra di avanzamento, filtro corsi, tilt 3D delle card, transizioni zoom tra pagine (300 ms in uscita, 420 ms in ingresso) |
 | `static/js/home-3d.js` | Universo 3D: nucleo metallico, otto pianeti-corso, orbite, campo di particelle e nebulose; camera su scroll, drag e hover. I pianeti sono cliccabili solo nella prima schermata; l'etichetta compare solo sul pianeta attivo |
-| `static/js/home-3d-loader.js` | Caricamento differito dopo il load; fallback CSS per WebGL2 assente, `saveData` o errore; reduced motion renderizza un solo frame statico |
+| `static/js/home-3d-loader.js` | Caricamento differito dopo il load; non parte sotto 721 px (telefono), così il 3D resta su desktop e tablet; fallback CSS per WebGL2 assente, `saveData` o errore; reduced motion renderizza un solo frame statico |
 | `static/js/three.module.min.js` + `three.core.min.js` | Three.js r180 self-hosted (MIT); nessuna CDN a runtime |
 | `static/js/three.LICENSE.txt` | Licenza MIT di Three.js |
 | `static/fonts/` | Chakra Petch e Space Grotesk, self-hosted (licenza SIL OFL) |

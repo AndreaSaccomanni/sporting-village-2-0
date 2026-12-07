@@ -14,6 +14,24 @@
     if (year) year.textContent = String(new Date().getFullYear());
 
 
+    /* ---------- Hero: sul telefono lo scroll porta ai corsi, non al 3D ---------- */
+
+    const heroScroll = document.querySelector(".hero-scroll");
+    const mobile3dQuery = window.matchMedia("(max-width: 720px)");
+
+    function syncHeroScrollTarget() {
+        if (!heroScroll) return;
+        const mobile = mobile3dQuery.matches;
+        heroScroll.setAttribute("href", mobile ? "#corsi" : "#home-3d");
+        heroScroll.setAttribute("aria-label", mobile ? "Scorri ai corsi" : "Scorri per esplorare l'universo Sporting Village in 3D");
+    }
+
+    syncHeroScrollTarget();
+    if (typeof mobile3dQuery.addEventListener === "function") {
+        mobile3dQuery.addEventListener("change", syncHeroScrollTarget);
+    }
+
+
     /* ---------- Transizione tra pagine: ingresso ---------- */
 
     const transitionRoot = document.documentElement;
