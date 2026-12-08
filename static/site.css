@@ -4237,3 +4237,17 @@ button,
         letter-spacing: .035em;
     }
 }
+
+/* Mobile: keep the address, drop the redundant opening-hours and social rows. */
+@media (max-width: 720px) {
+    .palestra-band {
+        margin-top: 28px;
+        border-bottom: 0;
+    }
+    .palestra-band-item:nth-child(2),
+    .palestra-band-item:nth-child(3) { display: none; }
+    .palestra-band-item {
+        padding: 14px 0;
+        border-bottom: 0;
+    }
+}
