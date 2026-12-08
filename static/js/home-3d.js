@@ -261,7 +261,6 @@ function init(container) {
     const heroActions = document.querySelector(".hero-actions");
     const heroNote = document.querySelector(".hero-note");
     const heroTitleMark = document.querySelector(".hero-title-mark");
-    const heroStats = document.querySelector(".hero-stats");
     const heroScroll = document.querySelector(".hero-scroll");
     const header = document.querySelector(".site-header");
     const sectionHead = document.querySelector("#home-3d .home-3d-head");
@@ -741,7 +740,7 @@ function init(container) {
             if (isText) textMasks.push(mask);
         }
 
-        [universePanel, universeCue, heroStats, heroScroll, sectionHead, sectionMeta, heroTitleMark, grab]
+        [universePanel, universeCue, heroScroll, sectionHead, sectionMeta, heroTitleMark, grab]
             .forEach(function (element) {
                 if (!element) return;
                 addRect(element.getBoundingClientRect(), false);
@@ -822,7 +821,7 @@ function init(container) {
         const target = event.target instanceof Element ? event.target : null;
         if (!target) return;
         if (target.closest("a, button, input, select, textarea, summary, label")) return;
-        if (target.closest(".site-header, .site-footer, .mobile-panel, .universe-panel, .universe-cue, .hero-stats, .section-shell, .home-3d-head, .home-3d-meta, .core-grab, .planet-labels, .marquee")) return;
+        if (target.closest(".site-header, .site-footer, .mobile-panel, .universe-panel, .universe-cue, .section-shell, .home-3d-head, .home-3d-meta, .core-grab, .planet-labels, .marquee")) return;
         const sceneSection = target.closest(".hero, .home-3d");
         if (!sceneSection) return;
         if (overText(event.clientX, event.clientY)) return;

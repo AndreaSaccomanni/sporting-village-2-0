@@ -286,21 +286,6 @@
         sections.forEach(function (pair) { sectionObserver.observe(pair.section); });
     }
 
-    /* ---------- Home mobile: stats below the first screen ---------- */
-
-    function relocateMobileStats() {
-        if (!window.matchMedia("(max-width: 720px)").matches) return;
-        const hero = document.querySelector(".hero");
-        const stats = document.querySelector(".hero-stats");
-        const stage = document.querySelector(".home-3d");
-        if (!hero || !stats || stats.parentElement !== hero) return;
-        (stage || hero).after(stats);
-        document.documentElement.classList.add("stats-moved");
-    }
-
-    relocateMobileStats();
-
-
     /* ---------- Tilt 3D leggero sulle card della home ---------- */
 
     if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
