@@ -77,7 +77,7 @@ _Compilato dall'orchestratore dalle risposte dell'utente. Fonte unica di verità
 - Servizi: rimossa la riga numeri sotto la hero.
 - Footer unico e compatto su tutte le pagine: brand, nav, copyright; nessun blocco contatti ripetuto.
 - Home: rimosse la banda indirizzo "Dove", la nota quote con "Tutti i servizi" e la striscia "Non sai da dove iniziare?"; ridotto lo spazio vuoto tra la sezione corsi e la sezione sala pesi.
-- Pagine corso: rimossi il blocco "Altri corsi" e le immagini accanto al titolo (hero a una colonna, spazio libero per le foto future).
+- Pagine corso: rimossi il blocco "Altri corsi" e le immagini accanto al titolo (hero a una colonna, spazio libero per le foto future). Rimosse le immagini hero anche da Corsi e Servizi.
 - Tutti i corsi sono aperti a uomini e donne; livelli "Bambini e bambine" esplicitati.
 - Home: rimossi giorni e social.
 

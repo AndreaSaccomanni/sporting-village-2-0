@@ -456,10 +456,9 @@ def corsi_page():
     content = page_hero(
         'Tutti i corsi<span>.</span>',
         "Otto discipline, un solo posto. Giorni e dettagli in un'unica vista: scegli il corso che ti somiglia e trova subito quando si allena.",
-        "Corsi · Stagione 2026/2027", "corsi",
+        "Corsi · Stagione 2026/2027", None,
         f'<div class="button-row"><a class="button button-primary button-lg" href="#catalogo">Esplora i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a></div>',
-        breadcrumb([("Home", "index.html"), ("Corsi", None)]),
-        art_label="Forza · Mobilità · Ritmo"
+        breadcrumb([("Home", "index.html"), ("Corsi", None)])
     ) + f"""
         <section class="section section-dark" id="catalogo">
             <span id="giorni" class="visually-hidden" aria-hidden="true"></span>
