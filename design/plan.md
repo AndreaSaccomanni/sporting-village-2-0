@@ -50,7 +50,7 @@ Nessun altro file toccato. `static/fonts/`, `static/images/` esistenti invariati
 - **Leggibilità sopra il 3D**: pannelli traslucidi con contrasto verificato; testo non sopra zone troppo luminose.
 - **Transizioni cross-browser**: fallback JS/CSS; nessuna dipendenza da View Transitions.
 - **Duplicazione markup in 15 file**: modifiche veicolate da `build_pages.py`; check di parità dopo la rigenerazione.
-- **Contenuti "da confermare"**: orari/quota/sede yoga restano testo, non dati certi.
+- **Contenuti "da confermare"**: giorni/quota/sede yoga restano testo, non dati certi.
 - **Nessun test/build**: QA manuale con Playwright + axe, screenshot e controllo console; nessuna asserzione automatica sul contenuto.
 - **Foto future**: non blocca; la scena è procedurale e le foto staff restano quelle attuali.
 - **Sala pesi 3D**: fuori scope di questa fase; annotata come evoluzione.
@@ -78,3 +78,4 @@ Implementazione completata e verificata. Checkpoint allineato su `redesign/2026-
 - Etichette pianeti: collision avoidance con nudging; sotto 1000 px sono nascoste per leggibilità. L'ottava etichetta compare ruotando o su hover/focus; tutte le card restano accessibili.
 - Preload dei font Chakra Petch 700 e Space Grotesk 400 su tutte le pagine.
 - Aria-label del brand estesa con "Alviano" per evitare il mismatch nome visibile/etichetta.
+- **Aggiornamento contenuti 2026-12-10**: quattro formule (mensile, semestrale, annuale, giornaliero); rimossi Premium Training Program, Centro Salute e sezione Promozioni; percorso personalizzato in sala o online; calendario corsi con soli giorni (`#giorni`, Danza aerea martedì e sabato); `orari.html` redirect. Le voci rimosse escono dalla parità contenuti perché la rimozione è approvata dall'utente.

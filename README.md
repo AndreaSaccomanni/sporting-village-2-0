@@ -1,6 +1,6 @@
 # Sporting Village 2.0 — sito multi-pagina
 
-Sito statico (HTML, CSS e JavaScript, senza build) per **ASD Sporting Village 2.0**, palestra e centro corsi ad Alviano (TR). La home apre su un pannello a tutto schermo con la presentazione e le statistiche; scorrendo, l'universo 3D emerge con gli otto corsi come pianeti cliccabili. Sotto restano i corsi, la sala pesi, i servizi e i contatti; orari e staff si raggiungono dal menu, senza appesantire la home. Ogni corso ha la sua scheda con insegnante, orari e dettagli. Le pagine si aprono con una transizione zoom di 720 ms, disattivata per chi preferisce ridurre il movimento. Non ha database, autenticazione, form o cookie di profilazione.
+Sito statico (HTML, CSS e JavaScript, senza build) per **ASD Sporting Village 2.0**, palestra e centro corsi ad Alviano (TR). La home apre su un pannello a tutto schermo con la presentazione e le statistiche; scorrendo, l'universo 3D emerge con gli otto corsi come pianeti cliccabili. Sotto restano i corsi, la sala pesi, i servizi e i contatti; giorni e staff si raggiungono dal menu, senza appesantire la home. Ogni corso ha la sua scheda con insegnante, giorni e dettagli. Le pagine si aprono con una transizione zoom di 720 ms, disattivata per chi preferisce ridurre il movimento. Non ha database, autenticazione, form o cookie di profilazione.
 
 ## Anteprima in locale
 
@@ -32,11 +32,11 @@ Non serve un dominio: gli URL canonici e `og:url` sono già impostati su `https:
 | File | Contenuto |
 |---|---|
 | `static/index.html` | Home: pannello di presentazione a tutto schermo, universo 3D rivelato dallo scroll su desktop e tablet, corsi, sala pesi, servizi e contatti; su telefono l'universo WebGL non viene caricato |
-| `static/corsi.html` | Catalogo degli otto corsi con filtro per categoria e calendario/orari unificato (`#orari`) |
-| `static/corso-*.html` | Una pagina per corso: programma, benefici, insegnante, orari, corsi correlati |
-| `static/servizi.html` | Abbonamenti mensile e annuale, percorso personalizzato, servizi e promozioni |
-| `static/palestra.html` | La palestra, i tre percorsi della sala pesi e il Centro Salute |
-| `static/orari.html` | Redirect permanente a `corsi.html#orari` per mantenere il vecchio URL |
+| `static/corsi.html` | Catalogo degli otto corsi con filtro per categoria e giorni/sedi unificati (`#giorni`) |
+| `static/corso-*.html` | Una pagina per corso: programma, benefici, insegnante, giorni, corsi correlati |
+| `static/servizi.html` | Abbonamenti mensile, semestrale, annuale e giornaliero, percorso personalizzato in sala o online, personal training e servizi |
+| `static/palestra.html` | La palestra e i tre percorsi della sala pesi |
+| `static/orari.html` | Redirect permanente a `corsi.html#giorni` per mantenere il vecchio URL |
 | `static/staff.html` | Team fisso e insegnanti dei corsi |
 | `static/contatti.html` | Leonardo e Jacopo, telefono e WhatsApp, sede e social |
 | `static/site.css` | Design system, layout, animazioni, responsive; trattamenti traslucidi delle sezioni sulla scena 3D |
@@ -65,23 +65,22 @@ Il sito pubblicato resta composto solo da file statici: lo script non serve in p
 
 ## Contenuti e fonti
 
-- **Instagram** [@sportingvillage2.0](https://www.instagram.com/sportingvillage2.0/): corsi, insegnanti, orari pubblicati, indirizzo e contatti.
+- **Instagram** [@sportingvillage2.0](https://www.instagram.com/sportingvillage2.0/): corsi, insegnanti, giorni pubblicati, indirizzo e contatti.
 - **Corsi**: danza aerea, calisthenics, yoga, posturale, funzionale, pilates, boxe e Zumba. Ogni pagina indica l'insegnante ricavato dai post del profilo. Le descrizioni di danza aerea, calisthenics, yoga, funzionale e posturale sono quelle fornite dalla società (file di Leonardo).
 - **Insegnanti**: Michela Dominici (danza aerea), Giacomo Spaccini (calisthenics), Cristina Filacchione e Paolo Pileri (yoga, Alviano e Guardea), Jacopo Schiaroli (posturale e funzionale), Giulia Sirocchi (pilates), Andrea Fioretti (boxe), Maria Cleri (Zumba).
 - **Staff fisso**: Leonardo Bonaccorsi, Jacopo Schiaroli, Matteo Carboni e Rocco Guazzaroni. Le card di Mara Monetini, Michela Marcucci e Matteo Luzi sono state rimosse dalla pagina Staff e dalla home.
 - **Sala pesi**: tre percorsi — pacchetto base con scheda personalizzata inclusa nell'abbonamento, programmazione a lungo termine per chi vuole allenarsi in maniera più specifica, personal trainer al fianco per tutto l'allenamento.
-- **Servizi e abbonamenti**: mensile e annuale per la sala pesi; percorso personalizzato (anamnesi, scheda, supporto in sala, verifiche, risultati); personal training; Workout + Nutrition; Premium Training Program di 6 mesi; Off-Season di 5 settimane; Centro Salute.
-- **Promozioni**: la pagina servizi cita le promo delle scorse stagioni (inizio stagione, Gift Card, Summer) senza spacciarle per attuali.
-- **Orari**: giorni e orari sono indicativi e raccolti dagli ultimi post; il calendario ufficiale va confermato in segreteria.
+- **Servizi e abbonamenti**: mensile, semestrale, annuale e giornaliero per la sala pesi; percorso personalizzato in sala o online (anamnesi, scheda, supporto, verifiche, risultati); personal training; Workout + Nutrition; Off-Season di 5 settimane; corsi.
+- **Giorni dei corsi**: i giorni sono indicativi e raccolti dagli ultimi post; il programma ufficiale va confermato in segreteria.
 - **Contatti**: solo Leonardo (`333 896 6872`) e Jacopo (`347 354 2153`), con telefono e WhatsApp per entrambi, senza canali preferenziali.
 - **Google Maps**: Vocabolo Giardino, snc — 05020 Alviano (TR).
 - La stagione indicata è **2026/2027**.
 
-Da confermare con la società prima della pubblicazione:
+Da confermare con la società:
 
 - organico attuale, ruoli e insegnanti dei corsi;
-- quote attuali di mensile e annuale: non pubblicare prezzi vecchi;
-- orari completi di tutti i corsi e della sala;
+- quote attuali di mensile, semestrale, annuale e giornaliero: non pubblicare prezzi vecchi;
+- giorni completi di tutti i corsi e della sala;
 - sede esatta delle lezioni di yoga a Guardea;
 - eventuale email ufficiale;
 - logo vettoriale (quello attuale è ricavato dal profilo Instagram);
@@ -106,7 +105,7 @@ Il sito è pronto per essere caricato così com'è su GitHub Pages, Cloudflare P
 - Layout a 320×700, 360×800, 390×844, 768×800, 1024×800 e 1440×900: `scrollWidth === clientWidth`, nessuno scroll orizzontale di pagina.
 - Menu mobile: apertura, chiusura con link, tasto Esc, blocco dello scroll e ripristino del focus.
 - Filtro del catalogo corsi: “Tutti”, “Forza”, “Mobilità”, “Ritmo”, “Acrobatica” mostrano solo le card corrette.
-- Ogni pagina corso mostra l'insegnante, gli orari e i corsi correlati; il vecchio blocco ripetuto “Da qui, dove vuoi andare?” è stato rimosso dalle pagine corso.
+- Ogni pagina corso mostra l'insegnante, i giorni e i corsi correlati; il vecchio blocco ripetuto “Da qui, dove vuoi andare?” è stato rimosso dalle pagine corso.
 - Le pagine interne hanno un hero a tutta altezza su mobile: la prima schermata resta scura, senza sezioni chiare.
 - Nella home mobile lo staff è nascosto e la riga statistiche passa sotto l’hero: la prima schermata è dedicata allo slogan, con il 2.0 affiancato al titolo.
 - La home mobile usa solo animazioni CSS (transform e opacity), disattivate con `prefers-reduced-motion`.
@@ -128,4 +127,4 @@ Il sito è pronto per essere caricato così com'è su GitHub Pages, Cloudflare P
 
 ## Nota
 
-Il sito è in locale: non è stato pubblicato e non è stato creato alcun dominio. Logo, ritratti e foto di sala provengono dal profilo Instagram della società: per una stampa o un uso su larga scala conviene richiedere i file originali e verificare i consensi.
+Il sito è pubblicato su GitHub Pages; non è stato creato un dominio personalizzato. Logo, ritratti e foto di sala provengono dal profilo Instagram della società: per una stampa o un uso su larga scala conviene richiedere i file originali e verificare i consensi.

@@ -181,7 +181,7 @@ def shell(active, title, description, body_class, content, og_title=None):
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="site.css?v=48" />
+    <link rel="stylesheet" href="site.css?v=49" />
     <meta name="description" content="{description}" />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="{SITE_URL}/__PAGE__" />
@@ -225,9 +225,9 @@ COURSES = [
         "for_who": "A chi cerca una disciplina spettacolare e coinvolgente, adatta a diversi livelli di preparazione.",
         "level": "Bambine 6–10 · Base · Intermedio",
         "where": "Sporting Village 2.0 · Alviano",
-        "when": "Martedì e giovedì · orari per livello (confermare in segreteria)",
+        "days": "Martedì e sabato",
         "instructors": [{"name": "Michela Dominici", "role": "Insegnante di Danza Aerea", "initials": "MD", "photo": None}],
-        "source": "Descrizione fornita dalla società; insegnante e orari dai post del profilo Instagram.",
+        "source": "Descrizione fornita dalla società; insegnante e giorni dai post del profilo Instagram.",
         "related": ["yoga", "pilates", "posturale"],
     },
     {
@@ -245,9 +245,9 @@ COURSES = [
         "for_who": "A tutti: si parte da movimenti semplici e si progredisce verso abilità complesse, ognuno al proprio livello.",
         "level": "Principianti · Intermedio · Avanzato",
         "where": "Sporting Village 2.0 · Alviano",
-        "when": "Lunedì e giovedì · 20:45–21:45",
+        "days": "Lunedì e giovedì",
         "instructors": [{"name": "Giacomo Spaccini", "role": "Istruttore di Calisthenics", "initials": "GS", "photo": None}],
-        "source": "Descrizione fornita dalla società; istruttore e orari dai post del profilo Instagram.",
+        "source": "Descrizione fornita dalla società; istruttore e giorni dai post del profilo Instagram.",
         "related": ["funzionale", "boxe", "posturale"],
     },
     {
@@ -265,12 +265,12 @@ COURSES = [
         "for_who": "A persone di tutte le età e livelli di esperienza, principianti compresi: la pratica è dolce e progressiva.",
         "level": "Tutti i livelli",
         "where": "Alviano Scalo e Guardea",
-        "when": "Alviano: lunedì e mercoledì · Guardea: lunedì e giovedì (orari da confermare)",
+        "days": "Alviano: lunedì e mercoledì · Guardea: lunedì e giovedì",
         "instructors": [
             {"name": "Cristina Filacchione", "role": "Insegnante di Yoga · Alviano", "initials": "CF", "photo": None},
             {"name": "Paolo Pileri", "role": "Insegnante di Yoga · Guardea", "initials": "PP", "photo": None},
         ],
-        "source": "Descrizione fornita dalla società; insegnanti e orari dai post del profilo Instagram.",
+        "source": "Descrizione fornita dalla società; insegnanti e giorni dai post del profilo Instagram.",
         "related": ["pilates", "posturale", "danza-aerea"],
     },
     {
@@ -288,9 +288,9 @@ COURSES = [
         "for_who": "A chi ha tensioni o dolori comuni, mantiene a lungo posture scorrette o segue un percorso per alterazioni posturali.",
         "level": "Tutti i livelli",
         "where": "Sporting Village 2.0 · Alviano",
-        "when": "Mattina e sera · più gruppi (calendario in segreteria)",
+        "days": "Più gruppi · giorni da confermare in segreteria",
         "instructors": [{"name": "Jacopo Schiaroli", "role": "Chinesiologo e istruttore posturale", "initials": "JS", "photo": "images/staff/jacopo-schiaroli.jpg"}],
-        "source": "Descrizione fornita dalla società; istruttore e orari dai post del profilo Instagram.",
+        "source": "Descrizione fornita dalla società; istruttore e giorni dai post del profilo Instagram.",
         "related": ["yoga", "pilates", "funzionale"],
     },
     {
@@ -307,9 +307,9 @@ COURSES = [
         "for_who": "A chi vuole un lavoro completo con esercizi multi-articolari e circuiti, alternando forza e dinamica.",
         "level": "Tutti i livelli",
         "where": "Sporting Village 2.0 · Alviano",
-        "when": "Lunedì e giovedì · 20:00–21:00 (da confermare)",
+        "days": "Lunedì e giovedì",
         "instructors": [{"name": "Jacopo Schiaroli", "role": "Chinesiologo e istruttore funzionale", "initials": "JS", "photo": "images/staff/jacopo-schiaroli.jpg"}],
-        "source": "Descrizione fornita dalla società; istruttore e orari dai post del profilo Instagram.",
+        "source": "Descrizione fornita dalla società; istruttore e giorni dai post del profilo Instagram.",
         "related": ["calisthenics", "boxe", "posturale"],
     },
     {
@@ -326,9 +326,9 @@ COURSES = [
         "for_who": "A chi cerca un lavoro preciso e controllato, anche lontano dai pesi e dai circuiti.",
         "level": "Tutti i livelli",
         "where": "Via degli Artigiani 7 · Alviano Scalo",
-        "when": "Mercoledì e venerdì · 18:30–19:30",
+        "days": "Mercoledì e venerdì",
         "instructors": [{"name": "Giulia Sirocchi", "role": "Insegnante di Pilates", "initials": "GS", "photo": None}],
-        "source": "Insegnante e orari dal carosello Instagram 2025/26.",
+        "source": "Insegnante e giorni dal carosello Instagram 2025/26.",
         "related": ["yoga", "posturale", "funzionale"],
     },
     {
@@ -345,9 +345,9 @@ COURSES = [
         "for_who": "A chi vuole un allenamento intenso e tecnico, bambini compresi, in un ambiente guidato.",
         "level": "Bambini/e 6–12 · Adulti",
         "where": "Sporting Village 2.0 · Alviano",
-        "when": "Lun/mer · 17:30–18:30 bambini · 18:30–20:30 adulti",
+        "days": "Lunedì e mercoledì",
         "instructors": [{"name": "Andrea Fioretti", "role": "Istruttore di Boxe", "initials": "AF", "photo": None}],
-        "source": "Insegnante e orari dal carosello Instagram 2025/26; confermare la stagione in corso.",
+        "source": "Insegnante e giorni dal carosello Instagram 2025/26; confermare la stagione in corso.",
         "related": ["funzionale", "calisthenics", "zumba"],
     },
     {
@@ -364,7 +364,7 @@ COURSES = [
         "for_who": "A chi vuole allenarsi divertendosi, senza pensare alla tecnica e con tanta musica.",
         "level": "Tutti i livelli",
         "where": "Sporting Village 2.0 · Alviano",
-        "when": "Lunedì e giovedì · orario in segreteria",
+        "days": "Lunedì e giovedì",
         "instructors": [{"name": "Maria Cleri", "role": "Insegnante di Zumba", "initials": "MC", "photo": None}],
         "source": "Insegnante e giorni dal post Instagram di settembre 2026.",
         "related": ["danza-aerea", "funzionale", "boxe"],
@@ -385,7 +385,10 @@ def course_card(c, filterable=False):
                 </div>
                 <h3>{c["name"]}</h3>
                 <p>{c["short"]}</p>
-                <div class="course-foot"><span>{c["benefits"][0]} · {c["benefits"][1]}</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></div>
+                <div class="course-foot">
+                    <span class="course-days"><small>Giorni</small>{c["days"]}</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                </div>
             </a>"""
 
 
@@ -416,7 +419,7 @@ def course_page(c):
                         <div class="course-meta-item"><span>Insegnante</span><strong>{instructors}</strong></div>
                         <div class="course-meta-item"><span>Livello</span><strong>{c["level"]}</strong></div>
                         <div class="course-meta-item"><span>Dove</span><strong>{c["where"]}</strong></div>
-                        <div class="course-meta-item"><span>Orari</span><strong>{c["when"]}</strong></div>
+                        <div class="course-meta-item"><span>Giorni</span><strong>{c["days"]}</strong></div>
                     </div>"""
     actions = f"""
                     <div class="button-row">
@@ -446,7 +449,7 @@ def course_page(c):
                     <aside class="course-aside" data-reveal data-delay="1">
                         {inst_cards}
                         <div class="course-aside-cta">
-                            <p>Vuoi provare o chiedere il calendario aggiornato?</p>
+                            <p>Vuoi provare o chiedere conferma dei giorni?</p>
                             <a class="button button-primary" href="contatti.html">Contatta il team <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
                         </div>
                         <p class="course-source">{c["source"]}</p>
@@ -467,74 +470,34 @@ def course_page(c):
     return shell("corsi", f'{c["name"]} · Sporting Village 2.0', c["lead"], "page-inner page-corso", content)
 
 
-def schedule_rows():
-    rows = ""
-    for c in COURSES:
-        inst = " · ".join(i["name"] for i in c["instructors"])
-        rows += f"""
-                <a class="schedule-item" href="corso-{c["slug"]}.html">
-                    <span class="schedule-course"><small>{c["num"]}</small>{c["name"]}</span>
-                    <span class="schedule-when">{c["when"]}</span>
-                    <span class="schedule-where">{c["where"]}</span>
-                    <span class="schedule-instructor">{inst}</span>
-                </a>"""
-    return rows
-
-
 def corsi_page():
     cards = "".join(course_card(c, True) for c in COURSES)
     filters = [("tutti", "Tutti"), ("forza", "Forza"), ("mobilita", "Mobilità"), ("ritmo", "Ritmo"), ("acrobatica", "Acrobatica")]
     chips = "".join(f'<button class="filter-chip{" is-active" if k == "tutti" else ""}" type="button" data-filter="{k}">{v}</button>' for k, v in filters)
-    rows = schedule_rows()
     content = page_hero(
         'Tutti i corsi<span>.</span>',
-        "Otto discipline, un solo posto. Orari, sedi e dettagli in una pagina unica: scegli il corso che ti somiglia e trova quando allenarti.",
-        "Corsi e orari · Stagione 2026/2027", "corsi",
-        f'<div class="button-row"><a class="button button-primary button-lg" href="#catalogo">Esplora i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a><a class="button button-outline button-lg" href="#orari">Orari e sedi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a></div>',
-        breadcrumb([("Home", "index.html"), ("Corsi e orari", None)]),
+        "Otto discipline, un solo posto. Giorni e dettagli in un'unica vista: scegli il corso che ti somiglia e trova subito quando si allena.",
+        "Corsi · Stagione 2026/2027", "corsi",
+        f'<div class="button-row"><a class="button button-primary button-lg" href="#catalogo">Esplora i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a></div>',
+        breadcrumb([("Home", "index.html"), ("Corsi", None)]),
         art_label="Forza · Mobilità · Ritmo"
     ) + f"""
         <section class="section section-dark" id="catalogo">
+            <span id="giorni" class="visually-hidden" aria-hidden="true"></span>
             <div class="section-shell">
                 <div class="section-head section-head--tight">
                     <div data-reveal><p class="eyebrow">Catalogo</p><h2 class="section-title">Trova il tuo<br />spazio.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">Filtra per tipo di lavoro. Ogni scheda porta al corso completo, con insegnante, orari e dettagli.</p>
+                    <p class="section-intro" data-reveal data-delay="1">Otto discipline, giorni e dettagli in un'unica vista. Filtra per tipo di lavoro e apri la scheda del corso; i giorni possono variare, chiedi conferma in segreteria.</p>
                 </div>
-                <div class="filter-bar" data-course-filter role="group" aria-label="Filtra i corsi">{chips}</div>
-                <p class="filter-status" data-filter-status aria-live="polite"><span>08</span> corsi</p>
+                <div class="catalog-toolbar">
+                    <div class="filter-bar" data-course-filter role="group" aria-label="Filtra i corsi">{chips}</div>
+                    <p class="filter-status" data-filter-status aria-live="polite"><span>08</span> corsi</p>
+                </div>
                 <div class="course-grid course-grid--filter">{cards}</div>
-                <div class="course-note" data-reveal>
-                    <p><strong>Non sai quale scegliere?</strong> Raccontaci il tuo obiettivo: ti aiutiamo a capire da dove partire.</p>
-                    <a class="text-link" href="contatti.html">Parla con il team <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section section-light" id="orari">
-            <div class="section-shell">
-                <div class="section-head section-head--tight">
-                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">02</span> Orari</p><h2 class="section-title">La settimana<br />del Village.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">Orari indicativi raccolti dagli ultimi post del profilo. La stagione in corso può variare: chiedi conferma a Leonardo o Jacopo.</p>
-                </div>
-                <div class="schedule-list">{rows}</div>
-                <p class="schedule-note" data-reveal><strong>Nota:</strong> gli orari della sala pesi e dei corsi possono cambiare durante la stagione. Il calendario ufficiale è in segreteria; qui trovi la fotografia più recente.</p>
-            </div>
-        </section>
-
-        <section class="section section-dark">
-            <div class="section-shell">
-                <div class="section-head">
-                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">03</span> Sala pesi</p><h2 class="section-title">Quando<br />vuoi tu.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">La sala pesi ha orari dedicati e tre percorsi: base, programmazione a lungo termine e personal. Chiedi gli orari di apertura aggiornati.</p>
-                </div>
-                <div class="button-row" data-reveal>
-                    <a class="button button-primary" href="palestra.html#sala-pesi">Scopri i tre percorsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
-                    <a class="button button-outline" href="contatti.html">Chiedi gli orari <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a>
-                </div>
             </div>
         </section>
     """ + contact_cta()
-    return shell("corsi", "Corsi e orari · Sporting Village 2.0", "Corsi e orari dello Sporting Village 2.0 di Alviano: danza aerea, calisthenics, yoga, posturale, funzionale, pilates, boxe e Zumba, con giorni, sedi e insegnanti.", "page-inner page-corsi", content)
+    return shell("corsi", "Corsi · Sporting Village 2.0", "Corsi dello Sporting Village 2.0 di Alviano: danza aerea, calisthenics, yoga, posturale, funzionale, pilates, boxe e Zumba, con giorni, sedi e insegnanti.", "page-inner page-corsi", content)
 
 
 def palestra_page():
@@ -552,7 +515,7 @@ def palestra_page():
                 </article>""" for i, (n, t, d, lab) in enumerate(paths))
     content = page_hero(
         'La palestra<span>.</span>',
-        "900 mq ad Alviano: sala pesi, spazio per i corsi e un Centro Salute con professionisti che lavorano insieme.",
+        "900 mq ad Alviano: sala pesi, spazio per i corsi e tre percorsi per allenarti, dal base al personal.",
         "La palestra · Alviano (TR)", "palestra",
         f'<div class="button-row"><a class="button button-primary button-lg" href="#sala-pesi">Sala pesi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a><a class="button button-outline button-lg" href="corsi.html">I corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></div>',
         breadcrumb([("Home", "index.html"), ("La palestra", None)]),
@@ -562,11 +525,11 @@ def palestra_page():
             <div class="section-shell">
                 <div class="section-head">
                     <div data-reveal><p class="eyebrow"><span class="eyebrow-index">01</span> Gli spazi</p><h2 class="section-title">Tutto sotto<br />lo stesso tetto.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">Una struttura di 900 mq pensata per allenarsi, cambiarsi e prendersi cura di sé. Sala pesi, spazio corsi e Centro Salute.</p>
+                    <p class="section-intro" data-reveal data-delay="1">Una struttura di 900 mq pensata per allenarsi e cambiarsi. Sala pesi, spazio corsi e spogliatoi.</p>
                 </div>
                 <div class="palestra-facts">
                     <div class="fact"><span class="fact-value">700</span><h3>mq di sala</h3><p>Sala pesi e spazio libero per attività e corsi.</p></div>
-                    <div class="fact"><span class="fact-value">200</span><h3>mq di servizi</h3><p>Spogliatoi e Centro Salute, dentro la struttura.</p></div>
+                    <div class="fact"><span class="fact-value">200</span><h3>mq di servizi</h3><p>Spogliatoi e servizi, dentro la struttura.</p></div>
                     <div class="fact"><span class="fact-value">01</span><h3>Community</h3><p>Persone, non numeri: qui ci si conosce e si cresce insieme.</p></div>
                 </div>
             </div>
@@ -586,23 +549,8 @@ def palestra_page():
             </div>
         </section>
 
-        <section class="section section-light">
-            <div class="section-shell">
-                <div class="section-head">
-                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">03</span> Centro Salute</p><h2 class="section-title">Non solo<br />allenamento.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">Un circuito di professionisti che affianca i personal trainer: osteopatia, posturologia, nutrizione ed estetica, con percorsi definiti insieme.</p>
-                </div>
-                <div class="service-grid">
-                    <article class="service-card" data-reveal><span class="service-num">01</span><h3>Osteopatia</h3><p>Trattamenti manuali e valutazione per ritrovare mobilità e equilibrio.</p><span class="service-tag">Su richiesta</span></article>
-                    <article class="service-card" data-reveal data-delay="1"><span class="service-num">02</span><h3>Posturologia</h3><p>Analisi e percorsi per migliorare postura e movimento.</p><span class="service-tag">Su richiesta</span></article>
-                    <article class="service-card" data-reveal data-delay="2"><span class="service-num">03</span><h3>Nutrizione</h3><p>Educazione alimentare e percorsi dedicati, anche sportivi.</p><span class="service-tag">Su richiesta</span></article>
-                    <article class="service-card" data-reveal><span class="service-num">04</span><h3>Estetica</h3><p>Trattamenti viso e corpo con tecnologie sicure.</p><span class="service-tag">Su richiesta</span></article>
-                </div>
-                <p class="plan-note" data-reveal><strong>Il team al completo.</strong> Conosci le persone che seguono i percorsi e gli allenamenti nella pagina Staff.</p>
-            </div>
-        </section>
     """
-    return shell("palestra", "La palestra · Sporting Village 2.0", "900 mq ad Alviano: sala pesi, spazio corsi e Centro Salute. Tre percorsi per la sala pesi: base, programmazione a lungo termine e personal.", "page-inner page-palestra", content)
+    return shell("palestra", "La palestra · Sporting Village 2.0", "900 mq ad Alviano: sala pesi, spazio corsi e tre percorsi per la sala pesi: base, programmazione a lungo termine e personal.", "page-inner page-palestra", content)
 
 
 def orari_redirect():
@@ -611,14 +559,14 @@ def orari_redirect():
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Orari · Sporting Village 2.0</title>
+    <title>Corsi · Sporting Village 2.0</title>
     <link rel="canonical" href="{SITE_URL}/corsi.html" />
     <meta name="robots" content="noindex,follow" />
-    <meta http-equiv="refresh" content="0; url=corsi.html#orari" />
-    <script>location.replace("corsi.html#orari");</script>
+    <meta http-equiv="refresh" content="0; url=corsi.html#giorni" />
+    <script>location.replace("corsi.html#giorni");</script>
 </head>
 <body>
-    <p>Gli orari sono nella pagina <a href="corsi.html#orari">Corsi e orari</a>.</p>
+    <p>I giorni dei corsi sono nella pagina <a href="corsi.html#giorni">Corsi</a>.</p>
 </body>
 </html>
 """
@@ -649,7 +597,7 @@ def staff_page():
         instructors += f'<a class="instructor-link" href="corso-{c["slug"]}.html"><span>{c["name"]}</span><strong>{names}</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>'
     content = page_hero(
         'Lo staff<span>.</span>',
-        "Chinesiologi e personal trainer: professionisti diversi, un unico modo di prendersi cura di te. Insieme ai tecnici dei corsi e ai professionisti del Centro Salute.",
+        "Chinesiologi e personal trainer: professionisti diversi, un unico modo di prendersi cura di te. Insieme ai tecnici dei corsi.",
         "Le persone · Village Team", "staff",
         f'<div class="button-row"><a class="button button-primary button-lg" href="contatti.html">Parla con il team <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a><a class="button button-outline button-lg" href="palestra.html#sala-pesi">I percorsi sala pesi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></div>',
         breadcrumb([("Home", "index.html"), ("Staff", None)]),
@@ -670,7 +618,7 @@ def staff_page():
             <div class="section-shell">
                 <div class="section-head">
                     <div data-reveal><p class="eyebrow"><span class="eyebrow-index">02</span> Insegnanti dei corsi</p><h2 class="section-title">Chi tiene<br />le lezioni.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">Ogni corso ha il suo insegnante. Clicca per vedere il profilo del corso, gli orari e i dettagli.</p>
+                    <p class="section-intro" data-reveal data-delay="1">Ogni corso ha il suo insegnante. Clicca per vedere il profilo del corso, i giorni e i dettagli.</p>
                 </div>
                 <div class="instructor-links">{instructors}</div>
             </div>
@@ -723,7 +671,7 @@ def contatti_page():
                     </div>
                 </div>
                 <div class="contact-note" data-reveal>
-                    <p><strong>Come iniziare.</strong> Scrivici cosa ti interessa: un corso, la sala pesi o un percorso personalizzato. Ti diciamo orari, formule e disponibilità, e fissiamo il primo passo.</p>
+                    <p><strong>Come iniziare.</strong> Scrivici cosa ti interessa: un corso, la sala pesi o un percorso personalizzato. Ti diciamo giorni, formule e disponibilità, e fissiamo il primo passo.</p>
                 </div>
             </div>
         </section>

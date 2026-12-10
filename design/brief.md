@@ -63,6 +63,21 @@ _Compilato dall'orchestratore dalle risposte dell'utente. Fonte unica di verità
 ## Contenuti
 - Testi e immagini disponibili: tutti quelli in `design/content-inventory.md`; foto staff esistenti. Nuove foto arriveranno in futuro.
 
+## Aggiornamento contenuti 2026-12-10
+- Abbonamenti: aggiunti semestrale e ingresso giornaliero; restano mensile e annuale.
+- Rimossi Premium Training Program e Centro Salute (non attivo); rimossa la sezione Promozioni.
+- Percorso personalizzato disponibile in sala o online, con programmazione e verifiche a distanza.
+- Calendario corsi ridotto ai soli giorni; Danza aerea martedì e sabato. Nessun orario pubblicato.
+- I giorni sono mostrati dentro le schede della pagina Corsi, in un'unica vista corso + giorni; nessuna tabella separata.
+- `orari.html` resta come redirect a `corsi.html#giorni`, ancora sulla sezione catalogo.
+- Le formule abbonamento hanno tutte lo stesso trattamento cromatico: nessuna card in evidenza.
+- Servizi: rimosso il footer delle card (listino/condizioni in segreteria e CTA "Chiedi la quota").
+- Servizi: quattro card della stessa altezza, con tre voci per formula; aggiunte "Nessun vincolo annuale", "Validità per tutta la stagione" e "Validità di un giorno".
+- Corsi: rimossa la nota finale "Non sai quale scegliere?" con la CTA "Parla con il team".
+- Servizi: rimossa la riga numeri sotto la hero.
+- Footer unico e compatto su tutte le pagine: brand, nav, copyright; nessun blocco contatti ripetuto.
+- Home: rimosse la banda indirizzo "Dove" e la nota quote con il link "Tutti i servizi"; rimossi giorni e social.
+
 ## Pubblicazione
 - Repo GitHub: AndreaSaccomanni/sporting-village-2-0.
 - Dominio: nessuno; GitHub Pages `https://andreasaccomanni.github.io/sporting-village-2-0/`.
