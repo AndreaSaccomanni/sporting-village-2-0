@@ -2353,7 +2353,7 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
 
 .service-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 14px;
 }
 .service-card {
@@ -2920,6 +2920,7 @@ html.is-entering main {
 
     .path-grid { grid-template-columns: minmax(0, 1fr); }
     .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .service-grid > :first-child { grid-column: 1 / -1; }
     .page-contact-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
     .course-layout { grid-template-columns: minmax(0, 1fr); }

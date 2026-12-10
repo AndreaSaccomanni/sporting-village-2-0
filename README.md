@@ -34,7 +34,7 @@ Non serve un dominio: gli URL canonici e `og:url` sono già impostati su `https:
 | `static/index.html` | Home: pannello di presentazione a tutto schermo, universo 3D rivelato dallo scroll su desktop e tablet, corsi, sala pesi, servizi e contatti; su telefono l'universo WebGL non viene caricato |
 | `static/corsi.html` | Catalogo degli otto corsi con filtro per categoria e giorni/sedi unificati (`#giorni`) |
 | `static/corso-*.html` | Una pagina per corso: programma, benefici, insegnante, giorni, corsi correlati |
-| `static/servizi.html` | Abbonamenti mensile, semestrale, annuale e giornaliero, percorso personalizzato in sala o online, personal training e servizi |
+| `static/servizi.html` | Abbonamenti mensile, semestrale, annuale e giornaliero; programmazione a lungo termine da aggiungere all'abbonamento; personal; corsi |
 | `static/palestra.html` | La palestra e i tre percorsi della sala pesi |
 | `static/orari.html` | Redirect permanente a `corsi.html#giorni` per mantenere il vecchio URL |
 | `static/staff.html` | Team fisso e insegnanti dei corsi |
@@ -67,10 +67,10 @@ Il sito pubblicato resta composto solo da file statici: lo script non serve in p
 
 - **Instagram** [@sportingvillage2.0](https://www.instagram.com/sportingvillage2.0/): corsi, insegnanti, giorni pubblicati, indirizzo e contatti.
 - **Corsi**: danza aerea, calisthenics, yoga, posturale, funzionale, pilates, boxe e Zumba. Ogni pagina indica l'insegnante ricavato dai post del profilo. Le descrizioni di danza aerea, calisthenics, yoga, funzionale e posturale sono quelle fornite dalla società (file di Leonardo).
-- **Insegnanti**: Michela Dominici (danza aerea), Giacomo Spaccini (calisthenics), Cristina Filacchione e Paolo Pileri (yoga, Alviano e Guardea), Jacopo Schiaroli (posturale e funzionale), Giulia Sirocchi (pilates), Andrea Fioretti (boxe), Maria Cleri (Zumba).
-- **Staff fisso**: Leonardo Bonaccorsi, Jacopo Schiaroli, Matteo Carboni e Rocco Guazzaroni. Le card di Mara Monetini, Michela Marcucci e Matteo Luzi sono state rimosse dalla pagina Staff e dalla home.
+- **Insegnanti**: Michela Dominici (danza aerea), Giacomo Spaccini (calisthenics), Cristina Filacchione e Paolo Pileri (yoga, Alviano e Guardea), Jacopo Schiaroli (posturale e funzionale), Matteo Luzi (posturale), Giulia Sirocchi (pilates), Andrea Fioretti (boxe), Maria Cleri (Zumba).
+- **Staff fisso**: Leonardo Bonaccorsi, Jacopo Schiaroli, Matteo Carboni e Rocco Guazzaroni. Le card di Mara Monetini e Michela Marcucci sono state rimosse dalla pagina Staff e dalla home; Matteo Luzi resta fuori dallo staff fisso ed è indicato come istruttore del corso posturale.
 - **Sala pesi**: tre percorsi — pacchetto base con scheda personalizzata inclusa nell'abbonamento, programmazione a lungo termine per chi vuole allenarsi in maniera più specifica, personal trainer al fianco per tutto l'allenamento.
-- **Servizi e abbonamenti**: mensile, semestrale, annuale e giornaliero per la sala pesi; percorso personalizzato in sala o online (anamnesi, scheda, supporto, verifiche, risultati); personal training; Workout + Nutrition; Off-Season di 5 settimane; corsi.
+- **Servizi e abbonamenti**: mensile, semestrale, annuale e giornaliero per la sala pesi; programmazione a lungo termine da aggiungere all'abbonamento (anamnesi, scheda, supporto, verifiche, risultati); personal; corsi.
 - **Giorni dei corsi**: i giorni sono indicativi e raccolti dagli ultimi post; il programma ufficiale va confermato in segreteria.
 - **Contatti**: solo Leonardo (`333 896 6872`) e Jacopo (`347 354 2153`), con telefono e WhatsApp per entrambi, senza canali preferenziali.
 - **Google Maps**: Vocabolo Giardino, snc — 05020 Alviano (TR).
