@@ -31,6 +31,29 @@
         mobile3dQuery.addEventListener("change", syncHeroScrollTarget);
     }
 
+    /* ---------- Hero orbit: light parallax on fine pointers ---------- */
+
+    const heroOrbit = document.querySelector(".universe-panel--hero > .hero-orbit");
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    if (heroOrbit && !reduceMotion && finePointer.matches) {
+        let orbitFrame = 0;
+        let orbitX = 0;
+        let orbitY = 0;
+
+        function paintOrbit() {
+            orbitFrame = 0;
+            heroOrbit.style.transform = "translate3d(" + orbitX.toFixed(1) + "px, " + orbitY.toFixed(1) + "px, 0)";
+        }
+
+        window.addEventListener("pointermove", function (event) {
+            const nx = (event.clientX / window.innerWidth - .5) * 2;
+            const ny = (event.clientY / window.innerHeight - .5) * 2;
+            orbitX = -nx * 14;
+            orbitY = -ny * 10;
+            if (!orbitFrame) orbitFrame = window.requestAnimationFrame(paintOrbit);
+        }, { passive: true });
+    }
+
 
     /* ---------- Transizione tra pagine: ingresso ---------- */
 
