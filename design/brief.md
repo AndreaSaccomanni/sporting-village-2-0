@@ -76,7 +76,10 @@ _Compilato dall'orchestratore dalle risposte dell'utente. Fonte unica di verità
 - Corsi: rimossa la nota finale "Non sai quale scegliere?" con la CTA "Parla con il team".
 - Servizi: rimossa la riga numeri sotto la hero.
 - Footer unico e compatto su tutte le pagine: brand, nav, copyright; nessun blocco contatti ripetuto.
-- Home: rimosse la banda indirizzo "Dove" e la nota quote con il link "Tutti i servizi"; rimossi giorni e social.
+- Home: rimosse la banda indirizzo "Dove", la nota quote con "Tutti i servizi" e la striscia "Non sai da dove iniziare?"; ridotto lo spazio vuoto tra la sezione corsi e la sezione sala pesi.
+- Pagine corso: rimossi il blocco "Altri corsi" e le immagini accanto al titolo (hero a una colonna, spazio libero per le foto future).
+- Tutti i corsi sono aperti a uomini e donne; livelli "Bambini e bambine" esplicitati.
+- Home: rimossi giorni e social.
 
 ## Pubblicazione
 - Repo GitHub: AndreaSaccomanni/sporting-village-2-0.

@@ -125,13 +125,19 @@ def breadcrumb(items):
     return f'<nav class="breadcrumb" aria-label="Percorso">{"".join(parts)}</nav>'
 
 
-def page_hero(title, lead, eyebrow, art, actions="", crumb="", extra="", art_label=""):
-    art_caption = f'<span class="page-hero-art-label">{art_label}</span>' if art_label else ""
+def page_hero(title, lead, eyebrow, art=None, actions="", crumb="", extra="", art_label=""):
+    art_caption = f'<span class="page-hero-art-label">{art_label}</span>' if art and art_label else ""
     art_class = " page-hero-art--staff" if art == "staff" else ""
+    art_html = f"""
+                <div class="page-hero-art{art_class}" data-reveal data-delay="1" aria-hidden="true">
+                    <img src="images/art/{art}.svg" width="900" height="900" alt="" loading="eager" />
+                    {art_caption}
+                </div>""" if art else ""
+    inner_class = "section-shell page-hero-inner" + ("" if art else " page-hero-inner--text")
     return f"""
         <section class="page-hero">
             <div class="hero-grid" aria-hidden="true"></div>
-            <div class="section-shell page-hero-inner">
+            <div class="{inner_class}">
                 <div class="page-hero-copy" data-reveal>
                     {crumb}
                     <p class="eyebrow"><span class="pulse-dot"></span> {eyebrow}</p>
@@ -139,11 +145,7 @@ def page_hero(title, lead, eyebrow, art, actions="", crumb="", extra="", art_lab
                     <p class="page-lead">{lead}</p>
                     {actions}
                     {extra}
-                </div>
-                <div class="page-hero-art{art_class}" data-reveal data-delay="1" aria-hidden="true">
-                    <img src="images/art/{art}.svg" width="900" height="900" alt="" loading="eager" />
-                    {art_caption}
-                </div>
+                </div>{art_html}
             </div>
         </section>
 """
@@ -223,12 +225,11 @@ COURSES = [
         ],
         "benefits": ["Forza", "Flessibilità", "Equilibrio e coordinazione", "Consapevolezza del corpo"],
         "for_who": "A chi cerca una disciplina spettacolare e coinvolgente, adatta a diversi livelli di preparazione.",
-        "level": "Bambine 6–10 · Base · Intermedio",
+        "level": "Bambini e bambine 6–10 · Base · Intermedio",
         "where": "Sporting Village 2.0 · Alviano",
         "days": "Martedì e sabato",
         "instructors": [{"name": "Michela Dominici", "role": "Insegnante di Danza Aerea", "initials": "MD", "photo": None}],
         "source": "Descrizione fornita dalla società; insegnante e giorni dai post del profilo Instagram.",
-        "related": ["yoga", "pilates", "posturale"],
     },
     {
         "slug": "calisthenics", "num": "02", "name": "Calisthenics", "tag": "Corpo libero",
@@ -248,7 +249,6 @@ COURSES = [
         "days": "Lunedì e giovedì",
         "instructors": [{"name": "Giacomo Spaccini", "role": "Istruttore di Calisthenics", "initials": "GS", "photo": None}],
         "source": "Descrizione fornita dalla società; istruttore e giorni dai post del profilo Instagram.",
-        "related": ["funzionale", "boxe", "posturale"],
     },
     {
         "slug": "yoga", "num": "03", "name": "Yoga", "tag": "Alviano + Guardea",
@@ -271,7 +271,6 @@ COURSES = [
             {"name": "Paolo Pileri", "role": "Insegnante di Yoga · Guardea", "initials": "PP", "photo": None},
         ],
         "source": "Descrizione fornita dalla società; insegnanti e giorni dai post del profilo Instagram.",
-        "related": ["pilates", "posturale", "danza-aerea"],
     },
     {
         "slug": "posturale", "num": "04", "name": "Posturale", "tag": "Benessere",
@@ -291,7 +290,6 @@ COURSES = [
         "days": "Più gruppi · giorni da confermare in segreteria",
         "instructors": [{"name": "Jacopo Schiaroli", "role": "Chinesiologo e istruttore posturale", "initials": "JS", "photo": "images/staff/jacopo-schiaroli.jpg"}],
         "source": "Descrizione fornita dalla società; istruttore e giorni dai post del profilo Instagram.",
-        "related": ["yoga", "pilates", "funzionale"],
     },
     {
         "slug": "funzionale", "num": "05", "name": "Funzionale", "tag": "Total body",
@@ -310,7 +308,6 @@ COURSES = [
         "days": "Lunedì e giovedì",
         "instructors": [{"name": "Jacopo Schiaroli", "role": "Chinesiologo e istruttore funzionale", "initials": "JS", "photo": "images/staff/jacopo-schiaroli.jpg"}],
         "source": "Descrizione fornita dalla società; istruttore e giorni dai post del profilo Instagram.",
-        "related": ["calisthenics", "boxe", "posturale"],
     },
     {
         "slug": "pilates", "num": "06", "name": "Pilates", "tag": "Controllo",
@@ -329,7 +326,6 @@ COURSES = [
         "days": "Mercoledì e venerdì",
         "instructors": [{"name": "Giulia Sirocchi", "role": "Insegnante di Pilates", "initials": "GS", "photo": None}],
         "source": "Insegnante e giorni dal carosello Instagram 2025/26.",
-        "related": ["yoga", "posturale", "funzionale"],
     },
     {
         "slug": "boxe", "num": "07", "name": "Boxe", "tag": "Potenza",
@@ -343,12 +339,11 @@ COURSES = [
         ],
         "benefits": ["Tecnica di base", "Fiato e resistenza", "Coordinazione", "Sicurezza e determinazione"],
         "for_who": "A chi vuole un allenamento intenso e tecnico, bambini compresi, in un ambiente guidato.",
-        "level": "Bambini/e 6–12 · Adulti",
+        "level": "Bambini e bambine 6–12 · Adulti",
         "where": "Sporting Village 2.0 · Alviano",
         "days": "Lunedì e mercoledì",
         "instructors": [{"name": "Andrea Fioretti", "role": "Istruttore di Boxe", "initials": "AF", "photo": None}],
         "source": "Insegnante e giorni dal carosello Instagram 2025/26; confermare la stagione in corso.",
-        "related": ["funzionale", "calisthenics", "zumba"],
     },
     {
         "slug": "zumba", "num": "08", "name": "Zumba", "tag": "Latino",
@@ -367,13 +362,8 @@ COURSES = [
         "days": "Lunedì e giovedì",
         "instructors": [{"name": "Maria Cleri", "role": "Insegnante di Zumba", "initials": "MC", "photo": None}],
         "source": "Insegnante e giorni dal post Instagram di settembre 2026.",
-        "related": ["danza-aerea", "funzionale", "boxe"],
     },
 ]
-
-COURSE_BY_SLUG = {c["slug"]: c for c in COURSES}
-COURSE_BY_NAME = {c["name"]: c for c in COURSES}
-
 
 def course_card(c, filterable=False):
     cat = f' data-category="{c["category"]}"' if filterable else ""
@@ -413,7 +403,6 @@ def course_page(c):
     inst_cards = "".join(instructor_card(i) for i in c["instructors"])
     benefits = "".join(f"<li>{b}</li>" for b in c["benefits"])
     paras = "".join(f"<p>{p}</p>" for p in c["paragraphs"])
-    related = "".join(course_card(COURSE_BY_SLUG[s]) for s in c["related"])
     meta = f"""
                     <div class="course-meta">
                         <div class="course-meta-item"><span>Insegnante</span><strong>{instructors}</strong></div>
@@ -428,9 +417,8 @@ def course_page(c):
                     </div>"""
     content = page_hero(
         f'{c["name"]}<span>.</span>', c["lead"],
-        f'Corso {c["num"]} · {c["tag"]}', c["slug"], actions,
-        breadcrumb([("Home", "index.html"), ("Corsi", "corsi.html"), (c["name"], None)]),
-        art_label=c["tag"]
+        f'Corso {c["num"]} · {c["tag"]}', None, actions,
+        breadcrumb([("Home", "index.html"), ("Corsi", "corsi.html"), (c["name"], None)])
     ) + f"""
         <section class="section section-dark">
             <div class="section-shell">
@@ -443,7 +431,7 @@ def course_page(c):
                         <ul class="feature-list">{benefits}</ul>
                         <div class="course-for">
                             <span class="plan-kicker">Per chi è</span>
-                            <p>{c["for_who"]}</p>
+                            <p>{c["for_who"]} Il corso è aperto a uomini e donne.</p>
                         </div>
                     </div>
                     <aside class="course-aside" data-reveal data-delay="1">
@@ -455,15 +443,6 @@ def course_page(c):
                         <p class="course-source">{c["source"]}</p>
                     </aside>
                 </div>
-            </div>
-        </section>
-        <section class="section section-light">
-            <div class="section-shell">
-                <div class="section-head section-head--tight">
-                    <div data-reveal><h2 class="section-title">Altri corsi.</h2></div>
-                    <a class="text-link" href="corsi.html">Tutti i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
-                </div>
-                <div class="related-grid">{related}</div>
             </div>
         </section>
     """
