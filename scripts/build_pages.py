@@ -183,7 +183,7 @@ def shell(active, title, description, body_class, content, og_title=None):
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="site.css?v=51" />
+    <link rel="stylesheet" href="site.css?v=52" />
     <meta name="description" content="{description}" />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="{SITE_URL}/__PAGE__" />
@@ -288,8 +288,11 @@ COURSES = [
         "level": "Tutti i livelli",
         "where": "Sporting Village 2.0 · Alviano",
         "days": "Più gruppi · giorni da confermare in segreteria",
-        "instructors": [{"name": "Jacopo Schiaroli", "role": "Chinesiologo e istruttore posturale", "initials": "JS", "photo": "images/staff/jacopo-schiaroli.jpg"}],
-        "source": "Descrizione fornita dalla società; istruttore e giorni dai post del profilo Instagram.",
+        "instructors": [
+            {"name": "Jacopo Schiaroli", "role": "Chinesiologo e istruttore posturale", "initials": "JS", "photo": "images/staff/jacopo-schiaroli.jpg"},
+            {"name": "Matteo Luzi", "role": "Istruttore posturale", "initials": "ML", "photo": None},
+        ],
+        "source": "Descrizione fornita dalla società; istruttori e giorni dai post del profilo Instagram.",
     },
     {
         "slug": "funzionale", "num": "05", "name": "Funzionale", "tag": "Total body",
@@ -323,9 +326,9 @@ COURSES = [
         "for_who": "A chi cerca un lavoro preciso e controllato, anche lontano dai pesi e dai circuiti.",
         "level": "Tutti i livelli",
         "where": "Via degli Artigiani 7 · Alviano Scalo",
-        "days": "Mercoledì e venerdì",
+        "days": "Martedì e venerdì",
         "instructors": [{"name": "Giulia Sirocchi", "role": "Insegnante di Pilates", "initials": "GS", "photo": None}],
-        "source": "Insegnante e giorni dal carosello Instagram 2025/26.",
+        "source": "Insegnante dal carosello Instagram 2025/26; giorni aggiornati dalla società.",
     },
     {
         "slug": "boxe", "num": "07", "name": "Boxe", "tag": "Potenza",
@@ -341,9 +344,9 @@ COURSES = [
         "for_who": "A chi vuole un allenamento intenso e tecnico, bambini compresi, in un ambiente guidato.",
         "level": "Bambini e bambine 6–12 · Adulti",
         "where": "Sporting Village 2.0 · Alviano",
-        "days": "Lunedì e mercoledì",
+        "days": "Lunedì, mercoledì e giovedì",
         "instructors": [{"name": "Andrea Fioretti", "role": "Istruttore di Boxe", "initials": "AF", "photo": None}],
-        "source": "Insegnante e giorni dal carosello Instagram 2025/26; confermare la stagione in corso.",
+        "source": "Insegnante dal carosello Instagram 2025/26; giorni aggiornati dalla società.",
     },
     {
         "slug": "zumba", "num": "08", "name": "Zumba", "tag": "Latino",
