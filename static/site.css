@@ -1930,7 +1930,7 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
     bottom: clamp(16px, 3vw, 48px);
     color: var(--green-ink);
     font-family: var(--display);
-    font-size: clamp(10rem, 23vw, 24rem);
+    font-size: clamp(8rem, 14vw, 24rem);
     font-weight: 700;
     font-style: italic;
     line-height: .8;
@@ -1939,14 +1939,14 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
     pointer-events: none;
     user-select: none;
 }
-@media (max-width: 880px) {
+@media (max-width: 1000px) {
     .contact-cta {
-        padding-bottom: calc(clamp(60px, 8vw, 108px) + clamp(150px, 30vw, 190px));
+        padding-bottom: calc(clamp(60px, 8vw, 108px) + clamp(95px, 16vw, 160px));
     }
     .contact-cta-mark {
         right: clamp(16px, 4vw, 32px);
         bottom: clamp(16px, 3vw, 24px);
-        font-size: clamp(12rem, 28vw, 16rem);
+        font-size: clamp(7.5rem, 19vw, 12rem);
     }
 }
 .contact-info { background: var(--bg-deep); padding-block: clamp(46px, 6vw, 72px); }
