@@ -312,7 +312,7 @@
     /* ---------- Tilt 3D leggero sulle card della home ---------- */
 
     if (!reduceMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        const tiltCards = document.querySelectorAll(".page-home .course-card, .page-home .path-option, .page-home .staff-card, .page-home .season-card");
+        const tiltCards = document.querySelectorAll(".page-home .course-card, .page-home .staff-card, .page-home .season-card");
 
         tiltCards.forEach(function (card) {
             let frame = 0;

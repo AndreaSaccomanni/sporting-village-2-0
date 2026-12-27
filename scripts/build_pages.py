@@ -8,8 +8,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "static"
 SITE_URL = "https://andreasaccomanni.github.io/sporting-village-2-0"
-CSS_VERSION = "56"
-SITE_JS_VERSION = "38"
+CSS_VERSION = "57"
+SITE_JS_VERSION = "39"
 CONSENT_JS_VERSION = "1"
 PIVA = "----------------"
 
@@ -512,59 +512,6 @@ def corsi_page():
     return shell("corsi", "Corsi · Sporting Village 2.0", "Corsi dello Sporting Village 2.0 di Alviano: danza aerea, calisthenics, yoga, posturale, funzionale, pilates, boxe e Zumba, con giorni, sedi e insegnanti.", "page-inner page-corsi", content)
 
 
-def palestra_page():
-    paths = [
-        ("01", "Pacchetto base", "La scheda personalizzata è inclusa nell'abbonamento: parti con un programma costruito su di te e allenati in autonomia.", "Base"),
-        ("02", "Programmazione a lungo termine", "Per chi vuole allenarsi in maniera più specifica, con un piano che dura nel tempo e verifiche periodiche.", "Percorso"),
-        ("03", "Personal", "Un personal trainer al tuo fianco per tutto l'allenamento: tecnica, carichi e ritmo seguiti da vicino.", "Personal"),
-    ]
-    path_cards = "".join(f"""
-                <article class="path-option" data-reveal{f' data-delay="{i}"' if i else ''}>
-                    <span class="path-option-num">{n}</span>
-                    <span class="path-option-label">{lab}</span>
-                    <h3>{t}</h3>
-                    <p>{d}</p>
-                </article>""" for i, (n, t, d, lab) in enumerate(paths))
-    content = page_hero(
-        'La palestra<span>.</span>',
-        "900 mq ad Alviano: sala pesi, spazio per i corsi e tre percorsi per allenarti, dal base al personal.",
-        "La palestra · Alviano (TR)", "palestra",
-        f'<div class="button-row"><a class="button button-primary button-lg" href="#sala-pesi">Sala pesi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a><a class="button button-outline button-lg" href="corsi.html">I corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></div>',
-        breadcrumb([("Home", "index.html"), ("La palestra", None)]),
-        art_label="900 mq · Alviano"
-    ) + f"""
-        <section class="section section-light">
-            <div class="section-shell">
-                <div class="section-head">
-                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">01</span> Gli spazi</p><h2 class="section-title">Tutto sotto<br />lo stesso tetto.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">Una struttura di 900 mq pensata per allenarsi e cambiarsi. Sala pesi, spazio corsi e spogliatoi.</p>
-                </div>
-                <div class="palestra-facts">
-                    <div class="fact"><span class="fact-value">700</span><h3>mq di sala</h3><p>Sala pesi e spazio libero per attività e corsi.</p></div>
-                    <div class="fact"><span class="fact-value">200</span><h3>mq di servizi</h3><p>Spogliatoi e servizi, dentro la struttura.</p></div>
-                    <div class="fact"><span class="fact-value">01</span><h3>Community</h3><p>Persone, non numeri: qui ci si conosce e si cresce insieme.</p></div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section section-dark" id="sala-pesi">
-            <div class="section-shell">
-                <div class="section-head">
-                    <div data-reveal><p class="eyebrow"><span class="eyebrow-index">02</span> Sala pesi</p><h2 class="section-title">Tre modi<br />per allenarti.</h2></div>
-                    <p class="section-intro" data-reveal data-delay="1">Non un solo modo di intendere la sala pesi. Scegli il livello di supporto che vuoi: dalla scheda inclusa al personal che ti segue per tutta la sessione.</p>
-                </div>
-                <div class="paths-grid">{path_cards}</div>
-                <div class="paths-note" data-reveal>
-                    <p><strong>Quale scegliere?</strong> Parti dal base se vuoi autonomia, passa alla programmazione lunga se cerchi continuità, scegli il personal se vuoi essere seguito in ogni allenamento.</p>
-                    <a class="button button-primary" href="contatti.html">Parla con il team <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
-                </div>
-            </div>
-        </section>
-
-    """
-    return shell("palestra", "La palestra · Sporting Village 2.0", "900 mq ad Alviano: sala pesi, spazio corsi e tre percorsi per la sala pesi: base, programmazione a lungo termine e personal.", "page-inner page-palestra", content)
-
-
 def orari_redirect():
     return f"""<!DOCTYPE html>
 <html lang="it">
@@ -611,7 +558,7 @@ def staff_page():
         'Lo staff<span>.</span>',
         "Chinesiologi e personal trainer: professionisti diversi, un unico modo di prendersi cura di te. Insieme ai tecnici dei corsi.",
         "Le persone · Village Team", "staff",
-        f'<div class="button-row"><a class="button button-primary button-lg" href="contatti.html">Parla con il team <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a><a class="button button-outline button-lg" href="palestra.html#sala-pesi">I percorsi sala pesi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></div>',
+        f'<div class="button-row"><a class="button button-primary button-lg" href="contatti.html">Parla con il team <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a><a class="button button-outline button-lg" href="servizi.html#servizi">Servizi e pacchetti <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></div>',
         breadcrumb([("Home", "index.html"), ("Staff", None)]),
         art_label="Village Team"
     ) + f"""
@@ -786,7 +733,6 @@ def main():
     write("corsi.html", corsi_page())
     for c in COURSES:
         write(f"corso-{c['slug']}.html", course_page(c))
-    write("palestra.html", palestra_page())
     write("orari.html", orari_redirect())
     write("staff.html", staff_page())
     write("contatti.html", contatti_page())
