@@ -1279,7 +1279,6 @@ function buildCore(lowTier) {
     };
 
     const blob = new THREE.Mesh(new THREE.IcosahedronGeometry(1.25, detail), material);
-    blob.userData.slug = "";
     group.add(blob);
 
     const corona = new THREE.Mesh(

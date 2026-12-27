@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="site.css?v=53" />
+    <link rel="stylesheet" href="site.css?v=56" />
     <meta name="description" content="Sporting Village 2.0, Alviano (TR): danza aerea, calisthenics, yoga, pilates, boxe, funzionale, posturale e Zumba. Scopri i corsi e contattaci." />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="https://andreasaccomanni.github.io/sporting-village-2-0/" />
@@ -90,19 +90,25 @@
             <div class="panel universe-panel universe-panel--hero">
                 <div class="hero-orbit" aria-hidden="true">
                     <span class="hero-orbit-glow"></span>
-                    <span class="hero-orbit-ring hero-orbit-ring--a"></span>
-                    <span class="hero-orbit-ring hero-orbit-ring--b"></span>
-                    <span class="hero-orbit-ring hero-orbit-ring--c"></span>
-                    <span class="hero-orbit-planet hero-orbit-planet--a"></span>
-                    <span class="hero-orbit-planet hero-orbit-planet--b"></span>
-                    <span class="hero-orbit-dot hero-orbit-dot--1"></span>
-                    <span class="hero-orbit-dot hero-orbit-dot--2"></span>
-                    <span class="hero-orbit-dot hero-orbit-dot--3"></span>
-                    <span class="hero-orbit-dot hero-orbit-dot--4"></span>
-                    <span class="hero-orbit-dot hero-orbit-dot--5"></span>
-                    <span class="hero-orbit-dot hero-orbit-dot--6"></span>
-                    <span class="hero-orbit-dot hero-orbit-dot--7"></span>
-                    <span class="hero-orbit-dot hero-orbit-dot--8"></span>
+                    <div class="hero-orbit-plane hero-orbit-plane--a">
+                        <span class="hero-orbit-ring hero-orbit-ring--a"></span>
+                        <span class="hero-orbit-dot hero-orbit-dot--1"></span>
+                        <span class="hero-orbit-dot hero-orbit-dot--2"></span>
+                        <span class="hero-orbit-dot hero-orbit-dot--5"></span>
+                    </div>
+                    <div class="hero-orbit-plane hero-orbit-plane--b">
+                        <span class="hero-orbit-ring hero-orbit-ring--b"></span>
+                        <span class="hero-orbit-dot hero-orbit-dot--3"></span>
+                        <span class="hero-orbit-dot hero-orbit-dot--4"></span>
+                        <span class="hero-orbit-dot hero-orbit-dot--6"></span>
+                    </div>
+                    <div class="hero-orbit-plane hero-orbit-plane--c">
+                        <span class="hero-orbit-ring hero-orbit-ring--c"></span>
+                        <span class="hero-orbit-planet hero-orbit-planet--a"></span>
+                        <span class="hero-orbit-planet hero-orbit-planet--b"></span>
+                        <span class="hero-orbit-dot hero-orbit-dot--7"></span>
+                        <span class="hero-orbit-dot hero-orbit-dot--8"></span>
+                    </div>
                 </div>
                 <div class="home-3d-head">
                     <p class="hero-kicker"><span class="pulse-dot" aria-hidden="true"></span> Alviano · Umbria</p>
@@ -398,8 +404,29 @@
 
             <p class="footer-note">© <span id="year">2026</span> ASD Sporting Village 2.0 · Alviano (TR)<br />Stagione 2026/2027</p>
         </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <span>P.IVA ----------------</span>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy e cookie</a>
+                    <button type="button" class="footer-link-button" data-cookie-open>Preferenze cookie</button>
+                </div>
+            </div>
+        </div>
     </footer>
 
+    <div id="cookieBanner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" hidden>
+        <div class="cookie-banner__content">
+            <h2 class="cookie-banner__title" id="cookieTitle">Cookie e contenuti esterni</h2>
+            <p id="cookieDescription">Questo sito usa solo cookie tecnici e memoria di sessione. Non carica font, mappe, video, analytics o pixel da domini esterni. Puoi accettare tutti o restare sui soli necessari: la scelta vale per questa scheda. <a href="privacy.html">Informativa privacy e cookie</a>.</p>
+            <p class="cookie-banner__status" data-cookie-status hidden></p>
+        </div>
+        <div class="cookie-banner__actions">
+            <button type="button" class="cookie-banner__close" data-cookie-action="necessary" aria-label="Chiudi senza accettare: solo cookie necessari">×</button>
+            <button type="button" class="cookie-banner__secondary" data-cookie-action="necessary">Solo necessari</button>
+            <button type="button" class="cookie-banner__primary" data-cookie-action="all">Accetta tutti</button>
+        </div>
+    </div>
 
     <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
         <symbol id="i-whatsapp" viewBox="0 0 24 24">
@@ -428,7 +455,8 @@
         </symbol>
     </svg>
 
+    <script src="js/consent.js?v=1"></script>
     <script src="js/site.js?v=38"></script>
-    <script src="js/home-3d-loader.js?v=37" defer></script>
+    <script src="js/home-3d-loader.js?v=38" defer></script>
 </body>
 </html>

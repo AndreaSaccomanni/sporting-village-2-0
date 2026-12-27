@@ -8,6 +8,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "static"
 SITE_URL = "https://andreasaccomanni.github.io/sporting-village-2-0"
+CSS_VERSION = "56"
+SITE_JS_VERSION = "38"
+CONSENT_JS_VERSION = "1"
+PIVA = "----------------"
 
 NAV = [
     ("corsi", "corsi.html", "Corsi"),
@@ -44,6 +48,22 @@ SPRITE = """
     <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" />
   </symbol>
 </svg>
+"""
+
+
+COOKIE_BANNER = """
+<div id="cookieBanner" class="cookie-banner" role="dialog" aria-modal="false" aria-labelledby="cookieTitle" aria-describedby="cookieDescription" hidden>
+    <div class="cookie-banner__content">
+        <h2 class="cookie-banner__title" id="cookieTitle">Cookie e contenuti esterni</h2>
+        <p id="cookieDescription">Questo sito usa solo cookie tecnici e memoria di sessione. Non carica font, mappe, video, analytics o pixel da domini esterni. Puoi accettare tutti o restare sui soli necessari: la scelta vale per questa scheda. <a href="privacy.html">Informativa privacy e cookie</a>.</p>
+        <p class="cookie-banner__status" data-cookie-status hidden></p>
+    </div>
+    <div class="cookie-banner__actions">
+        <button type="button" class="cookie-banner__close" data-cookie-action="necessary" aria-label="Chiudi senza accettare: solo cookie necessari">×</button>
+        <button type="button" class="cookie-banner__secondary" data-cookie-action="necessary">Solo necessari</button>
+        <button type="button" class="cookie-banner__primary" data-cookie-action="all">Accetta tutti</button>
+    </div>
+</div>
 """
 
 
@@ -108,6 +128,15 @@ def footer():
             </a>
             <nav class="footer-nav" aria-label="Navigazione footer">{links}</nav>
             <p class="footer-note">© <span id="year">2026</span> ASD Sporting Village 2.0 · Alviano (TR)<br />Stagione 2026/2027</p>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <span>P.IVA {PIVA}</span>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy e cookie</a>
+                    <button type="button" class="footer-link-button" data-cookie-open>Preferenze cookie</button>
+                </div>
+            </div>
         </div>
     </footer>
 """
@@ -183,7 +212,7 @@ def shell(active, title, description, body_class, content, og_title=None):
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
     <link rel="preload" href="fonts/chakra-petch-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/space-grotesk-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="site.css?v=53" />
+    <link rel="stylesheet" href="site.css?v={CSS_VERSION}" />
     <meta name="description" content="{description}" />
     <meta name="theme-color" content="#070a08" />
     <link rel="canonical" href="{SITE_URL}/__PAGE__" />
@@ -204,9 +233,11 @@ def shell(active, title, description, body_class, content, og_title=None):
     {header(active)}
     {mobile(active)}
     <main id="contenuto" tabindex="-1">{content}</main>
-    {footer()}
-    {SPRITE}
-    <script src="js/site.js?v=38"></script>
+    {footer().strip()}
+    {COOKIE_BANNER.strip()}
+    {SPRITE.strip()}
+    <script src="js/consent.js?v={CONSENT_JS_VERSION}"></script>
+    <script src="js/site.js?v={SITE_JS_VERSION}"></script>
 </body>
 </html>
 """
@@ -653,11 +684,96 @@ def contatti_page():
                 </div>
                 <div class="contact-note" data-reveal>
                     <p><strong>Come iniziare.</strong> Scrivici cosa ti interessa: un corso, la sala pesi o un percorso personalizzato. Ti diciamo giorni, formule e disponibilità, e fissiamo il primo passo.</p>
+                    <p>Per sapere come trattiamo i dati quando ci scrivi o chiami, leggi l'<a href="privacy.html">informativa privacy e cookie</a>.</p>
                 </div>
             </div>
         </section>
     """
     return shell("contatti", "Contatti · Sporting Village 2.0", "Contatta lo Sporting Village 2.0 di Alviano: Leonardo 333 896 6872 e Jacopo 347 354 2153, telefono e WhatsApp.", "page-inner page-contatti", content)
+
+
+def privacy_page():
+    content = """
+        <section class="page-hero">
+            <div class="hero-grid" aria-hidden="true"></div>
+            <div class="section-shell page-hero-inner page-hero-inner--text">
+                <div class="page-hero-copy" data-reveal>
+                    <nav class="breadcrumb" aria-label="Percorso"><a href="index.html">Home</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Privacy e cookie</span></nav>
+                    <p class="eyebrow"><span class="pulse-dot"></span> Trasparenza · Dati e cookie</p>
+                    <h1 class="page-title">Privacy e cookie<span>.</span></h1>
+                    <p class="page-lead">Cosa succede ai tuoi dati quando visiti il sito o ci contatti, spiegato in modo semplice. <strong>Ultimo aggiornamento: 27 dicembre 2026.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-light">
+            <div class="section-shell legal-shell">
+                <article class="legal-body">
+                    <h2>1. Titolare del trattamento</h2>
+                    <p>Il titolare del trattamento è <strong>ASD Sporting Village 2.0</strong>, con sede legale in Vocabolo Giardino, snc, 05020 Alviano (TR), Italia — P.IVA <span class="legal-placeholder">----------------</span>.</p>
+                    <p>Per chiarimenti sulla privacy o per esercitare i tuoi diritti puoi scrivere all'indirizzo email <span class="legal-placeholder">-----</span> (dato da compilare) oppure chiamare i recapiti pubblicati nella pagina <a href="contatti.html">Contatti</a>: Leonardo 333 896 6872 e Jacopo 347 354 2153.</p>
+
+                    <h2>2. Quali dati trattiamo e perché</h2>
+                    <p>Il sito è statico: non ha database, aree riservate, newsletter o moduli di contatto. Non raccogliamo dati attraverso form.</p>
+
+                    <h3>Dati di navigazione e log tecnici</h3>
+                    <p>Come ogni sito web, il server e il fornitore di hosting possono registrare indirizzo IP, data e ora della richiesta, pagina richiesta, browser, dispositivo e informazioni tecniche sulla connessione. Questi dati servono a garantire sicurezza, funzionamento e prevenzione di abusi. Base giuridica: interesse legittimo del titolare al funzionamento sicuro del sito (art. 6, par. 1, lett. f GDPR). I log tecnici sono conservati per il tempo strettamente necessario alla sicurezza e al funzionamento e comunque non oltre <span class="legal-placeholder">-----</span>, salvo necessità di accertamento di illeciti o obblighi di legge.</p>
+
+                    <h3>Contatti diretti e canali esterni</h3>
+                    <p>Quando ci chiami o ci scrivi ai numeri pubblicati, oppure quando scegli di aprire un collegamento a WhatsApp, Instagram o Google Maps, trattiamo i dati che ci comunichi volontariamente (numero di telefono, contenuto del messaggio ed eventuali dati che inserisci) solo per rispondere alla tua richiesta e gestire il primo contatto. Base giuridica: esecuzione di misure precontrattuali su tua richiesta (art. 6, par. 1, lett. b GDPR) o, se la richiesta non è precontrattuale, interesse legittimo a rispondere (art. 6, par. 1, lett. f GDPR). Conserviamo questi dati per il tempo necessario a gestire la richiesta e comunque non oltre <span class="legal-placeholder">-----</span>, salvo tutela legale o obblighi di legge.</p>
+                    <p>WhatsApp, Instagram e Google Maps sono servizi di terzi: il sito non li incorpora e non invia loro dati automaticamente. Il collegamento si apre solo con un tuo clic e da quel momento si applicano anche le informative privacy dei rispettivi fornitori: <a href="https://www.whatsapp.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">WhatsApp</a>, <a href="https://privacycenter.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google</a>.</p>
+
+                    <h3>Cookie, consenso ed eventuali contenuti esterni</h3>
+                    <p>Usiamo solo memoria tecnica di sessione per il funzionamento del sito e per ricordare la scelta fatta nel banner; non impostiamo cookie di profilazione. Il dettaglio è nella sezione 6. Il sito non incorpora mappe, video o altri contenuti esterni: gli unici collegamenti esterni sono quelli che apri con un clic (WhatsApp, Instagram, Google Maps).</p>
+
+                    <h3>Cosa non facciamo</h3>
+                    <ul>
+                        <li>Non usiamo analytics, pixel pubblicitari, strumenti di profilazione o tracciamento comportamentale.</li>
+                        <li>Non inviamo newsletter e non gestiamo account, prenotazioni online, ordini o pagamenti.</li>
+                        <li>Non carichiamo Google Fonts né altri font o script da CDN: Chakra Petch e Space Grotesk sono serviti direttamente da questo sito.</li>
+                        <li>Non vendiamo, affittiamo o cediamo i tuoi dati a fini di marketing.</li>
+                        <li>Non prendiamo decisioni automatizzate né effettuiamo profilazione.</li>
+                    </ul>
+
+                    <h2>3. Destinatari e fornitori</h2>
+                    <p>I dati sono trattati da soggetti che aiutano a erogare il servizio, nei limiti necessari:</p>
+                    <ul>
+                        <li><strong>GitHub, Inc. (GitHub Pages)</strong> — hosting statico del sito, con sede negli Stati Uniti; per la sua informativa privacy: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub Privacy Statement</a>. Non utilizziamo altri fornitori per il funzionamento del sito.</li>
+                        <li><strong>Meta Platforms (WhatsApp, Instagram)</strong> e <strong>Google (Google Maps)</strong> — solo se decidi di aprire i rispettivi collegamenti esterni o di contattarci tramite quei canali; in quel caso trattano i dati come titolari autonomi secondo le proprie informative.</li>
+                        <li>Autorità o professionisti quando richiesto dalla legge o necessario per tutelare i diritti del titolare.</li>
+                    </ul>
+                    <p>I fornitori possono trattare dati anche fuori dallo Spazio Economico Europeo, in particolare negli Stati Uniti. Quando ciò accade, il trasferimento avviene secondo le garanzie previste dal GDPR, come le clausole contrattuali standard o i meccanismi di adeguatezza applicabili.</p>
+
+                    <h2>4. Conservazione dei dati</h2>
+                    <p>Conserviamo i dati solo per il tempo necessario alle finalità indicate:</p>
+                    <ul>
+                        <li>log tecnici del fornitore di hosting: <span class="legal-placeholder">-----</span> (durata da confermare con il fornitore);</li>
+                        <li>richieste ricevute tramite telefono, WhatsApp o altri canali di contatto: <span class="legal-placeholder">-----</span>;</li>
+                        <li>scelta di consenso in <code>sessionStorage</code>: fino alla chiusura della scheda o del browser;</li>
+                        <li>eventuali dati ulteriori per obblighi di legge: per il tempo previsto dalla normativa applicabile.</li>
+                    </ul>
+                    <p>Alla scadenza i dati vengono cancellati o resi anonimi, salvo obblighi di legge o necessità di tutela legale.</p>
+
+                    <h2>5. I tuoi diritti</h2>
+                    <p>Puoi chiedere in qualsiasi momento l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità, l'opposizione al trattamento e la revoca del consenso (senza pregiudicare i trattamenti già effettuati).</p>
+                    <p>Puoi esercitare questi diritti scrivendo a <span class="legal-placeholder">-----</span> (email privacy da compilare) oppure chiamando i recapiti pubblicati nella pagina <a href="contatti.html">Contatti</a>. Rispondiamo entro 30 giorni, salvo proroga nei casi previsti dall'art. 12 GDPR. Se ritieni che il trattamento violi la normativa, puoi presentare reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.</p>
+
+                    <h2>6. Cookie, storage e contenuti esterni</h2>
+                    <p>Questo sito non imposta cookie propri né cookie di profilazione e non carica cookie di terze parti. Per funzionare e ricordare la scelta del banner usa esclusivamente <code>sessionStorage</code>, che resta nel browser e non viene inviato al server:</p>
+                    <ul>
+                        <li><code>sportingvillage2_cookie_consent</code> — contiene la scelta fatta nel banner nel formato <code>{"scelta":"necessary"|"all","versione":1}</code>. Serve a ricordare la preferenza per la sessione corrente della scheda/browser; si cancella alla chiusura della scheda o del browser e non viene trasmessa a terzi.</li>
+                        <li><code>sv-page-transition</code> — contiene il valore <code>1</code> durante il passaggio tra pagine interne del sito; viene rimosso quando la pagina di destinazione è caricata e serve alla transizione e alla gestione del focus. Si cancella con la sessione.</li>
+                    </ul>
+                    <p>Il banner si chiude con la <strong>X</strong> o con <strong>Solo necessari</strong> senza accettare nulla: viene salvata la scelta <code>necessary</code> e restano attivi solo gli storage tecnici. Con <strong>Accetta tutti</strong> viene salvata la scelta <code>all</code>; allo stato attuale non ci sono contenuti esterni incorporati, analytics o pixel da attivare, quindi anche questa scelta non genera richieste verso domini terzi e vale per la sessione corrente. Se in futuro introdurremo contenuti esterni, verranno caricati solo dopo il consenso e aggiorneremo questa informativa.</p>
+                    <p>Puoi cambiare scelta in qualsiasi momento con il pulsante <strong>Preferenze cookie</strong> nel footer, che riapre il banner e mostra la scelta salvata, oppure cancellando i dati del sito dalle impostazioni del browser. In una nuova scheda o in una nuova sessione la scelta viene azzerata e il banner ricompare.</p>
+
+                    <h2>7. Modifiche all'informativa</h2>
+                    <p>Possiamo aggiornare questa informativa quando cambiano i servizi o la normativa. La versione aggiornata è pubblicata su questa pagina con la data indicata sopra; se le modifiche sono sostanziali, ne diamo evidenza sul sito.</p>
+                </article>
+            </div>
+        </section>
+    """
+    return shell(None, "Privacy e cookie · Sporting Village 2.0", "Informativa privacy e cookie dello Sporting Village 2.0 di Alviano: titolare, dati trattati, hosting GitHub Pages, conservazione, diritti e storage tecnico.", "page-inner page-privacy", content)
 
 
 def write(name, html):
@@ -674,6 +790,7 @@ def main():
     write("orari.html", orari_redirect())
     write("staff.html", staff_page())
     write("contatti.html", contatti_page())
+    write("privacy.html", privacy_page())
 
 
 if __name__ == "__main__":
