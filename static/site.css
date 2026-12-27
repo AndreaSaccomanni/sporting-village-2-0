@@ -3946,6 +3946,13 @@ html.is-entering main {
 .hero-orbit-dot--6 { --orbit-phase: 19.44%; --orbit-delay: -4.08s; --pulse-delay: -1.7s; background: var(--green); }
 .hero-orbit-dot--7 { --orbit-phase: 30.56%; --orbit-delay: -14.06s; --pulse-delay: -2.8s; width: 5px; height: 5px; opacity: .58; }
 .hero-orbit-dot--8 { --orbit-phase: 83.33%; --orbit-delay: -38.33s; --pulse-delay: -3.9s; width: 5px; height: 5px; opacity: .6; }
+.hero-orbit-dot--9 { --orbit-phase: 22.5%; --orbit-delay: -6.75s; --pulse-delay: -.4s; }
+.hero-orbit-dot--10 { --orbit-phase: 72.5%; --orbit-delay: -21.75s; --pulse-delay: -1.5s; width: 5px; height: 5px; opacity: .62; }
+.hero-orbit-dot--11 { --orbit-phase: 5%; --orbit-delay: -1.05s; --pulse-delay: -.9s; }
+.hero-orbit-dot--12 { --orbit-phase: 66.67%; --orbit-delay: -14s; --pulse-delay: -2s; width: 4px; height: 4px; opacity: .5; }
+.hero-orbit-dot--13 { --orbit-phase: 8%; --orbit-delay: -3.68s; --pulse-delay: -1.3s; background: var(--green); }
+.hero-orbit-dot--14 { --orbit-phase: 55%; --orbit-delay: -25.3s; --pulse-delay: -2.4s; width: 5px; height: 5px; opacity: .62; }
+.hero-orbit-dot--15 { --orbit-phase: 72%; --orbit-delay: -33.12s; --pulse-delay: -3s; width: 4px; height: 4px; opacity: .5; }
 
 @supports not (offset-path: ellipse(10px 10px at 50% 50%)) {
     .hero-orbit-dot { display: none !important; }
@@ -3985,11 +3992,7 @@ button,
     touch-action: manipulation;
 }
 
-.hero-mobile-actions,
-.hero-orbit-dot--5,
-.hero-orbit-dot--6,
-.hero-orbit-dot--7,
-.hero-orbit-dot--8 { display: none; }
+.hero-mobile-actions { display: none; }
 
 @media (max-width: 720px) {
     .universe-panel--hero {
@@ -4100,14 +4103,14 @@ button,
         height: 7px;
     }
     .hero-orbit-dot--3,
-    .hero-orbit-dot--4 {
+    .hero-orbit-dot--4,
+    .hero-orbit-dot--10,
+    .hero-orbit-dot--12,
+    .hero-orbit-dot--14,
+    .hero-orbit-dot--15 {
         width: 5px;
         height: 5px;
     }
-    .hero-orbit-dot--5,
-    .hero-orbit-dot--6,
-    .hero-orbit-dot--7,
-    .hero-orbit-dot--8 { display: block; }
 
 }
 
