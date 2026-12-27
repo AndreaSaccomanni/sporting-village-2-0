@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "static"
 SITE_URL = "https://andreasaccomanni.github.io/sporting-village-2-0"
-CSS_VERSION = "64"
+CSS_VERSION = "65"
 SITE_JS_VERSION = "40"
 CONSENT_JS_VERSION = "1"
 PIVA = "----------------"
