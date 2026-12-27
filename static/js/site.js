@@ -75,6 +75,7 @@
         const heading = document.querySelector("main h1") || document.querySelector("h1");
         if (!heading) return;
         if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+        heading.style.setProperty("outline", "none", "important");
         heading.focus({ preventScroll: true });
     }
 

@@ -322,7 +322,9 @@ main p a:hover { color: var(--green); }
 }
 /* I titoli ricevono focus solo per gli screen reader dopo la navigazione: nessun riquadro visibile. */
 h1[tabindex="-1"]:focus,
-h1[tabindex="-1"]:focus-visible { outline: none; }
+h1[tabindex="-1"]:focus-visible,
+.page-title:focus,
+.page-title:focus-visible { outline: none; }
 
 /* On green surfaces the green ring disappears: switch to ink. */
 .contact-cta :where(a, button):focus-visible,
