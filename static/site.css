@@ -1926,11 +1926,11 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
 .contact-cta-link { margin-top: 18px; font-size: var(--text-xs); }
 .contact-cta-mark {
     position: absolute;
-    right: -2%;
-    bottom: -34%;
+    right: clamp(16px, 3vw, 48px);
+    bottom: clamp(16px, 3vw, 48px);
     color: var(--green-ink);
     font-family: var(--display);
-    font-size: clamp(16rem, 42vw, 38rem);
+    font-size: clamp(10rem, 23vw, 24rem);
     font-weight: 700;
     font-style: italic;
     line-height: .8;
@@ -1938,6 +1938,16 @@ body:not(:has(.gym-canvas)) .core-grab { display: none; }
     opacity: .07;
     pointer-events: none;
     user-select: none;
+}
+@media (max-width: 880px) {
+    .contact-cta {
+        padding-bottom: calc(clamp(60px, 8vw, 108px) + clamp(150px, 30vw, 190px));
+    }
+    .contact-cta-mark {
+        right: clamp(16px, 4vw, 32px);
+        bottom: clamp(16px, 3vw, 24px);
+        font-size: clamp(12rem, 28vw, 16rem);
+    }
 }
 .contact-info { background: var(--bg-deep); padding-block: clamp(46px, 6vw, 72px); }
 .contact-grid {
@@ -3051,7 +3061,6 @@ html.is-entering main {
     .staff-grid--page { grid-template-columns: minmax(0, 1fr); }
     .home-services-grid { grid-template-columns: minmax(0, 1fr); }
     .mini-card { min-height: 0; }
-    .contact-cta-mark { display: none; }
     .page-contact--compact .button-row .button { flex: 1 1 100%; }
 }
 
