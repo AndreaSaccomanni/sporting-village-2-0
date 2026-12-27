@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "static"
 SITE_URL = "https://andreasaccomanni.github.io/sporting-village-2-0"
-CSS_VERSION = "63"
+CSS_VERSION = "64"
 SITE_JS_VERSION = "40"
 CONSENT_JS_VERSION = "1"
 PIVA = "----------------"
@@ -156,9 +156,8 @@ def breadcrumb(items):
 
 def page_hero(title, lead, eyebrow, art=None, actions="", crumb="", extra="", art_label=""):
     art_caption = f'<span class="page-hero-art-label">{art_label}</span>' if art and art_label else ""
-    art_class = " page-hero-art--staff" if art == "staff" else ""
     art_html = f"""
-                <div class="page-hero-art{art_class}" data-reveal data-delay="1" aria-hidden="true">
+                <div class="page-hero-art" data-reveal data-delay="1" aria-hidden="true">
                     <img src="images/art/{art}.svg" width="900" height="900" alt="" loading="eager" />
                     {art_caption}
                 </div>""" if art else ""
@@ -557,10 +556,9 @@ def staff_page():
     content = page_hero(
         'Lo staff',
         "Chinesiologi e personal trainer: professionisti diversi, un unico modo di prendersi cura di te. Insieme ai tecnici dei corsi.",
-        "Le persone · Village Team", "staff",
+        "Le persone · Village Team", None,
         f'<div class="button-row"><a class="button button-primary button-lg" href="contatti.html">Parla con il team <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a><a class="button button-outline button-lg" href="servizi.html#servizi">Servizi e pacchetti <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></div>',
-        breadcrumb([("Home", "index.html"), ("Staff", None)]),
-        art_label="Village Team"
+        breadcrumb([("Home", "index.html"), ("Staff", None)])
     ) + f"""
         <section class="section section-light">
             <div class="section-shell">
