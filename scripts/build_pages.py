@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "static"
 SITE_URL = "https://andreasaccomanni.github.io/sporting-village-2-0"
-CSS_VERSION = "57"
+CSS_VERSION = "58"
 SITE_JS_VERSION = "39"
 CONSENT_JS_VERSION = "1"
 PIVA = "----------------"
@@ -450,7 +450,7 @@ def course_page(c):
                         <a class="button button-outline button-lg" href="corsi.html">Tutti i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a>
                     </div>"""
     content = page_hero(
-        f'{c["name"]}<span>.</span>', c["lead"],
+        f'{c["name"]}', c["lead"],
         f'Corso {c["num"]} · {c["tag"]}', None, actions,
         breadcrumb([("Home", "index.html"), ("Corsi", "corsi.html"), (c["name"], None)])
     ) + f"""
@@ -488,7 +488,7 @@ def corsi_page():
     filters = [("tutti", "Tutti"), ("forza", "Forza"), ("mobilita", "Mobilità"), ("ritmo", "Ritmo"), ("acrobatica", "Acrobatica")]
     chips = "".join(f'<button class="filter-chip{" is-active" if k == "tutti" else ""}" type="button" data-filter="{k}">{v}</button>' for k, v in filters)
     content = page_hero(
-        'Tutti i corsi<span>.</span>',
+        'Tutti i corsi',
         "Otto discipline, un solo posto. Giorni e dettagli in un'unica vista: scegli il corso che ti somiglia e trova subito quando si allena.",
         "Corsi · Stagione 2026/2027", None,
         f'<div class="button-row"><a class="button button-primary button-lg" href="#catalogo">Esplora i corsi <svg class="icon" aria-hidden="true"><use href="#i-arrow-down" /></svg></a></div>',
@@ -555,7 +555,7 @@ def staff_page():
         names = " · ".join(i["name"] for i in c["instructors"])
         instructors += f'<a class="instructor-link" href="corso-{c["slug"]}.html"><span>{c["name"]}</span><strong>{names}</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg></a>'
     content = page_hero(
-        'Lo staff<span>.</span>',
+        'Lo staff',
         "Chinesiologi e personal trainer: professionisti diversi, un unico modo di prendersi cura di te. Insieme ai tecnici dei corsi.",
         "Le persone · Village Team", "staff",
         f'<div class="button-row"><a class="button button-primary button-lg" href="contatti.html">Parla con il team <svg class="icon" aria-hidden="true"><use href="#i-chat" /></svg></a><a class="button button-outline button-lg" href="servizi.html#servizi">Servizi e pacchetti <svg class="icon" aria-hidden="true"><use href="#i-arrow-right" /></svg></a></div>',
@@ -588,7 +588,7 @@ def staff_page():
 
 def contatti_page():
     content = page_hero(
-        'Contatti<span>.</span>',
+        'Contatti',
         "Due referenti, un unico team. Scrivici o chiamaci: ti rispondiamo noi, senza moduli e senza passaggi inutili.",
         "Alviano (TR) · Stagione 2026/2027", "contatti",
         f'<div class="button-row"><a class="button button-primary button-lg" href="{WA_LEO}" target="_blank" rel="noopener noreferrer">WhatsApp Leonardo <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a><a class="button button-outline button-lg" href="{WA_JAC}" target="_blank" rel="noopener noreferrer">WhatsApp Jacopo <svg class="icon" aria-hidden="true"><use href="#i-whatsapp" /></svg></a></div>',
@@ -647,7 +647,7 @@ def privacy_page():
                 <div class="page-hero-copy" data-reveal>
                     <nav class="breadcrumb" aria-label="Percorso"><a href="index.html">Home</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Privacy e cookie</span></nav>
                     <p class="eyebrow"><span class="pulse-dot"></span> Trasparenza · Dati e cookie</p>
-                    <h1 class="page-title">Privacy e cookie<span>.</span></h1>
+                    <h1 class="page-title">Privacy e cookie</h1>
                     <p class="page-lead">Cosa succede ai tuoi dati quando visiti il sito o ci contatti, spiegato in modo semplice. <strong>Ultimo aggiornamento: 27 dicembre 2026.</strong></p>
                 </div>
             </div>
