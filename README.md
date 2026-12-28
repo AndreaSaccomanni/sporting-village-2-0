@@ -75,7 +75,7 @@ Il sito pubblicato resta composto solo da file statici: lo script non serve in p
 - **Sala pesi**: tre percorsi — pacchetto base con scheda personalizzata inclusa nell'abbonamento, programmazione a lungo termine per chi vuole allenarsi in maniera più specifica, personal trainer al fianco per tutto l'allenamento.
 - **Servizi e abbonamenti**: mensile, semestrale, annuale e giornaliero per la sala pesi; programmazione a lungo termine da aggiungere all'abbonamento (anamnesi, scheda, supporto, verifiche, risultati); personal; corsi.
 - **Giorni dei corsi**: i giorni sono indicativi e raccolti dagli ultimi post; il programma ufficiale va confermato in segreteria.
-- **Contatti**: solo Leonardo (`333 896 6872`) e Jacopo (`347 354 2153`), con telefono e WhatsApp per entrambi, senza canali preferenziali.
+- **Contatti**: Leonardo (`333 896 6872`) e Jacopo (`347 354 2153`), con telefono e WhatsApp per entrambi; email ufficiale `asdsportingvillage@gmail.com`.
 - **Google Maps**: Vocabolo Giardino, snc — 05020 Alviano (TR).
 - La stagione indicata è **2026/2027**.
 
@@ -85,8 +85,7 @@ Da confermare con la società:
 - quote attuali di mensile, semestrale, annuale e giornaliero: non pubblicare prezzi vecchi;
 - giorni completi di tutti i corsi e della sala;
 - sede esatta delle lezioni di yoga a Guardea;
-- eventuale email ufficiale;
-- P.IVA, email privacy e durate di conservazione di log e richieste (segnaposto `-----` in `privacy.html` e nel footer finché non vengono fornite);
+- durate di conservazione di log e richieste (segnaposto `-----` in `privacy.html` finché non vengono definite);
 - logo vettoriale (quello attuale è ricavato dal profilo Instagram);
 - consenso all'uso delle foto dello staff e della sala pesi.
 
@@ -120,7 +119,7 @@ Il sito è pronto per essere caricato così com'è su GitHub Pages, Cloudflare P
 - **Budget 3D**: 5 draw call WebGL, circa 15k triangoli, 179 KB gzip per Three.js + 4,8 KB per la scena, 0,6 KB per il loader e 2,5 KB per l’orbita; DPR limitato a 1.75 desktop / 1 low-tier mobile; nessuna shadow map né post-processing. L’orbita corsi è DOM, non un secondo contesto WebGL. Scroll, pointer e camera passano da un solo valore damped; il loop si ferma a tab nascosto.
 - **Fallback 3D**: reduced motion → un frame statico senza loop, con i pianeti ancora cliccabili; WebGL2 assente, `saveData`, errore di caricamento o JavaScript disattivato → poster statico dell'universo (WebP, 15–27 KB); senza JS la scena resta nascosta e le card corsi restano disponibili. `webglcontextlost` ferma la scena e mostra il fallback.
 - **Orbita hero**: gli anelli restano inclinati e statici; i puntini verdi orbitano di continuo con `offset-path` e animazioni CSS autonome, non solo con il parallasse del mouse (che resta un extra su pointer fine). Con `prefers-reduced-motion: reduce` restano fermi.
-- **Privacy e cookie**: banner con X, Solo necessari, Accetta tutti e riapertura da Preferenze cookie; scelta salvata per la scheda in `sessionStorage`, nessun cookie impostato e nessuna richiesta esterna prima del consenso. L'informativa è in `privacy.html`; P.IVA, email privacy e durate di conservazione sono segnaposto finché la società non li fornisce.
+- **Privacy e cookie**: banner con X, Solo necessari, Accetta tutti e riapertura da Preferenze cookie; scelta salvata per la scheda in `sessionStorage`, nessun cookie impostato e nessuna richiesta esterna prima del consenso. L'informativa è in `privacy.html`; P.IVA (`01700860552`) ed email privacy (`asdsportingvillage@gmail.com`) sono pubblicate; restano segnaposto le durate di conservazione.
 - Audit Network in contesto pulito sulle 14 pagine pubbliche a 1440 px e 390 px: solo richieste a `127.0.0.1`; nessun errore console o 404; nessun `<form>`; banner usabile da tastiera e touch (target almeno 44 px).
 - **Mobile**: tier leggero con dpr 1,5 (canvas 585×1266 su 390×844), 30 fps, geometrie pianeti 24×18 e orbite a 64 segmenti, niente environment map né blur di sfondo; il poster resta visibile durante l'inizializzazione della scena.
 - La home mobile chiude la prima schermata con un indicatore “Scorri”; il filtro del catalogo usa un fade-through breve e il conteggio visibile dei corsi. Il cursore luminoso delle card è aggiornato con `requestAnimationFrame`. Il pulse dei label usa transform/opacity, non box-shadow.

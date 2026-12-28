@@ -8,10 +8,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "static"
 SITE_URL = "https://andreasaccomanni.github.io/sporting-village-2-0"
-CSS_VERSION = "65"
+CSS_VERSION = "66"
 SITE_JS_VERSION = "40"
 CONSENT_JS_VERSION = "1"
-PIVA = "----------------"
+PIVA = "01700860552"
+EMAIL = "asdsportingvillage@gmail.com"
 
 NAV = [
     ("corsi", "corsi.html", "Corsi"),
@@ -115,23 +116,35 @@ def mobile(active):
 
 
 def footer():
-    links = "".join(f'<a href="{href}">{label}</a>' for _, href, label in NAV)
+    links = "".join(f'<li><a href="{href}">{label}</a></li>' for _, href, label in NAV)
     return f"""
     <footer class="site-footer">
         <div class="footer-inner">
-            <a class="brand brand--footer" href="index.html" aria-label="Sporting Village 2.0 Alviano — torna alla home">
-                <img class="brand-mark" src="images/logo-mark.png" width="99" height="55" alt="" />
-                <span class="brand-text">
-                    <span class="brand-name">Sporting Village</span>
-                    <span class="brand-edition">2.0 <i>Alviano</i></span>
-                </span>
-            </a>
-            <nav class="footer-nav" aria-label="Navigazione footer">{links}</nav>
-            <p class="footer-note">© <span id="year">2026</span> ASD Sporting Village 2.0 · Alviano (TR)<br />Stagione 2026/2027</p>
+            <div class="footer-brand">
+                <a class="brand brand--footer" href="index.html" aria-label="Sporting Village 2.0 Alviano — torna alla home">
+                    <img class="brand-mark" src="images/logo-mark.png" width="99" height="55" alt="" />
+                    <span class="brand-text">
+                        <span class="brand-name">Sporting Village</span>
+                        <span class="brand-edition">2.0 <i>Alviano</i></span>
+                    </span>
+                </a>
+                <p class="footer-tagline">Alviano (TR) · Stagione 2026/2027</p>
+            </div>
+            <nav class="footer-column footer-nav" aria-label="Navigazione footer">
+                <h2 class="footer-heading">Naviga</h2>
+                <ul class="footer-links">{links}</ul>
+            </nav>
+            <div class="footer-column footer-contact">
+                <h2 class="footer-heading">Contatti</h2>
+                <a class="footer-email" href="mailto:{EMAIL}">{EMAIL}</a>
+            </div>
         </div>
         <div class="footer-bottom">
             <div class="footer-bottom-inner">
-                <span>P.IVA {PIVA}</span>
+                <p class="footer-note">
+                    <span>© <span id="year">2026</span> ASD Sporting Village 2.0</span>
+                    <span>P.IVA {PIVA}</span>
+                </p>
                 <div class="footer-legal">
                     <a href="privacy.html">Privacy e cookie</a>
                     <button type="button" class="footer-link-button" data-cookie-open>Preferenze cookie</button>
@@ -646,7 +659,7 @@ def privacy_page():
                     <nav class="breadcrumb" aria-label="Percorso"><a href="index.html">Home</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Privacy e cookie</span></nav>
                     <p class="eyebrow"><span class="pulse-dot"></span> Trasparenza · Dati e cookie</p>
                     <h1 class="page-title">Privacy e cookie</h1>
-                    <p class="page-lead">Cosa succede ai tuoi dati quando visiti il sito o ci contatti, spiegato in modo semplice. <strong>Ultimo aggiornamento: 27 dicembre 2026.</strong></p>
+                    <p class="page-lead">Cosa succede ai tuoi dati quando visiti il sito o ci contatti, spiegato in modo semplice. <strong>Ultimo aggiornamento: 28 dicembre 2026.</strong></p>
                 </div>
             </div>
         </section>
@@ -655,8 +668,8 @@ def privacy_page():
             <div class="section-shell legal-shell">
                 <article class="legal-body">
                     <h2>1. Titolare del trattamento</h2>
-                    <p>Il titolare del trattamento è <strong>ASD Sporting Village 2.0</strong>, con sede legale in Vocabolo Giardino, snc, 05020 Alviano (TR), Italia — P.IVA <span class="legal-placeholder">----------------</span>.</p>
-                    <p>Per chiarimenti sulla privacy o per esercitare i tuoi diritti puoi scrivere all'indirizzo email <span class="legal-placeholder">-----</span> (dato da compilare) oppure chiamare i recapiti pubblicati nella pagina <a href="contatti.html">Contatti</a>: Leonardo 333 896 6872 e Jacopo 347 354 2153.</p>
+                    <p>Il titolare del trattamento è <strong>ASD Sporting Village 2.0</strong>, con sede legale in Vocabolo Giardino, snc, 05020 Alviano (TR), Italia — P.IVA 01700860552.</p>
+                    <p>Per chiarimenti sulla privacy o per esercitare i tuoi diritti puoi scrivere all'indirizzo email <a href="mailto:asdsportingvillage@gmail.com">asdsportingvillage@gmail.com</a> oppure chiamare i recapiti pubblicati nella pagina <a href="contatti.html">Contatti</a>: Leonardo 333 896 6872 e Jacopo 347 354 2153.</p>
 
                     <h2>2. Quali dati trattiamo e perché</h2>
                     <p>Il sito è statico: non ha database, aree riservate, newsletter o moduli di contatto. Non raccogliamo dati attraverso form.</p>
@@ -701,7 +714,7 @@ def privacy_page():
 
                     <h2>5. I tuoi diritti</h2>
                     <p>Puoi chiedere in qualsiasi momento l'accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità, l'opposizione al trattamento e la revoca del consenso (senza pregiudicare i trattamenti già effettuati).</p>
-                    <p>Puoi esercitare questi diritti scrivendo a <span class="legal-placeholder">-----</span> (email privacy da compilare) oppure chiamando i recapiti pubblicati nella pagina <a href="contatti.html">Contatti</a>. Rispondiamo entro 30 giorni, salvo proroga nei casi previsti dall'art. 12 GDPR. Se ritieni che il trattamento violi la normativa, puoi presentare reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.</p>
+                    <p>Puoi esercitare questi diritti scrivendo a <a href="mailto:asdsportingvillage@gmail.com">asdsportingvillage@gmail.com</a> oppure chiamando i recapiti pubblicati nella pagina <a href="contatti.html">Contatti</a>. Rispondiamo entro 30 giorni, salvo proroga nei casi previsti dall'art. 12 GDPR. Se ritieni che il trattamento violi la normativa, puoi presentare reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.</p>
 
                     <h2>6. Cookie, storage e contenuti esterni</h2>
                     <p>Questo sito non imposta cookie propri né cookie di profilazione e non carica cookie di terze parti. Per funzionare e ricordare la scelta del banner usa esclusivamente <code>sessionStorage</code>, che resta nel browser e non viene inviato al server:</p>
