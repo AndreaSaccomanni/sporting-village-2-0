@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1] / "static"
 SITE_URL = "https://andreasaccomanni.github.io/sporting-village-2-0"
-CSS_VERSION = "66"
+CSS_VERSION = "67"
 SITE_JS_VERSION = "40"
 CONSENT_JS_VERSION = "1"
 PIVA = "01700860552"
@@ -120,35 +120,39 @@ def footer():
     return f"""
     <footer class="site-footer">
         <div class="footer-inner">
-            <div class="footer-brand">
-                <a class="brand brand--footer" href="index.html" aria-label="Sporting Village 2.0 Alviano — torna alla home">
-                    <img class="brand-mark" src="images/logo-mark.png" width="99" height="55" alt="" />
-                    <span class="brand-text">
-                        <span class="brand-name">Sporting Village</span>
-                        <span class="brand-edition">2.0 <i>Alviano</i></span>
-                    </span>
-                </a>
-                <p class="footer-tagline">Alviano (TR) · Stagione 2026/2027</p>
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a class="brand brand--footer" href="index.html" aria-label="Sporting Village 2.0 Alviano — torna alla home">
+                        <img class="brand-mark" src="images/logo-mark.png" width="99" height="55" alt="" />
+                        <span class="brand-text">
+                            <span class="brand-name">Sporting Village</span>
+                            <span class="brand-edition">2.0 <i>Alviano</i></span>
+                        </span>
+                    </a>
+                </div>
+                <div class="footer-contact">
+                    <p class="footer-label">Scrivici</p>
+                    <a class="footer-email" href="mailto:{EMAIL}">
+                        <span>{EMAIL}</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right" /></svg>
+                    </a>
+                </div>
             </div>
-            <nav class="footer-column footer-nav" aria-label="Navigazione footer">
-                <h2 class="footer-heading">Naviga</h2>
-                <ul class="footer-links">{links}</ul>
-            </nav>
-            <div class="footer-column footer-contact">
-                <h2 class="footer-heading">Contatti</h2>
-                <a class="footer-email" href="mailto:{EMAIL}">{EMAIL}</a>
+            <div class="footer-mid">
+                <nav class="footer-nav" aria-label="Navigazione footer">
+                    <ul class="footer-links">{links}</ul>
+                </nav>
+                <div class="footer-legal">
+                    <a href="privacy.html">Privacy e cookie</a>
+                    <button type="button" class="footer-link-button" data-cookie-open>Preferenze cookie</button>
+                </div>
             </div>
-        </div>
-        <div class="footer-bottom">
             <div class="footer-bottom-inner">
                 <p class="footer-note">
                     <span>© <span id="year">2026</span> ASD Sporting Village 2.0</span>
                     <span>P.IVA {PIVA}</span>
                 </p>
-                <div class="footer-legal">
-                    <a href="privacy.html">Privacy e cookie</a>
-                    <button type="button" class="footer-link-button" data-cookie-open>Preferenze cookie</button>
-                </div>
+                <p class="footer-place">Alviano (TR) · Stagione 2026/2027</p>
             </div>
         </div>
     </footer>
