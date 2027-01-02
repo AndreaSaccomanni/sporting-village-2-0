@@ -116,7 +116,7 @@ def mobile(active):
 
 
 def footer():
-    links = "".join(f'<li><a href="{href}">{label}</a></li>' for _, href, label in NAV)
+    links = "\n".join(f'                        <li><a href="{href}">{label}</a></li>' for _, href, label in NAV)
     return f"""
     <footer class="site-footer">
         <div class="footer-inner">
@@ -140,7 +140,9 @@ def footer():
             </div>
             <div class="footer-mid">
                 <nav class="footer-nav" aria-label="Navigazione footer">
-                    <ul class="footer-links">{links}</ul>
+                    <ul class="footer-links">
+{links}
+                    </ul>
                 </nav>
                 <div class="footer-legal">
                     <a href="privacy.html">Privacy e cookie</a>
